@@ -2,14 +2,14 @@
 
 
 #Course Topics
-Introducing the Course
-Reviewing the Java SE and Java EE Curriculum
-Getting Acquainted with Other Students
-Reviewing Course Objectives
-Discussing 5 Day Course Schedule
-Describing the Format that the Class will Use
-Introducing Web Application Technologies
-Describing the Java EE 6 Web Profile
+1. Introducing the Course
+1. Reviewing the Java SE and Java EE Curriculum
+1. Getting Acquainted with Other Students
+1. Reviewing Course Objectives
+1. Discussing 5 Day Course Schedule
+1. Describing the Format that the Class will Use
+1. Introducing Web Application Technologies
+1. Describing the Java EE 6 Web Profile
 
 Web Application Essentials
 Describing Java Servlet Technology
