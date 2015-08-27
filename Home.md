@@ -11,74 +11,86 @@
 1. Introducing Web Application Technologies
 1. Describing the Java EE 6 Web Profile
 
-Web Application Essentials
-Describing Java Servlet Technology
-Describing JavaServer Pages Technology
-Understanting the Model-View-Controller (MVC) Architecture
-Explaining Java EE Containers and Java Application Servers
-Describing the Web Application Development Process
-Identifying the Essential Structure of a WAR File
+###Web Application Essentials
+1. Describing Java Servlet Technology
+1. Describing JavaServer Pages Technology
+1. Understanting the Model-View-Controller (MVC) Architecture
+1. Explaining Java EE Containers and Java Application Servers
+1. Describing the Web Application Development Process
+1. Identifying the Essential Structure of a WAR File
 
-Developing a Servlet
-Describing the HTTP Headers and Their Function
-Explaining the Request and Response Processes
-Understanding the Life Cycle of a Servlet
-Listing Injection and Lifecycle Method Annotations
+###Developing a Servlet
+1. Describing the HTTP Headers and Their Function
+1. Explaining the Request and Response Processes
+1. Understanding the Life Cycle of a Servlet
+1. Listing Injection and Lifecycle Method Annotations
+1. Understanding the Threading Model of a Servlet
+1. Developing a Servlet to Respond to Requests from the Client Browser
 
-Understanding the Threading Model of a Servlet
-Developing a Servlet to Respond to Requests from the Client Browser
-Handling Form Requests in Servlets
-Using HTML Forms To Collect Data From Users and Send it To a Servlet
-Understanding How Form Data Is Sent in an HTTP Request
-Developing a Servlet that Retrieves Form Parameters
-Understanding and Using HttpSession Objects
-Using Cookies for Session Management
-Using URL Rewriting for Session Management
-Configuring Your Web Application
-Describing the Purpose of Deployment Descriptors
+###Handling Form Requests in Servlets
+1. Using HTML Forms To Collect Data From Users and Send it To a Servlet
+1. Understanding How Form Data Is Sent in an HTTP Request
+1. Developing a Servlet that Retrieves Form Parameters
+1. Understanding and Using HttpSession Objects
+1. Using Cookies for Session Management
+1. Using URL Rewriting for Session Management
 
+###Configuring Your Web Application
+* Describing the Purpose of Deployment Descriptors
+* Creating Servlet Mappings to Allow Invocation of a Servlet
+* Creating and Access Context and Init Parameters
+* Using the @WebServlet and @WebInitParam Annotations
+* Using the ServletContextListener Interface
+* Describing the Different Scopes in a Web Application
+* Handling Errors Using a Deployment Descriptor
 
-Creating Servlet Mappings to Allow Invocation of a Servlet
-Creating and Access Context and Init Parameters
-Using the @WebServlet and @WebInitParam Annotations
-Using the ServletContextListener Interface
-Describing the Different Scopes in a Web Application
-Handling Errors Using a Deployment Descriptor
-Implementing an MVC Design
-Implementing the Controller Design Element Using a Servlet
-Implementing the Model Design Element Using a POJO
-Implementing the View Design Element Using a JSP and Expression Language (EL)
-Connecting the model, View, and Controller Elements to Implement a Working MVC Solution
-Injecting a Service in a Controller
-Developing Components with JavaServer Pages Technology
-Describing JSP Page Technology
-Writing JSP Code Using Scripting Elements
-Writing JSP Code Using the Page Directive
-Writing JSP Code Using Standard Tags
-Writing JSP code using Expression Language
-Configuring the JSP Page Environment in the web.xml File
-Writing an Error Page by Using JSP
-Developing JSP Pages by Using Custom Tags
-Designing JSP Pages with Custom Tag Libraries
-Using a Custom Tag Library in JSP Pages
-Describing JSTL Tags
-Using Filters in Web Applications
-Describing the Web Container Request Cycle
-Describing the Filter API
-Developing a Filter Class
-Configuring a Filter in the web.xml File
-More Servlet Features
-Using the Asynchronous Servlet Mechanism
-Using JavaScript to Send an HTTP Request from a Client
-Processing an HTTP Response Entirely in JavaScript
-Combining These Techniques to Create the Effect of Server-push
-Handling Multipart Form Data
-Implementing Security
-Describing a Common Failure Mode in Security
-Requiring that a User Log in Before Accessing Specific Pages in Your Web Application
-Describing the Java EE Security Model
-Requiring SSL Encrypted Communication for Certain URLs or Servlets
-Integrating Web Applications with Databases
-Understanding the Nature of the Model as a Macro-pattern
-Implementing Persistent Storage for Your Web Applications Using JDBC or Java Persistence API
+###Implementing an MVC Design
+
+1. Implementing the Controller Design Element Using a Servlet
+1. Implementing the Model Design Element Using a POJO
+1. Implementing the View Design Element Using a JSP and Expression Language (EL)
+1. Connecting the model, View, and Controller Elements to Implement a Working MVC Solution
+1. Injecting a Service in a Controller
+
+###Developing Components with JavaServer Pages Technology
+
+1. Describing JSP Page Technology
+1. Writing JSP Code Using Scripting Elements
+1. Writing JSP Code Using the Page Directive
+1. Writing JSP Code Using Standard Tags
+1. Writing JSP code using Expression Language
+1. Configuring the JSP Page Environment in the web.xml File
+1. Writing an Error Page by Using JSP
+
+###Developing JSP Pages by Using Custom Tags
+
+1. Designing JSP Pages with Custom Tag Libraries
+1. Using a Custom Tag Library in JSP Pages
+1. Describing JSTL Tags
+
+###Using Filters in Web Applications
+1. Describing the Web Container Request Cycle
+1. Describing the Filter API
+1. Developing a Filter Class
+1. Configuring a Filter in the web.xml File
+
+###More Servlet Features
+
+1. Using the Asynchronous Servlet Mechanism
+1. Using JavaScript to Send an HTTP Request from a Client
+1. Processing an HTTP Response Entirely in JavaScript
+1. Combining These Techniques to Create the Effect of Server-push
+1. Handling Multipart Form Data
+
+###Implementing Security
+
+1. Describing a Common Failure Mode in Security
+1. Requiring that a User Log in Before Accessing Specific Pages in Your Web Application
+1. Describing the Java EE Security Model
+1. Requiring SSL Encrypted Communication for Certain URLs or Servlets
+
+###Integrating Web Applications with Databases
+
+1. Understanding the Nature of the Model as a Macro-pattern
+1. Implementing Persistent Storage for Your Web Applications Using JDBC or Java Persistence API
 
