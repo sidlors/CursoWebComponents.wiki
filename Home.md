@@ -1,4 +1,43 @@
+#GOLS
 
+##What you will learn
+
+This Java EE 6: Develop Web Components with Servlets and JSPs training is designed for experienced developers of Java technology applications. You'll gain the knowledge and skills to quickly build web applications suited to any Java EE 6 application server using JSP and servlet technologies.
+
+##Learn To:
+
+* Construct and deploy small-to-medium scale web applications found in intranet and low-volume commercial sites by using JavaServer Page (JSP page) technology and servlets.
+* Apply Model-View-Controller (MVC) architecture to projects in EE environments.
+* Create servlet filters and listeners.
+* Understand and manage HTTP sessions in a web application.
+* Create easy-to-maintain JSP pages using Expression Language and the JSP Standard Tag Library (JSTL).
+* Analyze, design, develop and deploy web applications with Java EE 6.
+
+
+##Benefits to You
+
+Throughout this course, you’ll gain knowledge experimenting with real code examples in each topic. It's an excellent way to prepare for the Java Enterprise Edition 6 Web Component Developer certification expert examination.
+
+##Audience
+
+* Application Developers
+* J2EE Developer
+* Java Developer
+* Java EE Developer
+* Related Training
+
+###Required Prerequisites
+
+* Experience with HTML language recommended
+* Experience with Java EE 6 platform recommended
+* Experience with Java programming
+* Java SE 7 Programming
+* Developing Applications with Java EE 6 (Glassfish)
+
+###Course Objectives
+
+Understand and manage HTTP sessions in a web application Create servlet filters and listeners
+Write pages created with JavaServer Pages technology (JSP pages) Create easy-to-maintain JSP pages using the Expression Language and the JSP Standard Tag Library (JSTL) Use integrated development environments (IDEs) and application servers for Java EE development and deployment Write servlets using the Java programming language (Java servlets)
 
 
 #Course Topics
@@ -93,4 +132,3 @@
 
 1. Understanding the Nature of the Model as a Macro-pattern
 1. Implementing Persistent Storage for Your Web Applications Using JDBC or Java Persistence API
-
