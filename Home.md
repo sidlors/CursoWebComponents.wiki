@@ -1,5 +1,3 @@
-#GOLS
-
 ##What you will learn
 
 This Java EE 6: Develop Web Components with Servlets and JSPs training is designed for experienced developers of Java technology applications. You'll gain the knowledge and skills to quickly build web applications suited to any Java EE 6 application server using JSP and servlet technologies.
