@@ -1,4 +1,4 @@
-Configuring Your Web Application
+##Configuring Your Web Application
 
 * [Describing the Purpose of Deployment Descriptors]()
 * [Creating Servlet Mappings to Allow Invocation of a Servlet]()
