@@ -19,3 +19,17 @@
  </body>
 </html>
 ```
+
+
+```java
+package mx.com.certificatic.practica5.mvc.servlet
+
+protected void doPost(HttpServletRequest request, HttpServletResponse response)
+ throws ServletException, IOException {
+ response.setContentType("text/html");
+ PrintWriter out = response.getWriter();
+ out.println("Consejos de Selecci&oacuten de Cerveza<br>");
+ String t = request.getParameter("tipo");
+ out.println("<br>Tipo de cerveza obtenido: " + t);
+ }
+```
