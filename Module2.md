@@ -2,7 +2,7 @@ Developing a Servlet
 
 1. [Describing the HTTP Headers and Their Function]()
 1. [Explaining the Request and Response Processes]()
-1. [Understanding the Life Cycle of a Servlet](understanding-the-life-cycle-of-a-servlet)
+1. [Understanding the Life Cycle of a Servlet](#understanding-the-life-cycle-of-a-servlet)
 1. [Listing Injection and Lifecycle Method Annotations]()
 1. [Understanding the Threading Model of a Servlet]()
 1. [Developing a Servlet to Respond to Requests from the Client Browser]()
