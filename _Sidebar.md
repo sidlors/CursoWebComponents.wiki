@@ -1,7 +1,6 @@
 Index
 
 [Introducción](Home)
-
-[Lo elemental del web][Module1]
+[Lo elemental del web](Module1)
 
 
