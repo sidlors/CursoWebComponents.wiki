@@ -11,7 +11,7 @@
 1. [Explaining Java EE Containers and Java Application Servers]()
 1. [Describing the Web Application Development Process]()
 1. [Identifying the Essential Structure of a WAR File]()
-
+_________________________________________________________________
 
 ###HTTP & HTML
 
@@ -32,6 +32,8 @@ Hypertext is a multi-linear set of objects, building a network by using logical 
 * IP es el protocolo subyacente que transmite paquetes de un host a otro.
 * HTTP, entonces, es otro protocolo de red basado en la Web, que depende de TCP / IP para obtener la solicitud completa y la respuesta de un lugar a otro.
 
+
+_________________________________________________________________
 El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y POST (Enviar).
 
 
@@ -47,7 +49,7 @@ For example WebDAV (RFC5789) defined 7 new methods and RFC5789 specified the PAT
 
 ![](http://snag.gy/yokgp.jpg)
 
-
+_________________________________________________________________
 Introducción a tecnologías de aplicaciones web:
 
 Para construir una aplicación web verdaderamente poderosa, necesitamos Java. Los usuarios de la actualidad esperan sitios que sean:
