@@ -39,6 +39,10 @@ El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y P
 
 Request Methods
 
+HTTP define los métodos (a veces denominados "verbos") para indicar la acción deseada a realizar en el recurso identificado. Lo que este recurso representa, ya sea de datos o datos preexistentes que se genera dinámicamente, depende de la aplicación del servidor. A menudo, el recurso corresponde a un archivo o la salida de un ejecutable que reside en el servidor. La especificación HTTP / 1.0: Sección 8 define los métodos GET, POST y HEAD y la especificación **HTTP / 1.1** Sección 9 añadido 5 nuevos métodos: OPTIONS, PUT, DELETE, TRACE y CONNECT. 
+
+Al estar especificado en estos documentos su semántica son conocidos y se puede depender. Cualquier cliente puede utilizar cualquier método que ellos quieren y el servidor puede optar por apoyar a cualquier método que quiere. Si un método es desconocido para un compuesto intermedio será tratado como un método de-un seguro y no idempotente. No hay límite para el número de métodos que se pueden definir y esto permite métodos futuras para ser especificado sin romper la infraestructura existente. Por ejemplo WebDAV (RFC5789) define 7 nuevos métodos y RFC5789 especifica el método de conexión.
+
 HTTP defines methods (sometimes referred to as “verbs”) to indicate the desired action to be performed on the identified resource. What this resource represents, whether pre-existing data or data that is generated
 dynamically, depends on the implementation of the server. Often, the resource corresponds to a file or the output of an executable residing on the server.
 
