@@ -2,9 +2,9 @@ Index
 
 * [Introducción al curso JWCDE 6](Home)
 * [Lo elemental del web](Module1)
-  + [http & http methods]
-  + [html]
-  + [Cookies]
+  + [http & http methods](http)
+  + [html](html)
+  + [Cookies](cookies)
   + [Practica 1](Practica1)
 * [Desarrollo con Servlets](Module2)
   + [Practica 2](Practica2)
