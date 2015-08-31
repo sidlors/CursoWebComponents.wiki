@@ -91,4 +91,4 @@ The javax.servlet and javax.servlet.http packages provide interfaces and classes
 **The HttpServlet class provides methods, such as doGet and doPost, for handling HTTP-specific services.**
 
 
-![](https://drive.google.com/drive/folders/0B1ZDulbxrdz6dWJXYkpSc0w4V00)
+![](http://snag.gy/9qMJo.jpg)
