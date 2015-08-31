@@ -1,7 +1,7 @@
 Index
 
 * [Introducción al curso JWCDE 6](Home)
-* [Lo elemental del web](Module1)
+* [Lo elemental de la web](Module1)
   + [http & http methods](http)
   + [html](html)
   + [Cookies](cookies)
