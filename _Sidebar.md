@@ -24,3 +24,7 @@ Index
   + [Practica 9](Practica9)
 * [Implementing Security](Module10)
   + [Practica 10](Practica10)
+
+
+* [Programas a utilizar](Material)
+* [Bibliografia](Bibliografia)
