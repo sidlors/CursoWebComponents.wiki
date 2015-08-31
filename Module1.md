@@ -7,6 +7,54 @@
 1. [Describing the Web Application Development Process]()
 1. [Identifying the Essential Structure of a WAR File]()
 
+
+###HTTP & HTML
+
+
+The Hypertext Transfer Protocol (HTTP) is an application protocol for distributed, collaborative, hypermedia information systems. HTTP is the foundation of data communication for the World Wide Web.
+
+Hypertext is a multi-linear set of objects, building a network by using logical links (the so-called hyperlinks) between the nodes (e.g. text or words). HTTP is the protocol to exchange or transfer hypertext.
+
+RFC 2616 Hypertext Transfer Protocol:
+
+http://www.w3.org/Protocols/rfc2616/rfc2616.html
+
+**Uniform resource identifier (URI)** is a string of characters used to identify a name or a resource.
+RFC 1630: Universal Resource Identifiers (URI):
+
+http://tools.ietf.org/html/rfc1630
+
+**Uniform resource name (URN)** is a uniform resource identifier (URI) that uses the urn scheme and does not imply availability of the identified resource. Both URN’s (names) and URL’s (locators) are URI’s, and a particular URI may be a name and a locator at the same time.
+
+BASIC SYNTAX:
+EXAMPLE:
+urn:isbn:9781849683166
+The URN for ‘Java EE6 Cookbook for Securing, Tuning and Extending Enterprise applications.’
+RFC 1737:
+Uniform Resource Names (URN): http://tools.ietf.org/html/rfc1737
+
+**Uniform resource locator (URL)** is a specific character string that constitutes a reference to an Internet resource.
+
+BASIC SYNTAX:
+EXAMPLE:
+http://baselogic.com:80/blog/?param1=value&param2=value#anchor
+
+RFC 1808:
+Relative Uniform Resource Locators (URL): http://tools.ietf.org/html/rfc1808
+
+
+Request Methods
+HTTP defines methods (sometimes referred to as “verbs”) to indicate the desired action to be performed on the identified resource. What this resource represents, whether pre-existing data or data that is generated
+dynamically, depends on the implementation of the server. Often, the resource corresponds to a file or the output of an executable residing on the server.
+
+The HTTP/1.0 specification: section 8 defined the GET, POST and HEAD methods and the HTTP/1.1 specification: section 9 added 5 new methods: OPTIONS, PUT, DELETE, TRACE and CONNECT. By being specified in these
+documents their semantics are known and can be depended upon. Any client can use any method that they want and the server can choose to support any method it wants. If a method is unknown to an intermediate
+it will be treated as an un-safe and non-idempotent method. There is no limit to the number of methods that can be defined and this allows for future methods to be specified without breaking existing infrastructure.
+For example WebDAV (RFC5789) defined 7 new methods and RFC5789 specified the PATCH method.
+
+![](http://snag.gy/yokgp.jpg)
+
+
 Introducción a tecnologías de aplicaciones web:
 
 Para construir una aplicación web verdaderamente poderosa, necesitamos Java. Los usuarios de la actualidad esperan sitios que sean:
