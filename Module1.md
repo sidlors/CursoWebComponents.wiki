@@ -15,35 +15,23 @@ The Hypertext Transfer Protocol (HTTP) is an application protocol for distribute
 
 Hypertext is a multi-linear set of objects, building a network by using logical links (the so-called hyperlinks) between the nodes (e.g. text or words). HTTP is the protocol to exchange or transfer hypertext.
 
-RFC 2616 Hypertext Transfer Protocol:
+###Protocolo HTTP
 
-http://www.w3.org/Protocols/rfc2616/rfc2616.html
+* La mayor parte de las conversaciones mantenidas en la web entre clientes y servidores se llevan a cabo utilizando el protocolo HTTP.
+* Permite una simple conversación solicitud/respuesta, request/response.
+* Permite recuperar archivos del servidor.
+* El cliente envía una petición HTTP y el servidor responde con una respuesta HTTP. 
+* La combinación del protocolo HTTP y el lenguaje HTML son las tecnologías base de la World Wide Web.
+* HTTP se ejecuta bajo TCP / IP.
+* TCP es responsable de asegurar que un archivo enviado por un nodo a otro en la red, llegue completo a su destino.
+* IP es el protocolo subyacente que transmite paquetes de un host a otro.
+* HTTP, entonces, es otro protocolo de red basado en la Web, que depende de TCP / IP para obtener la solicitud completa y la respuesta de un lugar a otro.
 
-**Uniform resource identifier (URI)** is a string of characters used to identify a name or a resource.
-RFC 1630: Universal Resource Identifiers (URI):
-
-http://tools.ietf.org/html/rfc1630
-
-**Uniform resource name (URN)** is a uniform resource identifier (URI) that uses the urn scheme and does not imply availability of the identified resource. Both URN’s (names) and URL’s (locators) are URI’s, and a particular URI may be a name and a locator at the same time.
-
-BASIC SYNTAX:
-EXAMPLE:
-urn:isbn:9781849683166
-The URN for ‘Java EE6 Cookbook for Securing, Tuning and Extending Enterprise applications.’
-RFC 1737:
-Uniform Resource Names (URN): http://tools.ietf.org/html/rfc1737
-
-**Uniform resource locator (URL)** is a specific character string that constitutes a reference to an Internet resource.
-
-BASIC SYNTAX:
-EXAMPLE:
-http://baselogic.com:80/blog/?param1=value&param2=value#anchor
-
-RFC 1808:
-Relative Uniform Resource Locators (URL): http://tools.ietf.org/html/rfc1808
+El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y POST (Enviar).
 
 
 Request Methods
+
 HTTP defines methods (sometimes referred to as “verbs”) to indicate the desired action to be performed on the identified resource. What this resource represents, whether pre-existing data or data that is generated
 dynamically, depends on the implementation of the server. Often, the resource corresponds to a file or the output of an executable residing on the server.
 
@@ -85,19 +73,6 @@ HTML es un lenguaje de la visualización de documentos que permite a los usuario
 * En la web, los clientes y servidores deben hablar el mismo lenguaje HTTP y lo navegadores deben conocer HTML
 * HTML le dice al navegador como mostrar el contenido al usuario (imágenes, objetos multimedia)
 
-###Protocolo HTTP
-
-* La mayor parte de las conversaciones mantenidas en la web entre clientes y servidores se llevan a cabo utilizando el protocolo HTTP.
-* Permite una simple conversación solicitud/respuesta, request/response.
-* Permite recuperar archivos del servidor.
-* El cliente envía una petición HTTP y el servidor responde con una respuesta HTTP. 
-* La combinación del protocolo HTTP y el lenguaje HTML son las tecnologías base de la World Wide Web.
-* HTTP se ejecuta bajo TCP / IP.
-* TCP es responsable de asegurar que un archivo enviado por un nodo a otro en la red, llegue completo a su destino.
-* IP es el protocolo subyacente que transmite paquetes de un host a otro.
-* HTTP, entonces, es otro protocolo de red basado en la Web, que depende de TCP / IP para obtener la solicitud completa y la respuesta de un lugar a otro.
-
-El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y POST (Enviar).
 
 
 ###What Is a Servlet?
