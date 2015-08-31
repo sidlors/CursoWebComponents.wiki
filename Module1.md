@@ -1,5 +1,10 @@
 ##Module 1 Web Application Essentials
 
+1 [Las bases para desarrollar aplicaciones web]
+  + [http & http methods](http)
+  + [html](html)
+  + [Cookies](cookies)
+  + [La solución de Java para la web](java-web)
 1. [Describing Java Servlet Technology]()
 1. [Describing JavaServer Pages Technology]()
 1. [Understanting the Model-View-Controller (MVC) Architecture]()
