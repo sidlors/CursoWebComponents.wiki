@@ -8,9 +8,8 @@
 * [Describing the Different Scopes in a Web Application]()
 * [Handling Errors Using a Deployment Descriptor]()
 
-Ciclo de vida del Servlet
+###Ciclo de vida de los Servlet y API
 
-Ciclo de vida de los Servlet y API
 * El contenedor inicializa el Servlet cuando se carga la clase, invoca al constructor sin argumentos, y llama al método init() del Servlet.
 * El método init() (que el desarrollador puede sobrescribir) se llama una sola vez en la vida del Servlet, y siempre antes de que el Servlet puede dar servicio a las peticiones del cliente. 
 * El método init () da acceso a los objetos ServletConfig y ServletContext, que necesita el Servlet para obtener información sobre la configuración de Servlet y la aplicación web.
