@@ -38,11 +38,25 @@ El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y P
 
 HTTP define los métodos (a veces denominados "verbos") para indicar la acción deseada a realizar en el recurso identificado. Lo que este recurso representa, ya sea de datos o datos preexistentes que se genera dinámicamente, depende de la aplicación del servidor. A menudo, el recurso corresponde a un archivo o la salida de un ejecutable que reside en el servidor. La especificación HTTP / 1.0: Sección 8 define los métodos GET, POST y HEAD y la especificación **HTTP / 1.1** Sección 9 añadido 5 nuevos métodos: OPTIONS, PUT, DELETE, TRACE y CONNECT. 
 
-Al estar especificado en estos documentos su semántica son conocidos y se puede depender. Cualquier cliente puede utilizar cualquier método que ellos quieren y el servidor puede optar por apoyar a cualquier método que quiere. Si un método es desconocido para un compuesto intermedio será tratado como un método de-un seguro y no idempotente. No hay límite para el número de métodos que se pueden definir y esto permite métodos futuras para ser especificado sin romper la infraestructura existente. Por ejemplo WebDAV (RFC5789) define 7 nuevos métodos y RFC5789 especifica el método de conexión.
-
 ![](http://snag.gy/yokgp.jpg)
 
 _________________________________________________________________
+
+###Anatomía de los serivcios http
+
+Todo mensaje http es enviado en paquetes, dichos paquetes se conforman por una cebera (header) donde se envian informacion relacionada con el mensaje mismo y un cuerpo(body) que es el contenido del mensaje
+
+en el caso de utilizar GET el mensaje seria como el siguiente
+
+![](http://snag.gy/ais6J.jpg)
+
+Las peticiones HTTP POST están diseñados para ser utilizados por el navegador y realizar solicitudes complejas en el servidor. Por ejemplo, si un usuario acaba de completar un formulario largo, la aplicación podría querer todos los datos del formulario que se añaden a una base de datos. Los datos que se envían al servidor se conoce como el "cuerpo del mensaje" pueden ser bastante grandes
+
+![](http://snag.gy/Gif6O.jpg)
+
+
+____________________________________________________________________
+
 Introducción a tecnologías de aplicaciones web:
 
 Para construir una aplicación web verdaderamente poderosa, necesitamos Java. Los usuarios de la actualidad esperan sitios que sean:
