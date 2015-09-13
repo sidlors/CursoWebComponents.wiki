@@ -1,8 +1,8 @@
-##What you will learn
+##Qué aprenderás?
 
 Desarrollar Componentes Web con Servlets y JSP entrenamiento está diseñado para desarrolladores experimentados de aplicaciones de la tecnología Java. Obtendrá los conocimientos y habilidades para construir rápidamente aplicaciones web adaptados a cualquier servidor de aplicaciones Java EE 6 utilizando JSP y tecnologías servlets
 
-##Learn To:
+##Cómo aprenderás?
 
 * Construir y desplegar aplicaciones web  pequeñas y medianas que se encuentran en la intranet y de bajo volumen sitios comerciales mediante el uso de la tecnología Java Server Page (JSP) y servlets.
 * Aplicar Modelo-Vista-Controlador (MVC), la arquitectura de proyectos en entornos de EE.
@@ -11,7 +11,7 @@ Desarrollar Componentes Web con Servlets y JSP entrenamiento está diseñado par
 * Crear fácil de mantener páginas JSP utilizando lenguaje de expresión y la etiqueta de JSP Standard Library (JSTL).
 * Analizar, diseñar, desarrollar y desplegar aplicaciones web con Java EE 6.
 
-##Audience
+##Audiencia
 
 * Application Developers
 * J2EE Developer
@@ -19,12 +19,13 @@ Desarrollar Componentes Web con Servlets y JSP entrenamiento está diseñado par
 * Java EE Developer
 * Related Training
 
-###Course Objectives
+###Objectivos
 
 Comprender y gestionar las sesiones HTTP en una aplicación web, Crear filtros de servlets y listeners. Escribir páginas creadas con tecnología JavaServer Pages (páginas JSP) mantener páginas JSP utilizando el lenguaje de expresión (EL) y la etiqueta de JSP Standard Library (JSTL) Utilice entornos de desarrollo integrados (IDEs) y servidores de aplicaciones para Java EE desarrollo y despliegue de servlets de escritura utilizando el lenguaje de programación Java (servlets Java)
 
 
-#Course Topics
+#Temas
+
 1. Introducing the Course
 1. Reviewing the Java SE and Java EE Curriculum
 1. Getting Acquainted with Other Students
