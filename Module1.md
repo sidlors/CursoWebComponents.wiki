@@ -2,8 +2,7 @@
 
 1. [Las bases para desarrollar aplicaciones web]()
      + [http & html](Module1#http--html)
-     + [html]()
-     + [Reques y Response]()
+     + [Request y Response](Module1#anatom%C3%ADa-de-los-serivcios-http)
      + [La solución de Java para la web]()
 1. [Describing Java Servlet Technology]()
 1. [Describing JavaServer Pages Technology]()
