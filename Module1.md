@@ -32,7 +32,7 @@ Hypertext is a multi-linear set of objects, building a network by using logical 
 * IP es el protocolo subyacente que transmite paquetes de un host a otro.
 * HTTP, entonces, es otro protocolo de red basado en la Web, que depende de TCP / IP para obtener la solicitud completa y la respuesta de un lugar a otro.
 
-
+![](http://snag.gy/Ya9Ce.jpg)
 _________________________________________________________________
 El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y POST (Enviar).
 
