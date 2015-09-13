@@ -7,7 +7,7 @@
     +  [HTML](Module1#html)
     +  [Java Servlet Technology]()
     +  [Java Server Pages Technology]()
-1. [Understanting the Model-View-Controller (MVC) Architecture]()
+1. [El patron Model-View-Controller (MVC)]()
 1. [Explaining Java EE Containers and Java Application Servers]()
 1. [Identifying the Essential Structure of a WAR File]()
 _________________________________________________________________
