@@ -56,7 +56,7 @@ Las peticiones HTTP POST están diseñados para ser utilizados por el navegador 
 
 ____________________________________________________________________
 
-Introducción a tecnologías de aplicaciones web:
+###Introducción a tecnologías de aplicaciones web
 
 Para construir una aplicación web verdaderamente poderosa, necesitamos Java. Los usuarios de la actualidad esperan sitios que sean:
 
@@ -88,14 +88,14 @@ HTML es un lenguaje de la visualización de documentos que permite a los usuario
 
 [Referencia](http://www.w3schools.com/tags/default.asp)
 
-###What Is a Servlet?
+###Que es un Servlet?
 
 
 Un servlet es una clase Java utilizado para ampliar las capacidades de los servidores que las aplicaciones host acceder por medio de un modelo de programación de **request-response**. Aunque servlets pueden responder a cualquier tipo de solicitud, que se utilizan comúnmente para extender las aplicaciones alojadas por los servidores web. Para tales aplicaciones, la tecnología Java Servlet define clases de servlets HTTP específicos.
 
-The javax.servlet and javax.servlet.http packages provee de interfaces y clases para escribir servlets. **Todo servlets debe implementar la interface Servlet**, el cual define metodos del ciclo de vida del servlets. cuando implementamos a servicio generico, **you can use or extend the GenericServlet class provided with the Java Servlet API**. 
+The javax.servlet and javax.servlet.http packages provee de interfaces y clases para escribir servlets. **Todo servlets debe implementar la interface Servlet**, el cual define metodos del ciclo de vida del servlets. cuando implementamos a servicio generico, **puedes usar o extender GenericServlet proveida con la API de Servlet**. 
 
-**The HttpServlet class provides methods, such as doGet and doPost, for handling HTTP-specific services.**
+**La clase HttpServlet proporciona métodos, como doGet y doPost, para el manejo de los servicios HTTP específicos.**
 
 
 ![](http://snag.gy/9qMJo.jpg)
