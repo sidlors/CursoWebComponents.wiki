@@ -1,9 +1,8 @@
 ##Desarrollar un Servlet
 
-1. [Understanding the Life Cycle of a Servlet](Module2#vamos-a-entender-el-ciclo-de-vida-de-un-servlet)
-1. [Listing Injection and Lifecycle Method Annotations]()
-1. [Understanding the Threading Model of a Servlet]()
-1. [Developing a Servlet to Respond to Requests from the Client Browser]()
+1. [Endendamos el ciclo de vida de un Servlet](Module2#vamos-a-entender-el-ciclo-de-vida-de-un-servlet)
+1. [Inyeccion de Listeners y metodos del ciclo de vida]()
+1. [Entendamos el modelo de Hilos de los servlet]()
 
 ###Vamos a entender el ciclo de vida de un Servlet
 
@@ -30,7 +29,7 @@ Para personalizar este proceso y permitir que el servlet lea los datos de config
 
 **El atributo initParams contiene una anotación WebInitParam**. Si no puede completar su proceso de inicialización, un servlet lanza una **vailableException**. Utilice un parámetro de inicialización para proporcionar los datos necesarios para un servlet particular. Por el contrario, un parámetro de contexto proporciona datos que está disponible para todos los componentes de una aplicación web.
 
-###Servlet Lifecycle
+###Ciclo de Vida Servlet
 
 El ciclo de vida de un servlet es controlado por el contenedor en el que el servlet se ha desplegado. Cuando un request se asigna a un servlet, el contenedor realiza los siguientes pasos.
 
