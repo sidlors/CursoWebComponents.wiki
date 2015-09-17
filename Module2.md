@@ -7,11 +7,15 @@ Developing a Servlet
 1. [Understanding the Threading Model of a Servlet]()
 1. [Developing a Servlet to Respond to Requests from the Client Browser]()
 
-###Understanding the Life Cycle of a Servlet
+###Vamos a entender el ciclo de vida de un Servlet
 
-Use the @WebServlet annotation to define a servlet component in a web application. This annotation is specified on a class and contains metadata about the servlet being declared. The annotated servlet must specify at least one URL pattern. This is done by using the urlPatterns or value attribute on the annotation. All other attributes are optional, with default settings. Use the value attribute when the only attribute on the annotation is the URL pattern; otherwise use the urlPatterns attribute when other attributes are also used.
+Utilizamos la anotación **@WebServlet** para definir un componente servlet en una aplicación web. Esta anotación se especifica en una clase y contiene metadatos sobre el servlet donde está declarando. El servlet anotada debe especificar al menos el patrón de URL. Esto se hace mediante el atributo **urlpatterns**. 
 
-Classes annotated with @WebServlet must extend the javax.servlet.http.HttpServlet class. For example, the following code snippet defines a servlet with the URL pattern /report:
+Todos los demás atributos son opcionales, con la configuración predeterminada. Utilice el atributo de valor cuando el único atributo de la anotación es el patrón de URL; de lo contrario utilizar el atributo patrones de URL cuando se utilizan también otros atributos. 
+
+Las Clases anotadas con @WebServlet deben extender la clase **javax.servlet.http.HttpServlet** 
+
+Por ejemplo, el siguiente fragmento de código define un servlet con el patrón de URL /report:
 
 ```java
 import javax.servlet.annotation.WebServlet;
@@ -22,9 +26,11 @@ public class MoodServlet extends HttpServlet {
     ...
 ```
 
-The web container initializes a servlet after loading and instantiating the servlet class and before delivering requests from clients. To customize this process to allow the servlet to read persistent configuration data, initialize resources, and perform any other one-time activities, you can either override the init method of the Servlet interface or specify the initParams attribute of the @WebServlet annotation. The initParams attribute contains a @WebInitParam annotation. If it cannot complete its initialization process, a servlet throws an UnavailableException.
+El contenedor Web inicializa un servlet después de cargar y crear instancias de la clase servlet y antes de la llegada de alguna solicitud por parte del cliente. 
 
-Use an initialization parameter to provide data needed by a particular servlet. By contrast, a context parameter provides data that is available to all components of a web application.
+Para personalizar este proceso y permitir que el servlet lea los datos de configuración persistentes(Scope de Application Context), inicialice recursos (jdbc connection por ejemplo) y realizar otras actividades de una sola vez, puede reemplazar el método init de la interfaz Servlet o especificar el atributo initParams de la anotación @WebServlet. 
+
+**El atributo initParams contiene una anotación WebInitParam**. Si no puede completar su proceso de inicialización, un servlet lanza una **vailableException**. Utilice un parámetro de inicialización para proporcionar los datos necesarios para un servlet particular. Por el contrario, un parámetro de contexto proporciona datos que está disponible para todos los componentes de una aplicación web.
 
 ###Servlet Lifecycle
 
