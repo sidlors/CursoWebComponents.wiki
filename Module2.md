@@ -32,20 +32,12 @@ Para personalizar este proceso y permitir que el servlet lea los datos de config
 
 ###Servlet Lifecycle
 
-The lifecycle of a servlet is controlled by the container in which the servlet has been deployed. When a request is mapped to a servlet, the container performs the following steps.
+El ciclo de vida de un servlet es controlado por el contenedor en el que el servlet se ha desplegado. Cuando un request se asigna a un servlet, el contenedor realiza los siguientes pasos.
 
-If an instance of the servlet does not exist, the web container Loads the servlet class.
-
-Creates an instance of the servlet class.
-
-Initializes the servlet instance by calling the init method. Initialization is covered in Creating and Initializing a Servlet.
-
-Invokes the service method, passing request and response objects. Service methods are discussed in Writing Service Methods.
-
-If it needs to remove the servlet, the container finalizes the servlet by calling the servlet’s destroy method. For more information, see Finalizing a Servlet.
-
-Handling Servlet Lifecycle Events
-You can monitor and react to events in a servlet’s lifecycle by defining listener objects whose methods get invoked when lifecycle events occur. To use these listener objects, you must define and specify the listener class.
+ 1. Si no existe una instancia del servlet, el contenedor web Carga la clase servlet. Crea una instancia de la clase servlet. 
+ 1. Inicializa la instancia del servlet llamando al método init. La inicialización se cubre en crear e inicializar un Servlet. 
+ 1. Invoca el método de servicio, pasando los objetos request y response. Servicio métodos se discuten en métodos de servicio de escritura. 
+ 1. Si tiene que quitar el servlet, el contenedor finaliza el servlet llamando al método destroy del servlet. Para obtener más información, vea Finalización de un servlet. Gestión de eventos del ciclo de vida del servlet Usted puede monitorear y reaccionar a los eventos del ciclo de vida de un servlet mediante la definición de objetos detectores cuyos métodos conseguir invocado cuando se producen eventos del ciclo de vida. Para utilizar estos objetos detectores, debe definir y especificar la clase de oyente.
 
 ###Defining the Listener Class
 
