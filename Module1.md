@@ -7,7 +7,7 @@
     +  [HTML](Module1#html)
     +  [Java Servlet Technology]()
     +  [Java Server Pages Technology]()
-1. [El patron Model-View-Controller (MVC)](Module1#patron-mvc)
+
 
 _________________________________________________________________
 
@@ -108,6 +108,3 @@ The javax.servlet and javax.servlet.http packages provee de interfaces y clases 
 
 
 ![](http://snag.gy/asSi9.jpg)
-
-
-###Patron MVC
