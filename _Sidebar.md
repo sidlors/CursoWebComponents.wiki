@@ -4,7 +4,6 @@ Index
 * [Lo elemental de la web](Module1)
   + [http & http methods](http)
   + [html](html)
-  + [Cookies](cookies)
   + [La solución de Java para la web](java-web)
   + [Practica 1](Practica1)
 * [Desarrollo con Servlets](Module2)
