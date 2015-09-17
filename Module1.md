@@ -36,6 +36,7 @@ El protocolo HTTP tiene varios métodos, los mas utilizados son GET(Obtener) y P
 
 HTTP define los métodos (a veces denominados "verbos") para indicar la acción deseada a realizar en el recurso identificado. Lo que este recurso representa, ya sea de datos o datos preexistentes que se genera dinámicamente, depende de la aplicación del servidor. A menudo, el recurso corresponde a un archivo o la salida de un ejecutable que reside en el servidor. La especificación HTTP / 1.0: Sección 8 define los métodos GET, POST y HEAD y la especificación **HTTP / 1.1** Sección 9 añadido 5 nuevos métodos: OPTIONS, PUT, DELETE, TRACE y CONNECT. 
 
+:eyes:
 ![](http://snag.gy/yokgp.jpg)
 
 _________________________________________________________________
@@ -52,6 +53,7 @@ Las peticiones HTTP POST están diseñados para ser utilizados por el navegador 
 
 ![](http://snag.gy/Gif6O.jpg)
 
+:eyes: 
 Algo interesante que podemos hacer en java es hacer **Getteres al header**, programaticamente esto nos ayudaria en muchos escenarios, para ello usaremos los mentodos del API de HttpResquest que es "injectado" como parametro en las llamadas del doget o dopost, (memorise muy bien la firma de estos metodos)
 
 Ejemplo:
