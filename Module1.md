@@ -8,8 +8,7 @@
     +  [Java Servlet Technology]()
     +  [Java Server Pages Technology]()
 1. [El patron Model-View-Controller (MVC)]()
-1. [Explaining Java EE Containers and Java Application Servers]()
-1. [Identifying the Essential Structure of a WAR File]()
+
 _________________________________________________________________
 
 ###HTTP & HTML
