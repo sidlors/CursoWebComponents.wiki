@@ -1,7 +1,7 @@
 ##Module 1 Fundamentos de aplicaciones Web
 
 1. [Las bases para desarrollar aplicaciones web]()
-     + [http & html](Module1#http--html)
+     + [http](Module1#http--html)
      + [Mensajes http GET y POST](Module1#anatom%C3%ADa-de-los-serivcios-http)
 1. [Introducción a tecnologías de aplicaciones web](Module1#introducci%C3%B3n-a-tecnolog%C3%ADas-de-aplicaciones-web)
     +  [HTML](Module1#html)
@@ -11,7 +11,7 @@
 
 _________________________________________________________________
 
-###HTTP & HTML
+###HTTP
 
 
 El Protocolo de transferencia de hipertexto (HTTP) es un protocolo de aplicación para los sistemas de información distribuidos de colaboración, hipermedia. 
