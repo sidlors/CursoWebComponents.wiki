@@ -1,5 +1,5 @@
 
 * [OCEJWCD Study Companion Certified Component (Venta Solamente)](http://www.amazon.es/OCEJWCD-Study-Companion-Certified-Component/dp/0955160340)
-* [Head First Servlets and JSP, 2nd Edition (Gratis)](http://it-ebooks.info/book/375/)
-* [SCWCD Exam Study Kit, 2nd Edition (Gratis)](http://it-ebooks.info/book/2113/)
+* [Head First Servlets and JSP, 2nd Edition (Gratis)](http://it-ebooks.info/book/375/)![](http://it-ebooks.info/images/ebooks/3/head_first_servlets_and_jsp_2nd_edition.jpg)
+* [SCWCD Exam Study Kit, 2nd Edition (Gratis)](http://it-ebooks.info/book/2113/)![](http://it-ebooks.info/images/ebooks/5/scbcd_exam_study_kit_2nd_edition.jpg)
 * [JSTL in Action (Gratis)](http://it-ebooks.info/book/2109/)![](http://it-ebooks.info/images/ebooks/5/jstl_in_action.jpg)
