@@ -111,3 +111,9 @@ The javax.servlet and javax.servlet.http packages provee de interfaces y clases 
 
 
 ###Que es un JSP?
+
+
+###Una Aplicacion Web Deployada(.WAR)
+
+
+![](http://www.ibm.com/developerworks/aix/tutorials/au-expandtomcat/web-module.gif)
