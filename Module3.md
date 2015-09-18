@@ -5,4 +5,4 @@
 1. [Como programaticamente se reciben los parametros]()
 1. [Entendiendo el uso de HttpSession]()
 1. [Usar Cookies para el manejo de sesiones]()
-1. [usar la rescritura de URL's para manejo de sesiones]()
+1. [Usar la rescritura de URL's para manejo de sesiones]()
