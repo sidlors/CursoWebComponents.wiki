@@ -36,4 +36,52 @@ Init Parameters:
 ![](http://snag.gy/ge2z3.jpg)
 
 * La inicialización se completa hasta que el contenedor llama a init()en el ciclo de vida del Servlet.
+* Cuando el contenedor inicializa el Servlet, hace una única referencia de ServletConfig para el Servlet.
+* El contenedor "lee" los parámetros de inicio del Servlet en el DD y los pasa a ServletConfig.
+* Los Servlet init parameters son leídos únicamente cuando el Contenedor inicializa el Servlet
+* Este los lee del DD y crea el par de valores name/value para el ServletConfig.
+* El Contenedor nunca vuelve a leer los init parameters otra vez!
+* Una vez que los parámetros están en el ServletConfig, hasta que no se redeploy el Servlet.
+* Los contenedores te permiten hacer un hot-redeploy , lo cual significa que no tienes que reiniciar el servidor.
+* Tomcat incluye un manager tool que te permite deploy, undeploy, and redeploy las entradas de las apps web, sin reiniciar Tomcat.
+
+ejemplo:
+
+```xml
+<web-app>
+<servlet>
+<servlet-name>BeerParamTests</servlet-name>
+<servlet-class>com.example.TestInitParams</servlet-class>
+<init-param>
+<param-name>adminEmail</param-name>
+<param-value>likewecare@wickedlysmart.com</param-value>
+</init-param>
+<init-param>
+<param-name>mainEmail</param-name>
+<param-value>blooper@wickedlysmart.com</param-value>
+</init-param>
+</servlet> 
+<servlet-mapping>
+<servlet-name>BeerParamTests</servlet-name>
+<url-pattern>/Tester.do</url-pattern>
+</servlet-mapping> 
+</web-app> 
+```
+Programaticamente en Java lo llamariamos asi:
+
+```java
+public class TestInitParams extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException { 
+         response.setContentType(“text/html”);
+         PrintWriter out = response.getWriter();
+         out.println(“test init parameters<br>”);
+         java.util.Enumeration e = getServletConfig().getInitParameterNames();
+         while(e.hasMoreElements()) {
+            out.println(“<br>param name = “ + e.nextElement() + “<br>”);
+         } 
+         out.println(“main email is “ + getServletConfig().getInitParameter(“mainEmail”));
+         out.println(“<br>”);
+    }
+}
+```
 
