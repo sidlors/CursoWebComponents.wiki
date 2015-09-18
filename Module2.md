@@ -122,7 +122,7 @@ Atributos
 
 Ejemplo :eyes: 
 
-El siguiente ejemplo ilustra cómo configurar un servlet para manejar la carga de archivos utilizando la anotacion @MultipartConfig:
+El siguiente ejemplo ilustra cómo configurar un servlet para manejar la carga de archivos utilizando la anotacion **@MultipartConfig**
 
 ```java
 import java.io.IOException;
