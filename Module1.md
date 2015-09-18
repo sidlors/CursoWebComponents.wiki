@@ -53,11 +53,11 @@ Las peticiones HTTP POST están diseñados para ser utilizados por el navegador 
 
 ![](http://snag.gy/Gif6O.jpg)
 
-:eyes:
+
 
 Algo interesante que podemos hacer en java es hacer **Getters al header**, programaticamente esto nos ayudaria en muchos escenarios, para ello usaremos los mentodos del API de HttpResquest que es "injectado" como parametro en las llamadas del doget o dopost, (memorise muy bien la firma de estos metodos)
 
-Ejemplo:
+Ejemplo: :eyes:
 
 ```java
 request.getHeader("X-Retries");
