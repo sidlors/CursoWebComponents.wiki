@@ -1,8 +1,8 @@
 ##Handling Form Requests in Servlets
 
-1. [Using HTML Forms To Collect Data From Users and Send it To a Servlet]()
-1. [Understanding How Form Data Is Sent in an HTTP Request]()
-1. [Developing a Servlet that Retrieves Form Parameters]()
-1. [Understanding and Using HttpSession Objects]()
-1. [Using Cookies for Session Management]()
-1. [Using URL Rewriting for Session Management]()
+1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
+1. [Como se envian los datos a un servlet]()
+1. [Como programaticamente se reciben los parametros]()
+1. [Entendiendo el uso de HttpSession]()
+1. [Usar Cookies para el manejo de sesiones]()
+1. [usar la rescritura de URL's para manejo de sesiones]()
