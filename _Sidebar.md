@@ -25,6 +25,5 @@ Index
   + [Practica 10](Practica10)
 
 
-* [Programas a utilizar](Material)
-* [Material adicional](Adicionales)
+* [Material adicional](Material)
 * [Bibliografia](Bibliografia)
