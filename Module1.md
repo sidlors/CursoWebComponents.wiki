@@ -142,9 +142,9 @@ En la imagen siguiente se puede ver un ejemplo extremadamente simple de una pág
 
 ###Una Aplicacion Web Deployada(.WAR)
 
-Cuando desarrollamos una apliacion web, comunmente usamos algun IDE, como NetBeans, Eclipse, IntelliJ, JDeveloper,etc.. lo que sucede tras bambalinas cuando corremos la aplicacion desde IDE es que nuestro proyecto es compilado (se generan los .class), empaquetado(en un archivo con extencion .war) y sus dependencias (archivos .jar) son tambien empaquetadas en nuestro producto final, para finalmente ser colocadas en el servidor (Tambien llamado hacer "deploy") y que nuestro sitio cobre vida.
+Cuando desarrollamos una apliacion web, comunmente usamos algun IDE, como NetBeans, Eclipse, IntelliJ, JDeveloper,etc.. lo que sucede tras bambalinas cuando corremos la aplicacion desde IDE es que nuestro proyecto es compilado (se generan los .class), sus dependencias (archivos .jar) son  empaquetados dentro de un archivo con extencion .war para finalmente ser colocadas en el servidor("deployar") para que nuestro sitio cobre vida.
 
-cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura es el standard de toda aplicacion web, donde cada carpeta tiene su razon de ser y donde todo lo programado(archivos fuente, .java, .class .html) es ahora manejado por el contenedor web.
+Cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura del war es ubica todo lo programado en el IDE(archivos fuente, .java, .class .html) y es ahora manejado por el contenedor web.
 
 ![](http://www.ibm.com/developerworks/aix/tutorials/au-expandtomcat/web-module.gif)
 
