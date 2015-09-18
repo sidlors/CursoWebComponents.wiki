@@ -152,8 +152,9 @@ Dicho en otras palabras, el ciclo de vida de dichos componentes son ahora maneja
 
 ![](http://www.ibm.com/developerworks/aix/tutorials/au-expandtomcat/web-module.gif)
 
+:eyes: 
 
-Las carpetas META-INF y WEB-INF son carpetas donde ningun request por parte del cliente podran acceder, por ello algunos archivos de configuracion de nuestra aplicacion son tipicamente ahi almacenados, por ejemplo archivos .properties, web.xml, archivos de seguridad, etc..
+Las carpetas META-INF y WEB-INF son carpetas donde **ningun request por parte del cliente podran acceder**, por ello algunos archivos de configuracion de nuestra aplicacion son tipicamente ahi almacenados, por ejemplo archivos .properties, web.xml, archivos de seguridad, etc..
 
 La carpeta lib almacena los .jar que requiere nuestra aplicacion web, por ejemplo el jdbc-driver de la base de datos a la que nuestra aplicacion se conecta, .jar con la libreria de utilerias que desarrollamos de algun otro proyecto, etc..
 
