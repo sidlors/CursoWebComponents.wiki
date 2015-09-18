@@ -41,9 +41,15 @@ HTTP define los métodos (a veces denominados "verbos") para indicar la acción 
 :eyes:
 ![](http://snag.gy/yokgp.jpg)
 
+:eyes:
+ 1. El metodo por defaul cuando hacemos una peticion desde el browser es GET
+ 1. El metodo por defaul cuando llenamos un formulario html es GET
+ 1. PUT es normalmente usado para cargar archivos en el servidor y DELETE para removerlos
+ 1. Si lo que vamos a hacer en llenar un formulario con datos sensibles (cuentas bancarias) que se asociaran a transacciones del lado del servidor, deberemos optar por el metodo POST
+
 _________________________________________________________________
 
-###Anatomía de los serivcios http
+###Anatomía de los servicios http
 
 Todo mensaje http es enviado en paquetes, dichos paquetes se conforman por una cebera (header) donde se envian informacion relacionada con el mensaje mismo y un cuerpo(body) que es el contenido del mensaje
 
@@ -55,7 +61,8 @@ Las peticiones HTTP POST están diseñados para ser utilizados por el navegador 
 
 ![](http://snag.gy/Gif6O.jpg)
 
-
+:eyes:
+Generalmente es usuario por medio del header configura el tipo de formato de una pagina mediante el request header
 
 Algo interesante que podemos hacer en java es hacer **Getters al header**, programaticamente esto nos ayudaria en muchos escenarios, para ello usaremos los mentodos del API de HttpResquest que es "injectado" como parametro en las llamadas del doget o dopost, (memorise muy bien la firma de estos metodos)
 
