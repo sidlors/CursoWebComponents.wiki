@@ -5,7 +5,8 @@ Index
   + [http & http methods](http)
   + [html](html)
   + [La solución de Java para la web](java-web)
-  + [Practica 1](Practica1)
+* [Practica 1](Practica1)
+
 * [Desarrollo con Servlets](Module2)
   + [Practica 2](Practica2)
 * [Manejar los datos de un formulario a un servlet](Module3)
