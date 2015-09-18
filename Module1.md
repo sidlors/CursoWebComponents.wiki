@@ -14,7 +14,9 @@ _________________________________________________________________
 ###HTTP & HTML
 
 
-El Protocolo de transferencia de hipertexto (HTTP) es un protocolo de aplicación para los sistemas de información distribuidos de colaboración, hipermedia. HTTP es la base de la comunicación de datos para la World Wide Web. El hipertexto es un conjunto multi-lineal de objetos, la construcción de una red mediante el uso de enlaces lógicos (los denominados hipervínculos) entre los nodos (por ejemplo, texto o palabras). HTTP es el protocolo para el intercambio o transferencia de hipertexto.
+El Protocolo de transferencia de hipertexto (HTTP) es un protocolo de aplicación para los sistemas de información distribuidos de colaboración, hipermedia. 
+
+HTTP es la base de la comunicación de datos para la World Wide Web. El hipertexto es un conjunto multi-lineal de objetos, la construcción de una red mediante el uso de enlaces lógicos (los denominados hipervínculos) entre los nodos (por ejemplo, texto o palabras). HTTP es el protocolo para el intercambio o transferencia de hipertexto (que no es mas que un archivo plano con etiquetas html)
 
 ###Protocolo HTTP
 
