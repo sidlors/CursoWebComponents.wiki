@@ -9,7 +9,6 @@ Index
   + [JSP](Module1#que-es-un-jsp)
   + [Una Aplicacion Java Web(.war)](Module1#una-aplicacion-web-deployadawar)
 * [Practica 1](Practica1)
-
 * [Desarrollo con Servlets](Module2)
   + [Ciclo de Vida del Servlet]()
   + [Listeners]()
