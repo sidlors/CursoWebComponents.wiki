@@ -29,18 +29,10 @@ Para personalizar este proceso y permitir que el servlet lea los datos de config
 
 **El atributo initParams contiene una anotación WebInitParam**. Si no puede completar su proceso de inicialización, un servlet lanza una **vailableException**. Utilice un parámetro de inicialización para proporcionar los datos necesarios para un servlet particular. Por el contrario, un parámetro de contexto proporciona datos que está disponible para todos los componentes de una aplicación web.
 
-###Ciclo de Vida Servlet :eyes:
 
 El ciclo de vida de un servlet es controlado por el contenedor en el que el servlet se ha desplegado. Cuando un request se asigna a un servlet, el contenedor realiza los siguientes pasos.
 
- 1. Si no existe una instancia del servlet, el contenedor web Carga la clase de nuestro servlet, es decir Crea una instancia (un new()) de nuestra clase servlet. 
- 1. Inicializa la instancia del servlet llamando al método **init()** (este método podemos sobreescribirlo) La inicialización crea e inicializa nuestro Servlet. 
- 1. Invoca el método de servicio(doGet, doPost, doHead, doPut. etc...), pasando los objetos HttpRequest y HtttpResponse. es nuestra labor como programadores sobre escribir estos métodos
- 1. Si tiene que quitar el servlet, el contenedor finaliza el servlet llamando al método destroy() (Que tambien podemos sobreescribir) del servlet. Para obtener más información, vea Finalización de un servlet. Gestión de eventos del ciclo de vida del servlet Usted puede monitorear y reaccionar a los eventos del ciclo de vida de un servlet mediante la definición de objetos detectores cuyos métodos conseguir invocado cuando se producen eventos del ciclo de vida. Para utilizar estos objetos detectores, debe definir y especificar la clase de oyente.
-
-
-
-###Ciclo de vida de los Servlet y API
+###Ciclo de vida de los Servlet y API :eyes: 
 
 * El contenedor inicializa el Servlet cuando se carga la clase, invoca al constructor sin argumentos, y llama al método init() del Servlet.
 * El método init() (que el desarrollador puede sobrescribir) se llama una sola vez en la vida del Servlet, y siempre antes de que el Servlet puede dar servicio a las peticiones del cliente. 
