@@ -112,6 +112,30 @@ The javax.servlet and javax.servlet.http packages provee de interfaces y clases 
 
 ###Que es un JSP?
 
+JSP es un acrónimo de Java Server Pages, que en castellano vendría a decir algo como Páginas de Servidor Java. Es, pues, una tecnología orientada a crear páginas web con programación en Java. 
+
+Una manera practica de recordar que es JSP es decir que es un hibrido entre html(etiquetas) y codigo java embebido en dicho codigo.
+
+La manera de embeber codigo java en un jsp es por medio de las etiquetas
+
+<% %>  -> Scriptlet
+<%= %> -> Es lo equivalente a un System.out.println(); en una aplicacion web
+<%@ %> -> Directivas que indican al parseador de jsp alguna meta-Instruccion
+
+El motor de las páginas JSP está basado en los servlets de Java -que no es otra cosa que un motor que permite correr codigo en Java a ejecutarse del lado del servidor,
+
+En JSP creamos páginas de manera parecida a crear HTML, generamos archivos con extensión .jsp que incluyen, dentro de la estructura de etiquetas HTML, las sentencias Java a ejecutar en el servidor. Antes de que sean funcionales los archivos, 
+
+**El motor JSP lleva a cabo una fase de traducción de esa página en un servlet**, implementado en un archivo class (Byte codes de Java). **Esta fase de traducción se lleva a cabo habitualmente cuando se recibe la primera solicitud de la página .jsp** aunque existe la opción de precompilar en código para evitar ese tiempo de espera la primera vez que un cliente solicita la página.
+
+
+Ejemplo de página JSP
+
+En la imagen siguiente se puede ver un ejemplo extremadamente simple de una página JSP y el esquema de conversión de esa página en un servlet. 
+
+![](http://www.desarrolloweb.com/articulos/images/dia-jsp.gif)
+
+
 
 ###Una Aplicacion Web Deployada(.WAR)
 
