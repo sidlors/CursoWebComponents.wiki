@@ -144,8 +144,23 @@ En la imagen siguiente se puede ver un ejemplo extremadamente simple de una pág
 
 Cuando desarrollamos una apliacion web, comunmente usamos algun IDE, como NetBeans, Eclipse, IntelliJ, JDeveloper,etc.. lo que sucede tras bambalinas cuando corremos la aplicacion desde IDE es que nuestro proyecto es compilado (se generan los .class), sus dependencias (archivos .jar) son  empaquetados dentro de un archivo con extencion .war para finalmente ser colocadas en el servidor("deployar") para que nuestro sitio cobre vida.
 
-Cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura del war es ubica como el resultado de mapear todo lo programado en el IDE(archivos fuente, .java, .class .html) al contenedor, y adicionalmente los componentes jsp, servlet y algunas otras clases que ya veremos a detalle, son ahora manejado por el contenedor web, dicho en otras palabras, el ciclo de vida de dichos componentes son ahora manejados por el contenedor, y el corazon como manejarlos vienen de lo configurado por **anotaciones** y/o etiquetas especiales en el **web.xml**
+Cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura del war es ubica como el resultado de mapear todo lo programado en el IDE(archivos fuente, .java, .class .html) al contenedor.
+
+Adicionalmente los componentes jsp, los servlet y algunas otras clases son ahora manejado por el contenedor web.
+
+Dicho en otras palabras, el ciclo de vida de dichos componentes son ahora manejados por el contenedor y el corazon de como seran manejados vienen de lo configurado por **anotaciones** y/o etiquetas en el archivo **WEB-INF/web.xml**
 
 ![](http://www.ibm.com/developerworks/aix/tutorials/au-expandtomcat/web-module.gif)
 
 
+Las carpetas META-INF y WEB-INF son carpetas donde ningun request por parte del cliente podran acceder, por ello algunos archivos de configuracion de nuestra aplicacion son tipicamente ahi almacenados, por ejemplo archivos .properties, web.xml, archivos de seguridad, etc..
+
+La carpeta lib almacena los .jar que requiere nuestra aplicacion web, por ejemplo el jdbc-driver de la base de datos a la que nuestra aplicacion se conecta, .jar con la libreria de utilerias que desarrollamos de algun otro proyecto, etc..
+
+La carpeta tags almacena los "custom-tags" que nosotros programemos para nuestros sitios y que son un medio de reutilizacion de codigo en jsp's, veremos mas adelante este tema.
+
+la carpeta classes almacena los .class de nuestra aplicacion generando las carpetas de acuerdo a los packages donde logicamente programamos nuestras clases, los servlets compilados iran a parar a esta carpeta.
+
+el resto de las carpetas seran almacenadas identicamente como nuestro proyecto en el IDE fue creado, es decir, si tenemos una carpeta "images", "js" estas apareceran identicamente mapeadas en el .war
+
+finalmente observa como web.xml (si es que existe pues es opcional) es almacenado en WEB-INF.
