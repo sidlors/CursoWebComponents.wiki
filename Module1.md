@@ -116,11 +116,13 @@ JSP es un acrónimo de Java Server Pages, que en castellano vendría a decir alg
 
 Una manera practica de recordar que es JSP es decir que es un hibrido entre html(etiquetas) y codigo java embebido en dicho codigo.
 
-La manera de embeber codigo java en un jsp es por medio de las etiquetas
+La manera de embeber codigo java en un jsp es por medio de las etiquetas, ¿Que opciones tenemos?
 
-<% %>  -> Scriptlet
-<%= %> -> Es lo equivalente a un System.out.println(); en una aplicacion web
-<%@ %> -> Directivas que indican al parseador de jsp alguna meta-Instruccion
+* <% %>  -> Scriptlet
+* <%= %> -> Es lo equivalente a un System.out.println(); en una aplicacion web
+* <%@ %> -> Directivas que indican al parseador de jsp alguna meta-Instruccion (Como puede ser importar otro jsp, hacer un import de una clase, etc, ya lo veremos a detalle)
+* E.L. -> Expression Language, es un tipo de lenguaje script que simplifica la salida de datos, ya veremos unos ejemplos mas adelante
+
 
 El motor de las páginas JSP está basado en los servlets de Java -que no es otra cosa que un motor que permite correr codigo en Java a ejecutarse del lado del servidor,
 
@@ -134,7 +136,6 @@ Ejemplo de página JSP
 En la imagen siguiente se puede ver un ejemplo extremadamente simple de una página JSP y el esquema de conversión de esa página en un servlet. 
 
 ![](http://www.desarrolloweb.com/articulos/images/dia-jsp.gif)
-
 
 
 ###Una Aplicacion Web Deployada(.WAR)
