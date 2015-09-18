@@ -40,7 +40,7 @@ El ciclo de vida de un servlet es controlado por el contenedor en el que el serv
 
 ###Defining the Listener Class
 
-You define a listener class as an implementation of a listener interface. [Table]() lists the events that can be monitored and the corresponding interface that must be implemented. When a listener method is invoked, it is passed an event that contains information appropriate to the event. For example, the methods in the HttpSessionListener interface are passed an HttpSessionEvent, which contains an HttpSession.
+Se define una clase **Listener** como una implementación de una interfaz. [Tabla]() se enumeran los eventos que pueden ser monitoreados y la interfaz correspondiente que debe implementarse. Cuando se invoca un método oyente que se transmite de un evento que contiene información apropiada para el evento. Por ejemplo, los métodos de la interfaz *HttpSessionListener* se pasan un *HttpSessionEvent*, que contiene una HttpSession.
 
 
 |  Object |  Event | Listener Interface and Event Class  | 
@@ -53,7 +53,8 @@ You define a listener class as an implementation of a listener interface. [Table
 |Request|Attribute added, removed, or replaced|javax.servlet.ServletRequestAttributeListener and ServletRequestAttributeEvent|
 
 
-Use the @WebListener annotation to define a listener to get events for various operations on the particular web application context. Classes annotated with @WebListener must implement one of the following interfaces:
+Usaremos la anotacion @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
+
 ```java
 javax.servlet.ServletContextListener
 javax.servlet.ServletContextAttributeListener
@@ -73,9 +74,11 @@ public class SimpleServletListener implements ServletContextListener,
     ...
 ```
 
-###Handling Servlet Errors
+###Manejor de Errores en los Servlet
 
-Any number of exceptions can occur when a servlet executes. When an exception occurs, the web container generates a default page containing the following message:
+Cualquier número de excepciones puede ocurrir cuando un servlet se ejecuta. Cuando se produce una excepción, el contenedor web genera una página <<predeterminada>> que contiene el siguiente mensaje:
 
-A Servlet Exception Has Occurred
-But you can also specify that the container should return a specific error page for a given exception
+Una excepción de servlets ha producido 
+
+Pero también se puede especificar que el contenedor debe devolver una página de error específico para una excepción dada.
+
