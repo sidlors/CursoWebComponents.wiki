@@ -1,4 +1,4 @@
-##Handling Form Requests in Servlets
+##Manejo de request de formularios en los Servlets
 
 1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
 1. [Como se envian los datos a un servlet]()
