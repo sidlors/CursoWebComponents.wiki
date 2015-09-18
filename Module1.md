@@ -144,7 +144,8 @@ En la imagen siguiente se puede ver un ejemplo extremadamente simple de una pág
 
 Cuando desarrollamos una apliacion web, comunmente usamos algun IDE, como NetBeans, Eclipse, IntelliJ, JDeveloper,etc.. lo que sucede tras bambalinas cuando corremos la aplicacion desde IDE es que nuestro proyecto es compilado (se generan los .class), sus dependencias (archivos .jar) son  empaquetados dentro de un archivo con extencion .war para finalmente ser colocadas en el servidor("deployar") para que nuestro sitio cobre vida.
 
-Cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura del war es ubica todo lo programado en el IDE(archivos fuente, .java, .class .html) y es ahora manejado por el contenedor web.
+Cuando una aplicacion web es "Deployada" en algun servidor de aplicaciones como Tomcat, Glassfish, Weblogic. etc. la siguiente estructura del war es ubica como el resultado de mapear todo lo programado en el IDE(archivos fuente, .java, .class .html) al contenedor, y adicionalmente los componentes jsp, servlet y algunas otras clases que ya veremos a detalle, son ahora manejado por el contenedor web, dicho en otras palabras, el ciclo de vida de dichos componentes son ahora manejados por el contenedor, y el corazon como manejarlos vienen de lo configurado por **anotaciones** y/o etiquetas especiales en el **web.xml**
 
 ![](http://www.ibm.com/developerworks/aix/tutorials/au-expandtomcat/web-module.gif)
+
 
