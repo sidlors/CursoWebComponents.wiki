@@ -42,8 +42,9 @@ HTTP define los métodos (a veces denominados "verbos") para indicar la acción 
 ![](http://snag.gy/yokgp.jpg)
 
 :eyes:
- 1. El metodo por defaul cuando hacemos una peticion desde el browser es GET
- 1. El metodo por defaul cuando llenamos un formulario html es GET
+ 1. El metodo por default cuando hacemos una peticion desde el browser es GET
+ 1. El metodo por default cuando llenamos un formulario html es GET
+ 1. El metodo GET muestra en la url los parametros enviados, se limita a 256 maximos, POST no tiene esa limitante
  1. PUT es normalmente usado para cargar archivos en el servidor y DELETE para removerlos
  1. Si lo que vamos a hacer en llenar un formulario con datos sensibles (cuentas bancarias) que se asociaran a transacciones del lado del servidor, deberemos optar por el metodo POST
 
