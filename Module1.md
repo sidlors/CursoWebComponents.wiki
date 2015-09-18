@@ -7,7 +7,7 @@
     +  [HTML](Module1#html)
     +  [Java Servlet Technology](Module1#que-es-un-servlet)
     +  [Java Server Pages Technology]()
-1. [La arquitectura de una aplicacion java web (.war)]
+1. [La arquitectura de una aplicacion java web (.war)]()
 
 _________________________________________________________________
 
