@@ -1,9 +1,10 @@
 ##Manejo de datos de un formularios y HttpSession
 
 1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
-1. [Entendiendo el uso de HttpSession]()
-1. [Usar Cookies para el manejo de sesiones]()
-1. [Usar la rescritura de URL's para manejo de sesiones]()
+1. [Manejo de Sesiones en Java]()
+   1. [Entendiendo el uso de HttpSession]()
+   1. [Usar Cookies para el manejo de sesiones]()
+   1. [Usar la rescritura de URL's para manejo de sesiones]()
 
 ###Formularios y Servlets
 
@@ -25,6 +26,26 @@ El siguiente es un ejemplo de formulario en html
             <input type="submit" value="Enviar" />
         </form>
 ```
+_______________________________________________________________________________
+##Manejo de Sesiones en Java
+
+El protocolo HTTP sobre el que se basan las aplicaciones web **NO** mantienen estados entre solicitudes, por lo tanto la plataforma Java implementa mecanismos para solventar esta necesidad.
+
+Como se vio en capitulos anteriores, cuando programamos un servlet el contenedor se encarga del ciclo de vida del servlet y que este pueda atender las diferentes solicitudes por parte del cliente, en particular **Una sola instancia del servlet es creada durante la vida de una aplicacion java web y los multiples request de los clientes son atendidos en hilos separados**
+
+![](http://snag.gy/5z2Os.jpg)
+
+En particular cada hilo tiene a su vez un HttpSession asociado con el cual podremos programaticamente manejar variables (En adelante Atributos) que se mantendrian como areas de memoria *thread-safe*
+
+A este espacio de trabajo se le conoce como *Scope* pues literalmente esta a alcance del tipo de objeto que declaremos en nuestro codigo.
+
+El nivel mas general es el de aplicacion (En adelante 'Contexto') que indica que cualquier componente dentro de nuestra aplicacion web puede acceder para leectura y escritura (getter y setter) de atributos.
+
+No olvides que la aplicacion web es un ambiente concurrente y por tanto los atributos a nivel de Contexto deben de implementar mecanismo de sincronizacion en escritura para evitar inconcistencia de datos.
+
+Con el scope de Session tenemos la garantia de que los atributos setteados son thread-safe, pues cada session es asignada a un usuario particular, y la concurrencia aqui no probocaria inconcistencia en los atributos setteados en este scope.
+
+
 
 ###HttpSession
 
