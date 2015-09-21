@@ -43,8 +43,9 @@ El nivel mas general es el de aplicacion (En adelante 'Contexto') que indica que
 
 No olvides que la aplicacion web es un ambiente concurrente y por tanto los atributos a nivel de Contexto deben de implementar mecanismo de sincronizacion en escritura para evitar inconcistencia de datos.
 
-Con el scope de Session tenemos la garantia de que los atributos setteados son thread-safe, pues cada session es asignada a un usuario particular, y la concurrencia aqui no probocaria inconcistencia en los atributos setteados en este scope.
+Con el 'Scope de Session' tenemos la garantia de que los atributos setteados son thread-safe pues cada session es asignada a un usuario particular y la concurrencia aqui no probocaria inconcistencia en los atributos 'setteados' en este scope.
 
+![](http://snag.gy/ojnXZ.jpg)
 
 
 ###HttpSession
