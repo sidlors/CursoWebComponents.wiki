@@ -1,8 +1,8 @@
 ##Manejo de datos de un formularios y HttpSession
 
 1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
-1. [Manejo de Sesiones en Java]()
-   1. [Entendiendo el uso de HttpSession](Module3#manejo-de-sesiones-en-java)
+1. [Manejo de Sesiones en Java](Module3#manejo-de-sesiones-en-java)
+   1. [Entendiendo el uso de HttpSession]()
    1. [Usar Cookies para el manejo de sesiones]()
    1. [Usar la rescritura de URL's para manejo de sesiones]()
 
