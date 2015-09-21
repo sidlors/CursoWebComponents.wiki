@@ -15,6 +15,19 @@ Tipicamente una aplicacion web requiere de formularios como input por parte del 
 
 El siguiente es un ejemplo de formulario en html
 
+```html
+ <form action="Procesa.do" method="POST">
+            Name: <input type="text" name="name" /><br/>
+            E-mail: <input type="text" name="email" /><br/>
+            Website: <input type="text" name="website" /><br/>
+            Comment: <textarea name="comment" rows="5" cols="40"></textarea><br/>
+            Gender:
+            <input type="radio" name="gender"  value="female"/>Female
+            <input type="radio" name="gender"  value="male"/>Male<br/>
+            <input type="submit" value="Enviar" />
+        </form>
+```
+
 ###HttpSession
 
 Un objeto HttpSession puede mantener el estado de conversación entre las distintas solicitudes del mismo cliente.
@@ -48,4 +61,3 @@ HttpSession session = request.getSession();
 La siguiente es una lista de los metodos mas interesantes e importantes que tiene la Interface HttpSession
 
 ![](http://snag.gy/2iE0m.jpg)
-
