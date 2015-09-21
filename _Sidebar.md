@@ -16,7 +16,7 @@ Index
 * [Practica 2](Practica2)
 * [Manejar los datos de un formulario a un servlet](Module3)
   + [Uso de formularios]()
-  + [Manejo de Sesiones en Java](Module3#manejo-de-sesiones-en-java)
+  + [Sesiones en Java](Module3#manejo-de-sesiones-en-java)
    + [HttpSession](Module3#httpsession)
    + [Cookies](Module3#uso-de-cookies-en-java)
    + [rescritura de URL's]()
