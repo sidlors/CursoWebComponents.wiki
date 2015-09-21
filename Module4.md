@@ -1,11 +1,11 @@
 ##Configuring Your Web Application
 
-* [Describir el proposito del Deployment Descriptors (DD)]()
+* [Describir el proposito del Deployment Descriptors (DD)](Module4#proposito-del-deployment-descriptor-dd)
 * [Configurar los mapeos de los Servlet]()
 * [Crear un acceso al Contexto Init Parameters]()
 * [Anotaciones @WebServlet & @WebInitParam]()
 * [Usar the ServletContextListener Interface]()
-* [Esplicacion de los Diferentes Scopes en una aplicacion Web]()
+* [Explicacion de los Diferentes Scopes en una aplicacion Web]()
 * [Manejo de Errors usando el DD]()
 
 ###Proposito del Deployment Descriptor (DD)
@@ -36,7 +36,8 @@ He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la m
 
 
 
-Init Parameters:
+###Init Parameters (A nivel Contexto y a nivel Servlet)
+
 
 * Los Servlets pueden tener parámetros de inicialización dentro del DD.
 
