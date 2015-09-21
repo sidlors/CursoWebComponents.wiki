@@ -1,4 +1,4 @@
-##Manejo de request de formularios en los Servlets
+##Manejo de datos de un formularios y HttpSession
 
 1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
 1. [Como se envian los datos a un servlet]()
