@@ -24,7 +24,53 @@ El siguiente es un ejemplo de formulario en html
             <input type="radio" name="gender"  value="female"/>Female
             <input type="radio" name="gender"  value="male"/>Male<br/>
             <input type="submit" value="Enviar" />
-        </form>
+ </form>
+```
+
+:eyes: 
+Del codigo anterior nosotros podremos inferir varias cosas:
+
+1. El metodo que atenderia la accion de dar click en el boton de enviar de este formulario seria POST
+1. El servlet que debe implementar doPost es aquel que este mapeado a la urlPatter = "/Procesa.do"
+1. En total se envian 7 **parametros** al servlet (no olvides que el boton enviar tambien es un parametro en el formulario)
+
+Ahora este sería el codigo en el servlet ProcesaServlet.java:
+
+```java
+package servlets;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import model.CustomerVO;
+
+public class ProcesaSevlet extends HttpServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        
+        String nameParameter=request.getParameter("name");
+        String emailParameter=request.getParameter("email");
+        String websiteParameter=request.getParameter("website");
+        String commentParameter=request.getParameter("comment");
+        String genderParameter=request.getParameter("gender");
+        boolean isAMan=true;
+        
+        CustomerVO customerVO=new CustomerVO(nameParameter, emailParameter, websiteParameter, commentParameter);
+        if(genderParameter.equals("female")){
+            isAMan=false;
+        }
+        request.setAttribute("customerVO",customerVO);
+        request.setAttribute("isAMan", isAMan);
+        request.getRequestDispatcher("guestBook.jsp").forward(request, response);
+    }
+
+}
+
 ```
 _______________________________________________________________________________
 ##Manejo de Sesiones en Java
