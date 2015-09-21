@@ -1,1 +1,1 @@
-![JAVA WEB](http://snag.gy/1cceY.jpg)
+![JAVA WEB](https://karussell.files.wordpress.com/2013/11/osm_duke.png)
