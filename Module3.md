@@ -127,3 +127,5 @@ HttpSession session = request.getSession();
 La siguiente es una lista de los metodos mas interesantes e importantes que tiene la Interface HttpSession
 
 ![](http://snag.gy/2iE0m.jpg)
+
+###Uso de Cookies en Java
