@@ -8,6 +8,34 @@
 * [Esplicacion de los Diferentes Scopes en una aplicacion Web]()
 * [Manejo de Errors usando el DD]()
 
+###Proposito del Deployment Descriptor (DD)
+
+El descriptor de despliegue (web.xml) de las aplicacionse Java web utilizan este archivo descriptor de despliegue **para determinar la URL se asignan a los servlets**, **que URLs requieren autenticación**, y muchas otras configuraciones para una aplicacion. Este archivo se denomina web.xml, y reside en el .WAR de la aplicación en el directorio /WEB-INF. web.xml es parte del estándar de servlets para aplicaciones web.
+
+:eyes: 
+**Recuerda que TODA configuracion en el web.xml le corresponde una configuracion por anotacion**
+
+El descriptor de despliegue de una aplicación web describe las clases, los recursos y la configuración de la aplicación y la forma en que el servidor web los utiliza para servir las peticiones web. Cuando el servidor web recibe una solicitud para la aplicación, que utiliza el descriptor de despliegue para asignar la dirección URL de la solicitud para el código que debe manejar la petición.
+
+He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la mysite.server.ComingSoonServlet clase servlet:
+```xml
+<xmlns web-app = "http://java.sun.com/xml/ns/javaee" version = "2.5">
+     <servlet>
+         <servlet-name> comingsoon </ servlet-name>
+         <servlet-class> mysite.server.ComingSoonServlet </ servlet-class>
+     </ servlet>
+     <servlet-mapping>
+         <servlet-name> comingsoon </ servlet-name>
+         <url-pattern> / * </ url-pattern>
+     </ servlet-mapping>
+</ web-app>
+```
+
+
+###Configurar los mapeos de los Servlet
+
+
+
 Init Parameters:
 
 * Los Servlets pueden tener parámetros de inicialización dentro del DD.
@@ -84,4 +112,3 @@ public class TestInitParams extends HttpServlet {
     }
 }
 ```
-
