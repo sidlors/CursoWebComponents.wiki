@@ -12,15 +12,30 @@
 
 Un objeto HttpSession puede mantener el estado de conversación entre las distintas solicitudes del mismo cliente.
 
+:eyes: 
+![](http://snag.gy/NlRhJ.jpg)
+
 * Lo podemos utilizar para almacenar todo lo que se le devuelve al cliente en todas las solitudes que hace el cliente durante una sesión.
 
 ![](http://snag.gy/LGTfL.jpg)
 
-Solo recuerda que el uso de HttpSession implica lo siguiente:
+Programaticamente lo que tenemos que hacer es:
 
-* Le tienes que decir al contenedor que quieres crear o usar una sesión. (HttpSesion session = new HttpSession())
-* El contenedor se encarga de generar el ID de sesión, y crear un nuevo objeto Cookie.
-* Completa el ID de sesión en la cookie, y el establece la cookie como parte de la respuesta.
-* Y en las solicitudes posteriores, el contenedor recibe el ID de sesión de la cookie
+* damos un getSession al request para una sesión, y el contenedor inicia todo, y no te preocupas por:
+  + Generan el identificador de sesión único.
+  + Hacer el nuevo objeto Cookie.
+  + Asociar el ID de sesión con la cookie.
+  + Establece la cookie en la respuesta
 
+Ejemplo:
+
+```java
+HttpSession session = request.getSession();
+```
+
+:eyes: 
+
+La siguiente es una lista de los metodos mas interesantes e importantes que tiene la Interface HttpSession
+
+![](http://snag.gy/2iE0m.jpg)
 
