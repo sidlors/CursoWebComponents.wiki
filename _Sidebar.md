@@ -20,7 +20,7 @@ Index
    + [HttpSession](Module3#httpsession)
    + [Cookies](Module3#uso-de-cookies-en-java)
    + [rescritura de URL's]()
-  + [Practica 4](Practica4)
+[Practica 3](Practica3)
 * [Configurando tu Aplicacion Web](Module4)
 * [Implementar el patron MVC](Module5)
   + [Practica 5](Practica5)
