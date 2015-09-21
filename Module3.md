@@ -7,6 +7,13 @@
 1. [Usar Cookies para el manejo de sesiones]()
 1. [Usar la rescritura de URL's para manejo de sesiones]()
 
+###Formularios y Servlets
+
+Tipicamente una aplicacion web requiere de formularios como input por parte del cliente y servlets que procesen dichas entradas, validar, aplicar logica de negocio, almacenar datos en BD, redireccionar salidas, etc..
+
+![](http://www.codejava.net/images/articles/javaee/servlet/handling-form/form%20submit%20workflow.png)
+
+El siguiente es un ejemplo de formulario en html
 
 ###HttpSession
 
@@ -21,7 +28,7 @@ Un objeto HttpSession puede mantener el estado de conversación entre las distin
 
 Programaticamente lo que tenemos que hacer es:
 
-* damos un getSession al request para una sesión, y el contenedor inicia todo, y no te preocupas por:
+* Damos un getSession() al request para crear una sesión, y el contenedor inicia todo, y no te preocupas por:
   + Generan el identificador de sesión único.
   + Hacer el nuevo objeto Cookie.
   + Asociar el ID de sesión con la cookie.
@@ -33,7 +40,10 @@ Ejemplo:
 HttpSession session = request.getSession();
 ```
 
-:eyes: 
+
+
+:eyes: Si lo que quieres es que no se cree la session recuerda ocupar el metodo con parametro booleano false.
+**HttpSession session = request.getSession(false);**
 
 La siguiente es una lista de los metodos mas interesantes e importantes que tiene la Interface HttpSession
 
