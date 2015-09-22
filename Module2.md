@@ -66,13 +66,11 @@ El ServletContext es un **objeto de configuraciones a nivel de aplicacion**, est
 El ServletConfig es un **objeto de configuraciones a nivel Servlet**, esto es, cada servlet tiene su propio  ServletConfig y ya sea que declaremos parametros iniciales en el [Deployment Descriptor]() o por [anotacion] 
 
 
-ServletConfig es uno por Servlet mientras que ServletContext es uno por  app web
-
-
-
 * Cada Servlet en la app tiene su propio ServletConfig. 
 * El Contenedor crea un ServletContext cuando la web app es deployed.
 * Hacer un context disponible para cada Servlet y JSP.  
+
+![](https://www.dropbox.com/s/8n7j19f2xigl35z/servletContext.jpg?dl=0)
 
 ###Definamos las clases Listeners
 
