@@ -63,7 +63,7 @@ El ServletContext es un **objeto de configuraciones a nivel de aplicacion**, est
 <web-app>
 ```
 
-El ServletConfig es un **objeto de configuraciones a nivel Servlet**, esto es, cada servlet tiene su propio  ServletConfig y ya sea que declaremos parametros iniciales en el [Deployment Descriptor]() o por [anotacion] 
+El ServletConfig es un **objeto de configuraciones a nivel Servlet**, esto es, cada servlet tiene su propio  ServletConfig y ya sea que declaremos parametros iniciales en el [Deployment Descriptor]() o por [anotacion]() 
 
 
 * Cada Servlet en la app tiene su propio ServletConfig. 
