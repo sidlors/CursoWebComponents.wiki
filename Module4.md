@@ -12,9 +12,6 @@
 
 El descriptor de despliegue (web.xml) de las aplicacionse Java web utilizan este archivo descriptor de despliegue **para determinar la URL se asignan a los servlets**, **que URLs requieren autenticación**, y muchas otras configuraciones para una aplicacion. Este archivo se denomina web.xml, y reside en el .WAR de la aplicación en el directorio /WEB-INF. web.xml es parte del estándar de servlets para aplicaciones web.
 
-:eyes: 
-**Recuerda que TODA configuracion en el web.xml le corresponde una configuracion por anotacion**
-
 El descriptor de despliegue de una aplicación web describe las clases, los recursos y la configuración de la aplicación y la forma en que el servidor web los utiliza para servir las peticiones web. Cuando el servidor web recibe una solicitud para la aplicación, que utiliza el descriptor de despliegue para asignar la dirección URL de la solicitud para el código que debe manejar la petición.
 
 He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la mysite.server.ComingSoonServlet clase servlet:
@@ -39,17 +36,33 @@ He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la m
 ###Init Parameters (A nivel Contexto y a nivel Servlet)
 
 
-* Los Servlets pueden tener parámetros de inicialización dentro del DD.
+* Los Servlets pueden tener parámetros de inicialización dentro del DD o bien en la anotacion de 
 
 DD:
 ```xml
-<servlet>
-…
-<init-param>
-<param-name>adminEmail</param-name>
-<param-value>likewecare@wickedlysmart.com</param-value>
-</init-param>
-</servlet>
+  <servlet>
+        <servlet-name>MyServlet</servlet-name>
+        <servlet-class>servlets.MyServlet</servlet-class>
+        <init-param>
+           <param-name>email</param-name>
+           <param-value>sidlors@gmail.com</param-value>
+        </init-param>
+  </servlet>
+  <servlet-mapping>
+        <servlet-name>MyServlet</servlet-name>
+        <url-pattern>/MyServlet</url-pattern>
+   </servlet-mapping>
+```
+
+La version en anotacion seria la siguiente:
+:eyes:
+
+```java
+@WebServlet(name = "MyServlet", urlPatterns = {"/MyServlet"}, 
+            initParams = {@WebInitParam(name = "email", value = "sidlors@gmail.com")})
+public class MyServlet extends HttpServlet {
+    ...
+}
 ```
 
 Codigo del Servlet:
@@ -113,6 +126,4 @@ public class TestInitParams extends HttpServlet {
     }
 }
 ```
-
-
 
