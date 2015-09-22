@@ -50,6 +50,30 @@ y un HttpServletResponse como argumento.
 
 ![](http://snag.gy/WbuW0.jpg)
 
+
+###ServletConfig && ServletContext 
+
+El ServletContext es un **objeto de configuraciones a nivel de aplicacion**, esto es, cada aplicacion web  tiene su propio ServletContext. estos parametros van declarados en el web.xml por medio de la etiqueta
+```xml
+<web-app>
+    <context-param>
+        <param-name></param-name>
+        <param-value></param-value>
+    </context-param>
+<web-app>
+```
+
+El ServletConfig es un **objeto de configuraciones a nivel Servlet**, esto es, cada servlet tiene su propio  ServletConfig y ya sea que declaremos parametros iniciales en el [Deployment Descriptor]() o por [anotacion] 
+
+
+ServletConfig es uno por Servlet mientras que ServletContext es uno por  app web
+
+
+
+* Cada Servlet en la app tiene su propio ServletConfig. 
+* El Contenedor crea un ServletContext cuando la web app es deployed.
+* Hacer un context disponible para cada Servlet y JSP.  
+
 ###Definamos las clases Listeners
 
 Se define una clase **Listener** como una implementación de una interfaz. [Tabla]() se enumeran los eventos que pueden ser monitoreados y la interfaz correspondiente que debe implementarse. Cuando se invoca un método oyente que se transmite de un evento que contiene información apropiada para el evento. Por ejemplo, los métodos de la interfaz *HttpSessionListener* se pasan un *HttpSessionEvent*, que contiene una HttpSession.
