@@ -19,6 +19,11 @@ Desarrollo guiado por pruebas de software, o Test-driven development (TDD) es un
 
 ###Integración Continúa
 
+
+La integración continua (continuous integration en inglés) es una práctica de ingeniería de software propuesto inicialmente por Martin Fowler que consiste en hacer integraciones automáticas de un proyecto lo más a menudo posible para así poder detectar fallos cuanto antes. Entendemos por integración la compilación y ejecución de pruebas de todo un proyecto.
+
+El proceso suele ser: cada cierto tiempo (horas), descargarse el codigo fuente desde el control de versiones (por ejemplo CVS, Git, Subversion, Mercurial o Microsoft Visual SourceSafe) compilarlo, ejecutar pruebas y generar informes.
+
 |Herramienta| Uso |Referencia|
 |---|---|---|
 |Maven| Automatización de la generación de artefactos.| http://maven.apache.org/|
