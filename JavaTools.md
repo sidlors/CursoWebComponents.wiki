@@ -51,7 +51,7 @@ El proceso suele ser: cada cierto tiempo (horas), descargarse el codigo fuente d
 |Crucible|Revisiones de código|http://www.atlassian.com/software/crucible/|
 |Sonar|Panel de Control de la calidad del código|http://sonar.codehaus.org/|
 
- ![image alt text](https://youtu.be/rQISsvGelns)
+ [![image alt text](https://pbs.twimg.com/media/CO2iCkcVAAA8yoS.png)](https://youtu.be/rQISsvGelns)
 
 ###Control de la Configuración
 
