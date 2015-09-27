@@ -51,7 +51,7 @@ El proceso suele ser: cada cierto tiempo (horas), descargarse el codigo fuente d
 |Crucible|Revisiones de código|http://www.atlassian.com/software/crucible/|
 |Sonar|Panel de Control de la calidad del código|http://sonar.codehaus.org/|
 
- 
+ ![image alt text](https://youtu.be/rQISsvGelns)
 
 ###Control de la Configuración
 
@@ -62,5 +62,4 @@ El proceso suele ser: cada cierto tiempo (horas), descargarse el codigo fuente d
 |Puppet|Administración de la configuración de los ambientes. Automatización de la generación de nuevas instancias de un tipo de ambiente.|http://www.puppetlabs.com/|
 |dbdeploy|Administración del control de cambios a base de datos|http://dbdeploy.com/|
 |TortoiseSVN|Cliente del repositorio de código|http://tortoisesvn.tigris.org/|
-
 
