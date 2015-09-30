@@ -10,7 +10,7 @@
 
 Tipicamente una aplicacion web requiere de formularios como input por parte del cliente y servlets que procesen dichas entradas, validar, aplicar logica de negocio, almacenar datos en BD, redireccionar salidas, etc..
 
-![](http://www.codejava.net/images/articles/javaee/servlet/handling-form/form%20submit%20workflow.png)
+[link](http://www.codejava.net/images/articles/javaee/servlet/handling-form/form%20submit%20workflow.png)
 
 El siguiente es un ejemplo de formulario en html
 
