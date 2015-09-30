@@ -1,4 +1,4 @@
-##Manejo de datos de un formularios y HttpSession
+#Manejo de datos de un formularios y HttpSession
 
 1. [Usando formularios HTML para recolectar datos del usuario y enviarlos a un servlet]()
 1. [Manejo de Sesiones en Java](Module3#manejo-de-sesiones-en-java)
@@ -14,7 +14,7 @@ Tipicamente una aplicacion web requiere de formularios como input por parte del 
 
 El siguiente es un ejemplo de formulario en html
 
-```html
+```jsp
  <form action="Procesa.do" method="POST">
             Name: <input type="text" name="name" /><br/>
             E-mail: <input type="text" name="email" /><br/>
