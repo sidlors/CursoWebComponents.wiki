@@ -37,7 +37,7 @@ Index
   + [Practica 7](Practica7)
 * [More Servlet Features](Module9)
   + [Practica 8](Practica8)
-* [Implementacion de Securidad](Module10)
+* [Implementacion de Seguridad](Module10)
   + [Practica 9](Practica9)
 
 * [Un DD completo!!](Deployment)
