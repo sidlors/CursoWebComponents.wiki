@@ -4,39 +4,38 @@ Si nuestra aplicación utiliza datos que son privados de su empresa o sus usuari
 
 ###Consideraciones de seguridad
 
-* No injeccion de código y datos
+* Garantizar la No injeccion de código y datos
 * El cifrado de datos en tránsito por la red
 * Autenticación y autorización de usuarios
 
 ###Características de seguridad de Java EE
 
-* Portátil, sin referencia directa al medio ambiente
-* Declarativo, puede ser aumentado programáticamente
-* Basado en la api de JAAS 
-* Usa JAAS para la interoperabilidad  
-* Modelo de seguridad de punto a punto haciendo uso de credenciales donde sea necesario
+* Portátil, sin referencia directa al ambiente
+* Declarativo, puede ser manejado programáticamente
+* Basado en la api de [JAAS](http://www.javaworld.com/article/2074873/java-web-development/all-that-jaas.html)
+* Usa JAAS para la interoperabilidad de tecnoligias java
+* El modelo de seguridad es de punto a punto haciendo uso de credenciales donde sea necesario
 
-
-Seguridad de Java EE da soporte a conjunto de funcionalidades de tipo seguridad a una aplicacion JEE.
+La seguridad de Java EE da soporte a conjunto de funcionalidades de tipo seguridad a una aplicacion JEE.
 
 Estas capacidades incluyen la **autenticación**, **autorización**, **integridad de datos** y **seguridad del transporte**. 
 
 Todo el mundo debemos de conocer los siguientes términos:
 
-**usuario** es una identidad individual, que se define en el almacenamiento identidad. El almacenamiento que puede ser un RDBMS, archivo plano o un servidor LDAP contiene atributos de usuario como nombre de usuario y contraseña. 
+**usuario** es una identidad individual, que se define en el almacenamiento identidad. El almacenamiento que puede ser un RDBMS, archivo plano o un servidor LDAP. Contiene atributos de usuario como nombre de usuario y contraseña. 
 
 **Grupo** es un conjunto de usuarios clasificados con un conjunto de características comunes que por lo general conducen a un conjunto de permisos comunes y niveles de acceso. 
 
-Un reino de Seguridad **Realm** es el canal de acceso para el servidor de aplicaciones de almacenamiento que contiene la autenticación del usuario y agrupar la información. 
+Reino de Seguridad (**Realm**) es el canal de acceso para el servidor al almacenamiento que contiene la autenticación del usuario y agrupacion de la información de este. 
 
-Un **rol** es un concepto Java EE para definir niveles de acceso. Un desarrollador de aplicaciones Java EE especifica qué funciones pueden acceder a qué conjunto de las funcionalidades de la aplicación. Estos roles son entonces asignados a usuarios y grupos que utilizan los archivos de configuración específicos del proveedor. 
+Un **rol** es un concepto Java EE para definir niveles de acceso. Un desarrollador de aplicaciones Java EE especifica qué funciones pueden acceder a qué conjunto de las funcionalidades de la aplicación. Estos roles son entonces asignados a usuarios y grupos. **los archivos de configuración de roles son específicos en cada proveedor**
 
 Un **principal** es una identidad con credenciales conocidos que se pueden autenticar usando un protocolo de autenticación. 
 
 Una **credencial** contiene o información de referencias utilizado para autenticar a un director de servicios de productos de Java EE. Contraseña es una credencial simple que se usa para la autenticación. Diferentes servidores de aplicaciones utilizan diferentes métodos para asignar usuarios, grupos y roles entre sí.
 
 
-En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones proporcionadas y apoyados con el descriptor de despliegue.
+En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones y con el descriptor de despliegue.
 
 
 ### Autenticación y autorización en el módulo Web
@@ -82,19 +81,59 @@ Los contenedores Java EE proporcionan algunos mecanismos de autenticación está
    + No cerrar implementa logout
    + No hay control en ventana de inicio de sesion
    + Requiere HTTPS para proteger la contraseña
-
 * DIGEST
     + No implementa cierres de sesión 
     + No hay control en ventana de inicio de sesion
     + Protege contraseña en el medio, pero no en el servidor 
-* FOMUMARIO 
+* FOMUMARIO (FORM)
     + Soporta logout 
     + Control completo sobre ventana de login
     + Requiere HTTPS para proteger la contraseña 
-* CLIENTE 
+* CLIENTE (CLIENT-CERT)
     + certificado Requiere cliente tenga un certificado de clave pública 
     + puede ser muy seguro
     + lo general sólo se utiliza para business-to-business
+
+los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
+utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto claro. 
+
+Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguiente fragmento en el web.xml
+
+```xml
+<login-config>
+    <auth-method>BASIC</auth-method>
+    <realm-name>file-realm</realm-name>
+</login-config>
+```
+En el método CLIENTE-CERT, los clientes autentican el servidor preguntando al servidor por su certificado digital y el servidor también pide al cliente que proporcione su certificado digital para autenticar su identidad. En este modo no se requiere nada, excepto que el cliente y el servidor debe tener un certificado expedido por una autoridad de certificación de confianza para el otro lado.
+
+Finalmente el método FORM permite que al desarrollador tener más control sobre autenticación, deja que les proporcionan sus propias credenciales recoger páginas. Así que, básicamente, crear una página de inicio de sesión y de inicio de sesión-err y dejamos que el servidor de aplicaciones utilizar estas páginas para recoger las credenciales de usuario y verificarlas. Para usar este método se debe incluir el siguiente fragmento de código en el archivo web.xml
+
+
+```xml
+<login-config>
+    <auth-method>FORM</auth-method>
+    <realm-name>file-realm</realm-name>
+    <form-login-config>
+       <form-login-page>auth/login.jsp</form-login-page>
+       <form-error-page>auth/login-error.jsp</form-error-page>
+    </form-login-config>
+</login-config>
+```
+
+El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth/login.jsp" sería:
+
+```jsp
+<form action=”j_security_check” method=”POST”>
+   <input type=”hidden” name=”A” value=”1”>
+   <input type=”hidden” name=”B” value=”2”>
+</form>
+```
+
+La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
+
+Ahora es el momento de dejar que el servidor de aplicaciones sabe donde los usuarios las credenciales se almacenan por lo que puede autenticar las credenciales recibidas con ellos y decidir si el usuario es auténtico o no. Este es donde descriptor de despliegue específico del proveedor entra en juego. Básicamente
+tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en reino de seguridad. Diferentes proveedores utilizan diferentes elementos de configuración para asignar roles a usuarios individuales y grupos de usuarios en la seguridad reino. La siguiente tabla muestra cómo una función se puede asignar a los usuarios y grupos en diferentes servidores de aplicaciones
 
 ![Authenticating the Caller](Authenticating the Caller)
 
