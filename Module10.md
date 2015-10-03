@@ -18,20 +18,22 @@ Si su aplicación utiliza datos que son privados de su empresa o sus usuarios, �
 
 ###Authenticating the Caller
 
-* BASIC
-   + No logout
-   + No control of login window
-   + Requires HTTPS to protect password
-* DIGEST
-   + No logout
-   + No control of login window
-   + Protects password on-the-wire, but not in server
-* FORM
-   + Supports logout
-   + Full control of login window
-   + Requires HTTPS to protect password
-* CLIENT CERTIFICATE
-   + Requires client to have a public key certificate
-   + Can be very secure
-   + Usually only used for business-to-business
+* BASIC 
+   + No cerrar implementa logout
+   + No hay control en ventana de inicio de sesion
+   + Requiere HTTPS para proteger la contraseña
 
+* DIGEST
+    + No implementa cierres de sesión 
+    + No hay control en ventana de inicio de sesion
+    + Protege contraseña en el medio, pero no en el servidor 
+* FOMUMARIO 
+    + Soporta logout 
+    + control completo sobre ventana de login
+    + Requiere HTTPS para proteger la contraseña 
+* CLIENTE 
+    + certificado Requiere cliente tenga un certificado de clave pública 
+    + puede ser muy seguro
+    + lo general sólo se utiliza para business-to-business
+
+![Authenticating the Caller](Authenticating the Caller)
