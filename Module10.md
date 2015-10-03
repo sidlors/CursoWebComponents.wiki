@@ -37,3 +37,94 @@ Si su aplicación utiliza datos que son privados de su empresa o sus usuarios, �
     + lo general sólo se utiliza para business-to-business
 
 ![Authenticating the Caller](Authenticating the Caller)
+
+###Declarative Authorization
+
+* Collect user credentials into a database
+* Platform dependent
+* Declare roles
+* <security-role> and <role-name> elements in deployment descriptor (web.xml )
+<security-role>
+<description>
+
+Necesitamos crear/aliminar subastas
+
+```xml
+< /description>
+<role-name>auction-admin< /role-name>
+</security-role>
+ <security-constraint>
+      <display-name>Constraint1</display-name>
+      <web-resource-collection>
+         <web-resource-name>Private</web-resour ce-name>
+         <description/>
+         <url-pattern>/PrivateServlet</url-pattern>
+      </web-resource-collection>
+      <auth-constraint>
+         <description/>
+          < role-name>Trusted< /role-name>
+      </auth-constraint>
+ </security-constraint>
+```
+En una anotacion
+
+```java
+@ServletSecurity( @HttpConstraint( rolesAllowed = "Trusted"))
+```
+
+Using Programmatic Authorization
+* mas costosa que declarata
+* Dificil de dar mantenimiento
+* mas propensa a errores
+* HttpServletRequest provee de los metodos:
+  + boolean isUserInRole(String role)
+  + Principal getUserPrincipal()
+
+##Mapeo de referencia de roles
+
+* Roles declaradas en tiempo de despliegue no existen en el momento de la codificación, por lo que el programador utiliza una referencia
+* Referencias de roles se asignan en el descriptor de despliegue
+
+```xml
+<web-app>
+<servlet>
+<servlet-name>AuctionManager</servlet-name>
+<servlet-class>web.AuctionManagerServlet</servlet-c lass>
+<security-role-ref>
+<description>
+```
+tiene que ser capaz de crear y eliminar las subastas
+```xml
+   </description>
+   <role-name>auction-admin< /role-name>
+   < role-link>Administrator< /role-link>
+   </security-role-ref>
+  </servlet>
+```
+El nombre en <role-link> es usado en codigo
+
+##Enforcing Encrypted Transport
+
+* In the deployment descriptor
+
+< security-constraint>
+<display-name>Constraint1</display-name>
+< web-resource-collection>
+<web-resource-name>Private</web-resou rce-name>
+<description/>
+< url-pattern>/PrivateServlet< /url-pattern>
+< /web-resource-collection>
+<auth-constraint>
+<description/>
+<role-name>Trusted</role-name>
+</auth-constraint>
+ < user-data-constraint>
+ <description/>
+ < transport-guarantee>CONFIDENTIAL< /transport-guarantee>
+ < /user-data-constraint>
+ < /security-constraint>
+
+En una anotacion:
+
+@ServletSecurity(@HttpConstraint(transportGuarantee
+= TransportGuarantee.CONFIDENTIAL))
