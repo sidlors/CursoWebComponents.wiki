@@ -33,6 +33,45 @@ Un **principal** es una identidad con credenciales conocidos que se pueden auten
 
 Una **credencial** contiene o información de referencias utilizado para autenticar a un director de servicios de productos de Java EE. Contraseña es una credencial simple que se usa para la autenticación. Diferentes servidores de aplicaciones utilizan diferentes métodos para asignar usuarios, grupos y roles entre sí.
 
+
+En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones proporcionadas y apoyados con el descriptor de despliegue.
+
+
+### Autenticación y autorización en el módulo Web
+
+:eyes: Ejemplo: 
+
+El siguiente fragmento indica al servidor de aplicaciones para que sólo se administre acceder a un recurso con una url /mgr/* en nuestra aplicación web URL.
+
+```xml
+<security-constraint>
+    <display-name>mgr resources</display-name>
+    <web-resource-collection>
+        <web-resource-name>managers</web-resource-name>
+        <description/>
+        <url-pattern>/mgr/*</url-pattern>
+        <http-method>GET</http-method>
+        <http-method>PUT</http-method>
+        <http-method>POST</http-method>
+    </web-resource-collection>
+    <auth-constraint>
+       <description/>
+       <role-name>manager</role-name>
+    </auth-constraint>
+</security-constraint>
+<security-role> 
+     <description>All Manager </description> 
+     <role-name>manager</role-name> 
+</security-role>
+```
+Con estas lineas en el DD hemos definido una restricción de seguridad, definimos un conjunto de recursos  
+URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Luego nos permitimos el papel gestor para acceder a la recursos limitados. El patrón de URL puede especificar cualquier cosa, desde una
+Servlet a un conjunto de archivos JSP. Podemos incluir tantos papeles como que necesitamos en el auth-constraintelement.
+
+Cualquier función de seguridad se hace referencia en los auth-constraintelements debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el papel directivo.
+
+Hasta ahora hemos dicho qué papel tiene acceso al recurso seguro, pero todavía necesario para que el servidor de aplicaciones sabe cómo autenticar los usuarios y más tarde sobre cómo determinar qué funciones el usuario tiene
+
 ###Authenticating the Caller
 
 * BASIC 
