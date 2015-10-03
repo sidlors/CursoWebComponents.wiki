@@ -57,10 +57,10 @@ Una **credencial** contiene o información de referencias utilizado para autenti
 
 ###Declarative Authorization
 
-* Collect user credentials into a database
-* Platform dependent
-* Declare roles
-* <security-role> and <role-name> elements in deployment descriptor (web.xml )
+* Colleccion de credenciales de usuarios en unadatabase
+* dependiente de la plataforma
+* roles declarados
+* <security-role> and <role-name> son elementos en el deployment descriptor (web.xml )
 <security-role>
 <description>
 
@@ -73,13 +73,13 @@ Necesitamos crear/aliminar subastas
  <security-constraint>
       <display-name>Constraint1</display-name>
       <web-resource-collection>
-         <web-resource-name>Private</web-resour ce-name>
+         <web-resource-name>Private</web-resource-name>
          <description/>
          <url-pattern>/PrivateServlet</url-pattern>
       </web-resource-collection>
       <auth-constraint>
          <description/>
-          < role-name>Trusted< /role-name>
+          <role-name>Trusted</role-name>
       </auth-constraint>
  </security-constraint>
 ```
@@ -114,8 +114,8 @@ El uso Programatico de Autorizacion, trae con concecuencia:
 tiene que ser capaz de crear y eliminar las subastas
 ```xml
    </description>
-   <role-name>auction-admin< /role-name>
-   < role-link>Administrator< /role-link>
+   <role-name>auction-admin</role-name>
+   <role-link>Administrator</role-link>
    </security-role-ref>
   </servlet>
 ```
