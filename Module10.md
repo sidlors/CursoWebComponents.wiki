@@ -17,9 +17,11 @@ Si nuestra aplicación utiliza datos que son privados de su empresa o sus usuari
 * Modelo de seguridad de punto a punto haciendo uso de credenciales donde sea necesario
 
 
-Seguridad de Java EE da soporte a conjunto de funcionalidades de seguridad en el nivel de especificación. Estas capacidades incluyen la **autenticación**, **autorización**, **integridad de datos** y **seguridad del transporte**. 
+Seguridad de Java EE da soporte a conjunto de funcionalidades de tipo seguridad a una aplicacion JEE.
 
-Antes de profundizar en la seguridad de Java EE, todo el mundo debemos de conocer los siguientes términos:
+Estas capacidades incluyen la **autenticación**, **autorización**, **integridad de datos** y **seguridad del transporte**. 
+
+Todo el mundo debemos de conocer los siguientes términos:
 
 **usuario** es una identidad individual, que se define en el almacenamiento identidad. El almacenamiento que puede ser un RDBMS, archivo plano o un servidor LDAP contiene atributos de usuario como nombre de usuario y contraseña. 
 
@@ -41,7 +43,7 @@ En el módulo Web podemos aplicar la autenticación, autorización y encriptaci�
 
 :eyes: Ejemplo: 
 
-El siguiente fragmento indica al servidor de aplicaciones para que sólo se administre acceder a un recurso con una url /mgr/* en nuestra aplicación web URL.
+El siguiente fragmento indica al servidor de aplicaciones para que sólo se administre acceder a recursos que *matchen* con una url /mgr/* en nuestra aplicación web URL.
 
 ```xml
 <security-constraint>
@@ -60,7 +62,7 @@ El siguiente fragmento indica al servidor de aplicaciones para que sólo se admi
     </auth-constraint>
 </security-constraint>
 <security-role> 
-     <description>All Manager </description> 
+     <description>All Manager</description> 
      <role-name>manager</role-name> 
 </security-role>
 ```
@@ -68,11 +70,13 @@ Con estas lineas en el DD hemos definido una restricción de seguridad, definimo
 URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Luego nos permitimos el papel gestor para acceder a la recursos limitados. El patrón de URL puede especificar cualquier cosa, desde una
 Servlet a un conjunto de archivos JSP. Podemos incluir tantos papeles como que necesitamos en el auth-constraintelement.
 
-Cualquier función de seguridad se hace referencia en los auth-constraintelements debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el papel directivo.
+Cualquier rol de seguridad referenciadp en la etiqueta *<auth-constraint>* debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el rol *manager*.
 
-Hasta ahora hemos dicho qué papel tiene acceso al recurso seguro, pero todavía necesario para que el servidor de aplicaciones sabe cómo autenticar los usuarios y más tarde sobre cómo determinar qué funciones el usuario tiene
+Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y más tarde cómo determinar qué roles tiene el usuario.
 
-###Authenticating the Caller
+Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
+
+###Autenticación del caller
 
 * BASIC 
    + No cerrar implementa logout
