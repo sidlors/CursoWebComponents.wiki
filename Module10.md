@@ -72,10 +72,11 @@ En una anotacion
 @ServletSecurity( @HttpConstraint( rolesAllowed = "Trusted"))
 ```
 
-Using Programmatic Authorization
-* mas costosa que declarata
+El uso Programatico de Autorizacion, trae con concecuencia:
+
+* Mas costosa que declarata
 * Dificil de dar mantenimiento
-* mas propensa a errores
+* Mas propensa a errores
 * HttpServletRequest provee de los metodos:
   + boolean isUserInRole(String role)
   + Principal getUserPrincipal()
@@ -83,14 +84,14 @@ Using Programmatic Authorization
 ##Mapeo de referencia de roles
 
 * Roles declaradas en tiempo de despliegue no existen en el momento de la codificación, por lo que el programador utiliza una referencia
-* Referencias de roles se asignan en el descriptor de despliegue
+* Las referencias de roles se asignan en el descriptor de despliegue
 
 ```xml
 <web-app>
 <servlet>
-<servlet-name>AuctionManager</servlet-name>
-<servlet-class>web.AuctionManagerServlet</servlet-c lass>
-<security-role-ref>
+   <servlet-name>AuctionManager</servlet-name>
+   <servlet-class>web.AuctionManagerServlet</servlet-class>
+   <security-role-ref>
 <description>
 ```
 tiene que ser capaz de crear y eliminar las subastas
@@ -106,25 +107,24 @@ El nombre en <role-link> es usado en codigo
 ##Enforcing Encrypted Transport
 
 * In the deployment descriptor
-
+```xml
 < security-constraint>
-<display-name>Constraint1</display-name>
-< web-resource-collection>
-<web-resource-name>Private</web-resou rce-name>
-<description/>
-< url-pattern>/PrivateServlet< /url-pattern>
-< /web-resource-collection>
-<auth-constraint>
-<description/>
-<role-name>Trusted</role-name>
-</auth-constraint>
- < user-data-constraint>
- <description/>
- < transport-guarantee>CONFIDENTIAL< /transport-guarantee>
- < /user-data-constraint>
- < /security-constraint>
-
+   <display-name>Constraint1</display-name>
+   <web-resource-collection>
+      <web-resource-name>Private</web-resource-name>
+      <description/>
+      <url-pattern>/PrivateServlet</url-pattern>
+   </web-resource-collection>
+   <auth-constraint>
+      <description/>
+      <role-name>Trusted</role-name>
+   </auth-constraint>
+   <user-data-constraint>
+      <description/>
+      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+      </user-data-constraint>
+      </security-constraint>
+```
 En una anotacion:
 
-@ServletSecurity(@HttpConstraint(transportGuarantee
-= TransportGuarantee.CONFIDENTIAL))
+@ServletSecurity(@HttpConstraint(transportGuarantee= TransportGuarantee.CONFIDENTIAL))
