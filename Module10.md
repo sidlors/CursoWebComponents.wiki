@@ -16,6 +16,23 @@ Si nuestra aplicación utiliza datos que son privados de su empresa o sus usuari
 * Usa JAAS para la interoperabilidad  
 * Modelo de seguridad de punto a punto haciendo uso de credenciales donde sea necesario
 
+
+Seguridad de Java EE da soporte a conjunto de funcionalidades de seguridad en el nivel de especificación. Estas capacidades incluyen la **autenticación**, **autorización**, **integridad de datos** y **seguridad del transporte**. 
+
+Antes de profundizar en la seguridad de Java EE, todo el mundo debemos de conocer los siguientes términos:
+
+**usuario** es una identidad individual, que se define en el almacenamiento identidad. El almacenamiento que puede ser un RDBMS, archivo plano o un servidor LDAP contiene atributos de usuario como nombre de usuario y contraseña. 
+
+**Grupo** es un conjunto de usuarios clasificados con un conjunto de características comunes que por lo general conducen a un conjunto de permisos comunes y niveles de acceso. 
+
+Un reino de Seguridad **Realm** es el canal de acceso para el servidor de aplicaciones de almacenamiento que contiene la autenticación del usuario y agrupar la información. 
+
+Un **rol** es un concepto Java EE para definir niveles de acceso. Un desarrollador de aplicaciones Java EE especifica qué funciones pueden acceder a qué conjunto de las funcionalidades de la aplicación. Estos roles son entonces asignados a usuarios y grupos que utilizan los archivos de configuración específicos del proveedor. 
+
+Un **principal** es una identidad con credenciales conocidos que se pueden autenticar usando un protocolo de autenticación. 
+
+Una **credencial** contiene o información de referencias utilizado para autenticar a un director de servicios de productos de Java EE. Contraseña es una credencial simple que se usa para la autenticación. Diferentes servidores de aplicaciones utilizan diferentes métodos para asignar usuarios, grupos y roles entre sí.
+
 ###Authenticating the Caller
 
 * BASIC 
