@@ -137,6 +137,47 @@ La página de login-error.jsp puede contener cualquier tipo de información que 
 Ahora es el momento de dejar que el servidor de aplicaciones sabe donde los usuarios las credenciales se almacenan por lo que puede autenticar las credenciales recibidas con ellos y decidir si el usuario es auténtico o no. Este es donde descriptor de despliegue específico del proveedor entra en juego. Básicamente
 tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en reino de seguridad. Diferentes proveedores utilizan diferentes elementos de configuración para asignar roles a usuarios individuales y grupos de usuarios en la seguridad reino. La siguiente tabla muestra cómo una función se puede asignar a los usuarios y grupos en diferentes servidores de aplicaciones
 
+|Application Server| Mapping Sample|
+|---|---|
+|GlassFish:|sun-web.xml
+<security-role-mapping>
+<role-name>manager</role-name>
+<principal-name>JoneDoe</principal-name>
+<group-name>managers</group-name>
+</security-role-mapping>|
+|Geronimo:|
+geronimo-web.xml
+<security-realm-name>file-realm</security-realm-name>
+<security> 
+<role-mapping> 
+<role role-name=”manager”> 
+<principal class=”org.apache.geronimo.security.realm.
+providers.GeronimoUserPrincipal” name=”JohnDoe” /> 
+<principal class=”org.apache.geronimo.security.realm.
+providers.GeronimoGroupPrincipal” name=”managers” /> 
+</role> 
+</role-mapping> 
+</security> 
+The realm need to be created as a top level realm in the application 
+server management console or it can be added to the web application 
+as a deployment module. Using the second way, the security realm will 
+be deployed along with the application and will be underployed when 
+we undeploy the application.|
+|JBoss: |
+jboss-web.xml
+The JBoss caseis different because JBoss uses the concept of Security 
+Domain which is definedin a separate descriptor file named jboss-web.
+xml and is located in the conf directory of server instance. Following 
+element is used to specify the security domain.
+<security-domain>java:/jaas/jboss-sec-domain</security-domain>
+For JBoss application server some of the declaration we specified 
+in *-web.xmlis moved to login-config.xmlwhich includes both role 
+mappings and security realm definition. A security domain can be 
+deployed with the enterprise application itself or it can be defined in 
+the global login-conf.xmlfile. A sample security domain definition is 
+shown [here]()|
+
+
 ![Authenticating the Caller](http://snag.gy/uEgDy.jpg)
 
 ###Declarative Authorization
