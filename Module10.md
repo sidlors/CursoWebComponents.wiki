@@ -37,6 +37,8 @@ Una **credencial** contiene o información de referencias utilizado para autenti
 
 En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones y con el descriptor de despliegue.
 
+![](http://snag.gy/uWdd8.jpg)
+
 
 ### Autenticación y autorización en el módulo Web
 
