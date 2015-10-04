@@ -245,7 +245,23 @@ El nombre en <role-link> es usado en codigo
 
 ##Enforcing Encrypted Transport
 
+Transport security ensures that no one can tamper with the data being sent to a client or data we receive from a client. Java EE specification lets us enforce the transport security in two levels.
+
+* CONFIDENTIAL:By using SSL, this level guarantees that our data is encrypted so that it cannot be deciphered by third parties and the data remains confidential.
+* INTEGRAL:By using SSL, this level guarantees that the data will not be modified in transit by third parties.
+* NONE:This level does not apply SSL, and lets the data transport happen as usual.
+
+We can enforce transport security in web.xml using the user-dataconstraint element which we should place inside the security-constraint tag containing the resource which need transport protection. For example we can add the following snippet inside the security-constraint of Listing 1 to enforce use of SSL when user is accessing manager 
+resources
+
+```xml
+<user-data-constraint>
+<transport-guarantee>CONFIDENTIAL</transport-guarantee>
+</user-data-constraint>
+```
+
 * In the deployment descriptor
+
 ```xml
 < security-constraint>
    <display-name>Constraint1</display-name>
