@@ -137,7 +137,7 @@ La página de login-error.jsp puede contener cualquier tipo de información que 
 Ahora es el momento de dejar que el servidor de aplicaciones sabe donde los usuarios las credenciales se almacenan por lo que puede autenticar las credenciales recibidas con ellos y decidir si el usuario es auténtico o no. Este es donde descriptor de despliegue específico del proveedor entra en juego. Básicamente
 tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en reino de seguridad. Diferentes proveedores utilizan diferentes elementos de configuración para asignar roles a usuarios individuales y grupos de usuarios en la seguridad reino. La siguiente tabla muestra cómo una función se puede asignar a los usuarios y grupos en diferentes servidores de aplicaciones
 
-![Authenticating the Caller](Authenticating the Caller)
+![Authenticating the Caller](http://snag.gy/uEgDy.jpg)
 
 ###Declarative Authorization
 
