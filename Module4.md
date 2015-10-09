@@ -1,4 +1,4 @@
-##Configuring Your Web Application
+##Configurar nuestra apliacion web
 
 * [Describir el proposito del Deployment Descriptors (DD)](Module4#proposito-del-deployment-descriptor-dd)
 * [Configurar los mapeos de los Servlet]()
