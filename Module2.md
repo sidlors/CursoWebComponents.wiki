@@ -2,6 +2,7 @@
 
 1. [Endendamos el ciclo de vida de un Servlet](Module2#vamos-a-entender-el-ciclo-de-vida-de-un-servlet)
 2. [ServletConfig & ServletContext]()
+3. [Manejor de excepciones en una aplicación web]()
 
 ###Vamos a entender el ciclo de vida de un Servlet
 
