@@ -1,2 +1,2 @@
-###Clase del 9 de AGOSTO  2015
+###Clase del 9 de OCTUBRE  2015
 
