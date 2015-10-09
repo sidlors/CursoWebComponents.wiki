@@ -48,7 +48,7 @@ Programaticamente basta con implementar alguna de las interfaces de la siguiente
 **ServletContextListener** Con esta interface podemos realizar auditoria al inicio y destruccion del contexto
 de la aplicacion
 
-**ServletContextAttributeListener ** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve del contexto
+**ServletContextAttributeListener** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve del contexto
 
 **HttpSessionListener** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve de una sesion
 
