@@ -31,7 +31,7 @@ He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la m
 
 ###Definamos las clases Listeners
 
-Existen clases( o mejor dicho interfaces) muy poderosas con la que podremos realizar tareas de tipo *auditoria* de eventos a nivel aplicacion web, son llamados **Listeners** pues estan a la escucha de eventos importantes de los componentes web.
+Existen clases( o mejor dicho interfaces) muy poderosas con la que podremos realizar tareas de tipo *auditoria* de eventos a nivel aplicacion web, son llamados **Listeners** pues estan a la escucha de eventos importantes de los componentes web como la HttpSession, HttpContext y la HttpRequest, cuando setteados un atributo a alguno de estos contexto nos puede llegar a interesar tomar el control a ese evento y realizar alguna lógica en particular.
 
 Programaticamente basta con implementar alguna de las interfaces de la siguiente [Tabla]() para tener disposicion de metodos que nos ayuden a estas tareas particulares.
 
@@ -45,45 +45,19 @@ Programaticamente basta con implementar alguna de las interfaces de la siguiente
 |Request|A servlet request has started being processed by web components|javax.servlet.ServletRequestListener and ServletRequestEvent|
 |Request|Attribute added, removed, or replaced|javax.servlet.ServletRequestAttributeListener and ServletRequestAttributeEvent|
 
+**ServletContextListener** Con esta interface podemos realizar auditoria al inicio y destruccion del contexto
+de la aplicacion
+
+**ServletContextAttributeListener ** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve del contexto
+
+**HttpSessionListener** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve de una sesion
+
+**HttpSessionActivationListener** Con esta interface podemos controlar lo que se hace antes y despues de activar una session (recuerda el timeout de cada sesion)
 
 
-Usaremos la anotacion @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
-
-```java
-javax.servlet.ServletContextListener
-javax.servlet.ServletContextAttributeListener
-javax.servlet.ServletRequestListener
-javax.servlet.ServletRequestAttributeListener
-javax.servlet..http.HttpSessionListener
-javax.servlet..http.HttpSessionAttributeListener
-For example, the following code snippet defines a listener that implements two of these interfaces:
-
-import javax.servlet.ServletContextAttributeListener;
-import javax.servlet.ServletContextListener;
-import javax.servlet.annotation.WebListener;
-
-@WebListener()
-public class SimpleServletListener implements ServletContextListener,
-        ServletContextAttributeListener {
-    ...
-```
-
-###Definamos las clases Listeners
-
-Se define una clase **Listener** como una implementación de una interfaz. [Tabla]() se enumeran los eventos que pueden ser monitoreados y la interfaz correspondiente que debe implementarse. Cuando se invoca un método oyente que se transmite de un evento que contiene información apropiada para el evento. Por ejemplo, los métodos de la interfaz *HttpSessionListener* se pasan un *HttpSessionEvent*, que contiene una HttpSession.
 
 
-|  Object |  Event | Listener Interface and Event Class  | 
-|---|---|--:|
-|Web context| Initialization and destruction  |javax.servlet.ServletContextListener and ServletContextEvent|
-|Web context| attribute added, removed, or replaced|javax.servlet.ServletContextAttributeListener and ServletContextAttributeEvent   |
-|Session|Creation, invalidation, activation, passivation, and timeout|javax.servlet.http.HttpSessionListener, javax.servlet.http.HttpSessionActivationListener, and HttpSessionEvent|
-|Session|Attribute added, removed, or replaced|javax.servlet.http.HttpSessionAttributeListener and HttpSessionBindingEvent|
-|Request|A servlet request has started being processed by web components|javax.servlet.ServletRequestListener and ServletRequestEvent|
-|Request|Attribute added, removed, or replaced|javax.servlet.ServletRequestAttributeListener and ServletRequestAttributeEvent|
-
-
-Usaremos la anotacion @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
+usamos @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
 
 ```java
 javax.servlet.ServletContextListener
@@ -103,9 +77,7 @@ public class SimpleServletListener implements ServletContextListener,
         ServletContextAttributeListener {
     ...
 ```
-
 ###Init Parameters (A nivel Contexto y a nivel Servlet)
-
 
 * Los Servlets pueden tener parámetros de inicialización dentro del DD o bien en la anotacion de 
 
