@@ -11,8 +11,6 @@ Index
 * [Practica 1](Practica1)
 * [Desarrollo con Servlets](Module2)
   + [Ciclo de Vida del Servlet]()
-  + [Listeners]()
-  + [Excepciones]()
 * [Practica 2](Practica2)
 * [Manejar los datos de un formulario a un servlet](Module3)
   + [Uso de formularios]()
