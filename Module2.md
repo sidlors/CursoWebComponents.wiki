@@ -1,7 +1,7 @@
 ##Desarrollar un Servlet
 
 1. [Endendamos el ciclo de vida de un Servlet](Module2#vamos-a-entender-el-ciclo-de-vida-de-un-servlet)
-2. [ServletConfig && ServletContext]()
+2. [ServletConfig & ServletContext]()
 
 ###Vamos a entender el ciclo de vida de un Servlet
 
