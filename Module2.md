@@ -76,41 +76,7 @@ El ServletConfig es un **objeto de configuraciones a nivel Servlet**, esto es, c
 
 ![](https://www.dropbox.com/s/8n7j19f2xigl35z/servletContext.jpg?dl=0)
 
-###Definamos las clases Listeners
 
-Se define una clase **Listener** como una implementación de una interfaz. [Tabla]() se enumeran los eventos que pueden ser monitoreados y la interfaz correspondiente que debe implementarse. Cuando se invoca un método oyente que se transmite de un evento que contiene información apropiada para el evento. Por ejemplo, los métodos de la interfaz *HttpSessionListener* se pasan un *HttpSessionEvent*, que contiene una HttpSession.
-
-
-|  Object |  Event | Listener Interface and Event Class  | 
-|---|---|--:|
-|Web context| Initialization and destruction  |javax.servlet.ServletContextListener and ServletContextEvent|
-|Web context| attribute added, removed, or replaced|javax.servlet.ServletContextAttributeListener and ServletContextAttributeEvent   |
-|Session|Creation, invalidation, activation, passivation, and timeout|javax.servlet.http.HttpSessionListener, javax.servlet.http.HttpSessionActivationListener, and HttpSessionEvent|
-|Session|Attribute added, removed, or replaced|javax.servlet.http.HttpSessionAttributeListener and HttpSessionBindingEvent|
-|Request|A servlet request has started being processed by web components|javax.servlet.ServletRequestListener and ServletRequestEvent|
-|Request|Attribute added, removed, or replaced|javax.servlet.ServletRequestAttributeListener and ServletRequestAttributeEvent|
-
-
-Usaremos la anotacion @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
-
-```java
-javax.servlet.ServletContextListener
-javax.servlet.ServletContextAttributeListener
-javax.servlet.ServletRequestListener
-javax.servlet.ServletRequestAttributeListener
-javax.servlet..http.HttpSessionListener
-javax.servlet..http.HttpSessionAttributeListener
-For example, the following code snippet defines a listener that implements two of these interfaces:
-
-import javax.servlet.ServletContextAttributeListener;
-import javax.servlet.ServletContextListener;
-import javax.servlet.annotation.WebListener;
-
-@WebListener()
-public class SimpleServletListener implements ServletContextListener,
-        ServletContextAttributeListener {
-    ...
-```
 
 ###Manejor de Errores en los Servlet
 
