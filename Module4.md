@@ -31,7 +31,9 @@ He aquí un ejemplo web.xml simple que mapea todas las rutas de URL (/ *) a la m
 
 ###Definamos las clases Listeners
 
-Se define una clase **Listener** como una implementación de una interfaz. [Tabla]() se enumeran los eventos que pueden ser monitoreados y la interfaz correspondiente que debe implementarse. Cuando se invoca un método oyente que se transmite de un evento que contiene información apropiada para el evento. Por ejemplo, los métodos de la interfaz *HttpSessionListener* se pasan un *HttpSessionEvent*, que contiene una HttpSession.
+Existen clases( o mejor dicho interfaces) muy poderosas con la que podremos realizar tareas de tipo *auditoria* de eventos a nivel aplicacion web, son llamados **Listeners** pues estan a la escucha de eventos importantes de los componentes web.
+
+Programaticamente basta con implementar alguna de las interfaces de la siguiente [Tabla]() para tener disposicion de metodos que nos ayuden a estas tareas particulares.
 
 
 |  Object |  Event | Listener Interface and Event Class  | 
@@ -42,6 +44,7 @@ Se define una clase **Listener** como una implementación de una interfaz. [Tabl
 |Session|Attribute added, removed, or replaced|javax.servlet.http.HttpSessionAttributeListener and HttpSessionBindingEvent|
 |Request|A servlet request has started being processed by web components|javax.servlet.ServletRequestListener and ServletRequestEvent|
 |Request|Attribute added, removed, or replaced|javax.servlet.ServletRequestAttributeListener and ServletRequestAttributeEvent|
+
 
 
 Usaremos la anotacion @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
