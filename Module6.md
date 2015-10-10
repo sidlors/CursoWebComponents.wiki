@@ -9,6 +9,8 @@ Nos surgen las siguientes necesidades en el desarrollador de aplicaciones Java W
 * La buena noticia es que en existe un componente de JAVA EE llamado JSP que nos permite mezclar codigo tradicional Java y html con el uso del tag **scriptlet** <% ... %>
 * adicionalmente existen otras tag de jsp para brindarle versatilidad a nuestra construccion de paginas dinamicas html/jsp
 
+###jsp a servlet y ciclo de vida
+
 El contenedor mira tu JSP, la traduce a código fuente de Java, lo compila y pone a atender request de los clientes, bajo los mismos principios que hemos aprendido en Servlets
 
 ![](http://snag.gy/BZP1p.jpg)
