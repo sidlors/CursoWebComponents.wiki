@@ -115,3 +115,16 @@ sabemos que no será la ultima vez... :sunglasses:
 RMI significa Invocación Remote Method, un mecanismo que simplifica enormemente el proceso de obtención de
 objetos que se comunican a través de una red. Pasar la pagina y haremos una actualización rápida, en caso de que usted es un poco oxidado. ¿Por qué pensar en RMI aquí? Porque va a ayudar a hacer dos de los patrones de diseño J2EE más fácil de entender y apreciar.
 
+RMI hace la vida más fácil
+
+queremos que los objetos se comuniquen a través de la red. En otras palabras, queremos que un objeto en
+una JVM haga una invocación de método a un objecto remoto (es decir, un objeto en una diferente JVM), pero
+desea pretender que se está invocando al método en un objecto local comun y corriente. Eso es lo RMI nos da
+la capacidad de fingir (casi) que estamos haciendo una llamada al método local de un java tradicional.
+
+Expectativa:
+
+![](http://snag.gy/fooS3.jpg)
+
+Realidad:
+
