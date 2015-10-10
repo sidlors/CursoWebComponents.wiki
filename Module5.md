@@ -1,11 +1,9 @@
-###Implementing an MVC Design
-
-* [Patrones de diseño j2ee]()
-* [Conectando  model, View, y Controller en una solución MVC]()
-
 ###Design Patterns J2EE
 
-En el mundo real, las aplicaciones web pueden llegar a servcomplejas. Un sitio web popular puede llegar a cientos de miles de visitas por día. Para hacer frente a este tipo de volumen, la mayoría de los sitios web grandes crean arquitecturas de hardware complejas en las que el software y los datos se distribuyen a través de muchas máquinas.
+* [Patrones de diseño j2ee]()
+* [MVC]()
+
+En el mundo real, las aplicaciones web pueden llegar a ser complejas. Un sitio web popular puede llegar a cientos de miles de visitas por día. Para hacer frente a este tipo de volumen, la mayoría de los sitios web grandes crean arquitecturas de hardware complejas en las que el software y los datos se distribuyen a través de muchas máquinas.
 es decir ambientes distribuidos
 
 Una arquitectura común ya está probablemente ya estemos muy familiarizados es hardware en capas o "niveles" de funcionalidad. Agregar más equipos(nodos) a un nivel que se conoce como la escala horizontal, y se considera una de las mejores maneras de aumentar el rendimiento.
