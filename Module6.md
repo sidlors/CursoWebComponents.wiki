@@ -1,5 +1,6 @@
 * [JSP un hibrido html/java maravilloso]()
 * [JSP y su ciclo de vida](Module6#jsp-a-servlet-y-ciclo-de-vida)
+* [Objetos(variables) implicitas en un JSP](Module6#objetos-implicitos-en-un-jsp)
 
 ###JSP el Hibrido HTML/Java
 
