@@ -14,11 +14,27 @@ El contenedor mira tu JSP, la traduce a código fuente de Java, lo compila y pon
 
 ![](http://snag.gy/BZP1p.jpg)
 
+El Container toma lo escrito en un JSP, se traduce en un archivo fuente(.java) y a continuación lo compila que en una clase de servlet. 
+El Contenedor de carga la clase del servlet, lo instancia (llama al new del servlet) y lo inicializa, una vez inicializado crea un subproceso(un hilo o *thread*) independiente para cada solicitud, y llama al método de servicio del servlet.
 
+Por ejemplo, cuando usamos <%= %> (En adelante *Expression*) lo que haria ese motor de parseo jsp to java code seria lo siguiente:
 
+![](http://snag.gy/OHgP7.jpg)
 
+otro elemento/etiqueta de jsp muy importante es la *directiva* representada como <@... > que indica al parser de jsp alguna *meta-instuccion* que debera considerar prioritariamente para la transcripcion del jsp a .java
 
+Los imports por ejemplo que en java indican los paquetas de las clases a referenciar en el codigo serian asi en un jsp
 
+<@ import java.util.List>
 
+La declaración <%! ... %> es un elemento que nos servirá para declarar en él variables y/o métodos que queramos tener a nivel de clase una vez que el jsp es traducido a dicha clase.
+
+Cualquier cosa entre las etiquetas <%! y%> **se añade a la clase fuera del método de servicio**. Eso significa que podemos si quisiéramos también declarar variables y métodos estáticos con la palabra *static*
+
+![](http://snag.gy/0JGg7.jpg)
+
+:memo: 
+
+En teoría, sí, se podría definir otros miembros, incluyendo las clases internas, pero 99,9999% de las veces se suele usar la declaración (<%! ...%>) para declaraciones de métodos y variables.
 
 
