@@ -37,20 +37,19 @@ Estos patrones de diseño se han utilizado, probado y perfeccionado por otros de
 
 El trabajo más importante para una aplicación web es proporcionar al usuario final una experiencia fiable, útil y correcta. En otras palabras, el programa debe satisfacer los requisitos funcionales, tales como "seleccionar un estilo de cerveza" o "añadir una cerveza a mi carrito". Una vez que se haya asegurado que el sistema es compatible con los casos de uso, lo más probable es que se tenga que hacer frente a otro conjunto de requisitos de los que suceden detras de escenas, es decir, **los requisitos no funcionales**
 
-Aquí están tres de los más importantes no funcional
-requisitos que es probable que enfrentar:
+Aquí están tres de los más importantes requisitos no funcionales:
 
-  ###Performance
+  ### Performance
 
 Si nuestro sitio web es demasiado lento, podriamos(obviamente) perder usuarios. En este capítulo, vamos a ver cómo los patrones nos pueden ayudar a mejorar la experiencia de usuario y tener un rápido tiempo de respuesta, y cómo
 los patrones pueden ayudar a nuestro sistema a admir un número mayor de usuarios simultáneos (rendimiento). 
 (Más sobre esto cuando discutimos el Transfer Object.)
 
-  ###Modularity
+  ### Modularidad
 
 Para que las diferentes piezas de nuestra aplicación se ejecuten en diferentes "cajas" al mismo tiempo, nuestro software va a tener que ser modular ... y lo modular en java es siempre un camino correcto.
 
-  ##Flexibilidad, mantenibilidad y extensibilidad
+  ### Flexibilidad, mantenibilidad y extensibilidad
 
 Flexibilidad: necesitamos cambiar un sistema sin pasar por ciclos de desarrollo grandes. necesitamos
 realizar "switchear" a modo "oferta por tiempo limitado" en un escenario de "venta del buen fin" :expressionless: 
@@ -63,7 +62,7 @@ Los administradores pueden decidir reestructurar el nombrando de servicio, y ten
 ***Necesitamos que nuestra aplicación sea fácil de mantener.***
 
 Extensibilidad: Los chicos de marketing podrían necesitar una nueva característica para ñps cliente. nuestros usuarios podrían demandar apoya para una nueva característica en su navegadores. 
-***el sistema necesita que sea extensible!**
+***el sistema necesita que sea extensible!***
 
 Los patrones de diseño J2EE se basan fuertemente en los principios comunes que ya deberiamos conocer o al menos entender:
 
@@ -74,14 +73,12 @@ Los patrones de diseño J2EE se basan fuertemente en los principios comunes que 
 5. Aumentar el control declarativo (DD web.xml)
 
 
-
 ###El modelo MVC
 
-MVC es un patrón de diseño, que se ubica en la categoría de patrones arquitectónicos; este patrón se especifica bajo la proposición de dividir la aplicación en tres tipos de elementos, el modelo, las vistas (GUIs) y controladores. Estos elementos están separados por límites abstractos lo que convierte a MVC más paradigma que patrón, ya que la comunicación entre sí a través de esos límites no se especifica más. La manera en que los elementos dentro de MVC se comunican difieren y no sólo lo diferencia el tipo de aplicación que se está describiendo (Desktop, WEB),  sino también por la parte de la aplicación que actualmente está mirando (frontend, backend).
+MVC es un patrón de diseño, que se ubica en la categoría de patrones arquitectónicos; este patrón se especifica bajo la proposición de dividir la aplicación en tres tipos de elementos, el modelo, las vistas (GUIs) y controladores. Estos elementos están separados por límites abstractos lo que convierte a MVC más paradigma que patrón, ya que la comunicación entre sí a través de esos límites no se especifica más. 
 
 ![](https://ingeniods.files.wordpress.com/2013/10/2013-10-02_12h23_58.png?w=655)
 
-Sin embargo, en el centro de cada arquitectura MVC se encuentran presentaciones separadas lo que declara una división especifica entre los objetos de dominio que modelan nuestra percepción del mundo real (modelo de objetos), y la presentación de dichos objetos que son los elementos de la GUI que vemos en la pantalla (objetos de vista).
 
 MVC define la separación de estos tres tipos de elementos:
 
@@ -90,3 +87,31 @@ Modelo: elementos (objetos) que contienen los datos y definen la lógica para ma
 Vista: hace referencia a los elementos que representan algo visible en la interfaz de usuario, por ejemplo, un panel o botones. Con el fin de mostrar datos de los objetos de modelo es posible que desee crear sus propios objetos personalizados, como un gráfico, por ejemplo.
 
 Controlador: actúa como un mediador entre los objetos del modelo y la vista . Un objeto Controller comunica datos de ida y vuelta entre los objetos del modelo y de la vista. Un controlador también realiza todas las tareas específicas de la aplicación, tales como la entrada del usuario o la carga de procesamiento de datos de configuración. Por lo general un se puede ver un controlador por aplicación o ventana, en muchas aplicaciones, el controlador está estrechamente acoplado a la vista. Dado que los controladores son específicos de aplicaciones por lo general es muy difícil encontrar reutilización en otras aplicaciones.
+
+![](http://snag.gy/FCXuz.jpg)
+
+¿Cómo se  manejan los objetos remotos?
+
+Las cosas son bastante simple cuando todos los componentes de aplicaciones web (modelo, vista, controlador) están en el mismo servidor, se ejecuta enla misma JVM. Es simplemente un pojo obtener una referencia, llame a unmétodo. Pero Kim y Rachel ahora tienen que averiguar qué hacen cuando sus componentes del modelo son remotas a la aplicación web
+
+###JNDI y RMI, una visión general rápida
+
+Java y J2EE proporcionan mecanismos que manejan dos de los la mayoría de las dificultades comunes que surgen cuando los objetos tienen que comunicarse a través de una red de localización de objetos remotos,
+y gastos de toda la red de bajo nivel de comunicación / IO entre los objetos locales y remotos. (En otras palabras, la forma de encontrar objetos remotos y cómo invocar sus métodos.)
+
+JNDI en pocas palabras
+
+JNDI significa java name directory interface, y es una API para el acceso por nomenclatura a servicios de un directorio. JNDI brinda una red de una ubicación centralizada para encontrar cosas. Si tienes objetos que desee otra los programas de la red para encontrar y acceso, registrar sus objetos con JNDI. Cuando alguna otra programa quiere usar sus objetos, que programa utiliza JNDI para mirar hacia arriba.
+
+JNDI fabrica componentes re ubicación de la red Más fácil. Una vez que haya reubicado un componente, todo lo que necesita que hacer es decirle a JNDI la nueva ubicación. De esta manera, otra componente cliente sólo necesita saber cómo encontrar JNDI, sin saber a dónde los objetos registrados en JNDI se encuentra realmente.
+
+Por lo tanto, tenemos que mover algunos de nuestros componentes del modelo de descuento
+del hardware del servidor web y a los servidores de nivel empresarial.
+
+sabemos que no será la ultima vez... :sunglasses: 
+
+###RMI en pocas palabras
+
+RMI significa Invocación Remote Method, un mecanismo que simplifica enormemente el proceso de obtención de
+objetos que se comunican a través de una red. Pasar la pagina y haremos una actualización rápida, en caso de que usted es un poco oxidado. ¿Por qué pensar en RMI aquí? Porque va a ayudar a hacer dos de los patrones de diseño J2EE más fácil de entender y apreciar.
+
