@@ -26,7 +26,7 @@ Index
   + [Contexto y Servlet Parameters]()
   + [Listeners ServletContextListener](Module4#definamos-las-clases-listeners)
 * [Practica 4](Practica4)
-* [Implementar el patrón MVC](Module5)
+* [Patrones de diseño J2EE](Module5)
 * [Desarrollo con tecnología JavaServer Pages](Module6)
   + [Practica 5](Practica5)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
