@@ -49,4 +49,34 @@ jspInit (), jspDestroy() y _jspService ().
 
 ###Objetos implicitos en un JSP
 
+Existen los siguientes objetos implicitamente declarados en todo jsp, basta pues con recordad el nombre de la variable pre-cargada en todo jsp para hacer uso de sus metodos
+
 ![](http://snag.gy/3DWTh.jpg)
+
+###Ciclo de vida del JSP y parámetros de inicializacion
+
+Si se desea podemos sobreescribir el método jspInit(), el contenedor llama a este método en el inicio de la vida de este jsp ya como un servlet.
+
+considera el siguiente ejemplo y sus indicaciones
+
+![](http://snag.gy/jY2B2.jpg)
+
+
+En el método *jspInit()* se puede hacer ya el llamado a *getServletConfig()* y *getServletContext()* por ejemplo para leer los init params para un JSP ya que prácticamente dichos parametros se declaran igual que un servlet. La única diferencia es que tenemos que agregar una etiqueta <jsp-file> elemento dentro de la etiqueta <servlet> del web.xml.
+
+![](http://snag.gy/rmFyM.jpg)
+
+###Formas de settear Atributos a diferentes scopes en jsp y servlets
+
+![](http://snag.gy/w19r2.jpg)
+
+La operación inversa, el get de los atributos seria de la misma forma o usando que es algo como un comodin que busca scope por scope el atributo requerido **PageContext** obtiene los atributos de cualquier scope, incluyendo
+el scope de página **PageContext** para atributos vinculados a la pagina
+
+![](http://snag.gy/sW7gQ.jpg)
+
+
+
+
+
+
