@@ -1,6 +1,5 @@
 * [JSP un hibrido html/java maravilloso]()
-* [Los seis diferentes tipos de elementos JSP]()
-* [Cómo, por qué y cúando escribir un JSP]()
+
 
 ###JSP el Hibrido HTML/Java
 
