@@ -40,17 +40,17 @@ El trabajo más importante para una aplicación web es proporcionar al usuario f
 Aquí están tres de los más importantes no funcional
 requisitos que es probable que enfrentar:
 
-  1. Performance
+  ###Performance
 
 Si nuestro sitio web es demasiado lento, podriamos(obviamente) perder usuarios. En este capítulo, vamos a ver cómo los patrones nos pueden ayudar a mejorar la experiencia de usuario y tener un rápido tiempo de respuesta, y cómo
 los patrones pueden ayudar a nuestro sistema a admir un número mayor de usuarios simultáneos (rendimiento). 
 (Más sobre esto cuando discutimos el Transfer Object.)
 
-  2. Modularity
+  ###Modularity
 
 Para que las diferentes piezas de nuestra aplicación se ejecuten en diferentes "cajas" al mismo tiempo, nuestro software va a tener que ser modular ... y lo modular en java es siempre un camino correcto.
 
-  3. Flexibilidad, mantenibilidad y extensibilidad
+  ##Flexibilidad, mantenibilidad y extensibilidad
 
 Flexibilidad: necesitamos cambiar un sistema sin pasar por ciclos de desarrollo grandes. necesitamos
 realizar "switchear" a modo "oferta por tiempo limitado" en un escenario de "venta del buen fin" :expressionless: 
