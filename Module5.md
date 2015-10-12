@@ -109,7 +109,7 @@ Las aplicaciones empresariales no incluyen la inyección de combustible autotriz
 > 
 Los datos son en si la parte mas importante de este tipo de software, Incluso si hay un cambio fundamental en la empresa que instala una nueva aplicación para manejar un trabajo, los datos tienen que migrar a la nueva aplicación"
 
-[Martin Fowler Patterns of Enterprise Application Architecture]()
+[Martin Fowler Patterns of Enterprise Application Architecture](Module5#bibliografia-del-capitulo)
 
 Siguiendo con esta escueta pero interesante precision del autor podremos imaginar que a su vez la plataforma Java EE 6 nos sumerge a teconologias como RMI, JNDI, Objetos reomotos, que una vez aplicados, pueden llegar a ser un poco complejos de implementar, por lo cual el enfoque de los patrones de diseño para J2EE a su vez requieren que entendamos los siguientes conceptos
 
@@ -154,7 +154,7 @@ Realidad:
 
 ###Bibliografia del capitulo
 
-Patterns of Enterprise Application Architecture
+[Patterns of Enterprise Application Architecture]()
 por Martin Fowler, David Rice, Matthew Foemmel, Edward Hieatt, Robert Mee,
 Editorial Randy Stafford Addison Wesley November 05, 2002
 ISBN : 0-321-12742-0
