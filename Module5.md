@@ -155,7 +155,10 @@ Realidad:
 ###Bibliografia del capitulo
 
 [Patterns of Enterprise Application Architecture]()
+
 por Martin Fowler, David Rice, Matthew Foemmel, Edward Hieatt, Robert Mee,
+
 Editorial Randy Stafford Addison Wesley November 05, 2002
+
 ISBN : 0-321-12742-0
-Pages : 560
+
