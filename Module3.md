@@ -124,15 +124,32 @@ HttpSession session = request.getSession();
 :eyes: Si lo que quieres es que no se cree la session recuerda ocupar el metodo con parametro booleano false.
 **HttpSession session = request.getSession(false);**
 
+```java
+public void doGet(HttpServletRequest request, HttpServletResponse 
+response)throws IOException, ServletException {
+   response.setContentType(“text/html”);
+   PrintWriter out = response.getWriter();
+   out.println(“test sessions<br>”);
+   HttpSession session = request.getSession(false);
+   if (session==null) {
+       out.println(“no session was available”);
+       out.println(“making one...”);
+       session = request.getSession();
+   } else {
+       out.println(“there was a session!”);
+   }
+} 
+```
+_____________________________________
+
 La siguiente es una lista de los metodos mas interesantes e importantes que tiene la Interface HttpSession
 
 ![](http://snag.gy/2iE0m.jpg)
 
 
-**Contenedor hace todo el trabajo de las Cookies!**:neckbeard::neckbeard:
+**Contenedor hace todo el trabajo de las Cookies!**   :neckbeard:
 
-
-* Le tienes que decir al contenedor que quieres crear o usar una sesión.
+* le tienes que decir al contenedor que quieres crear o usar una sesión.
 * El contenedor se encarga de generar el ID de sesión, y crear un nuevo objeto Cookie.
 * Completa el ID de sesión en la cookie, y el establece la cookie como parte de la respuesta.
 * Y en las solicitudes posteriores, el contenedor recibe el ID de sesión de la cookie. 
@@ -164,5 +181,58 @@ public void doGet(HttpServletRequest request, HttpServletResponse response)throw
 }
 ```
 
+###¿Qué pasa Si el cliente no acepta cookies?
 
-###Uso de Cookies en Java
+* La mayoría de los navegadores tienen las cookies habilitadas
+* Pero esto no es seguro.
+* Si las cookies no están habilitadas, significa que el cliente nunca se unirá a la sesión. 
+* En otras palabras, el método isNew() siempre devolverá true.
+* Un cliente con las cookies desactivadas ignorara las cabeceras de respuesta "Set-Cookie“. 
+
+
+###Tecnica de URL rewriting (encodeURL)
+
+* Si el cliente tiene deshabilitadas las cookies, puedes usar URL rewriting para resolver el problema.
+* Es correcto agregar al final de la URL el ID de sesión.
+
+ESto haria que idsession se agregue a la url al final como un parametro adicional
+
+
+* URL rewriting solo se activa si las cookies fallan y solo si le dices que la en la respuesta agregue el ID a la URL.
+
+```jva
+public void doGet(HttpServletRequest request, HttpServletResponse 
+response)throws IOException {
+    response.setContentType(“text/html”);
+    PrintWriter out = response.getWriter();
+    HttpSession session = request.getSession();
+    out.println(“<html><body>”);
+    out.println(“<a href=\”” + response.encodeURL(“/BeerTest.do”) + “\”>click me</a>”);
+    out.println(“</body></html>”);
+}
+```
+
+* Agrega el ID de sesión a la URL.
+* Se puede hacer URL rewriting con JSP, pero no se preocupen por eso aun.
+
+Finalmente
+
+* Si se quiere redirigir la petición a una URL diferente,  y se desea seguir utilizando la sesión.
+* El método para cumplir con este objetivo es:
+
+```java
+response.encodeRedirectURL(“/BeerTest.do”)
+```
+
+###¿Cómo sabe el contenedor cuándo es seguro destruir la sesión?
+
+* Los objetos de sesiones ocupan recursos. 
+* No se desea que las sesiones permanezcan más tiempo del necesario. 
+* El protocolo HTTP no tiene ningún mecanismo para que el servidor pueda saber que el cliente se ha ido. 
+* Se desea que el contenedor reconozca cuando una sesión ha estado inactiva durante demasiado tiempo, y destruirla. 
+
+HttpSession interface
+
+* Cuando se llama a getSession() se obtiene una instancia de una clase que implementa la interfaz HttpSession
+
+![Htttp-Session interfaz]()
