@@ -147,6 +147,21 @@ Le preguntas a la solicitud por una sesión, y el contenedor inicia todo, y no t
 * Asociar el ID de sesión con la cookie.
 * Establece la cookie en la respuesta
 
+El siguiente codigo es un tipico ejemplo de como saber si una session ya existe
+
+```java
+public void doGet(HttpServletRequest request, HttpServletResponse response)throws IOException, ServletException {
+    response.setContentType("text/html");
+    PrintWriter out = response.getWriter();
+    out.println("Test session attributes<br>");
+    HttpSession session = request.getSession();
+    if (session.isNew()) {
+          out.println("This is a new session.");
+    } else {
+          out.println("Welcome back!");
+    }
+}
+```
 
 
 ###Uso de Cookies en Java
