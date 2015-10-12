@@ -129,7 +129,8 @@ La siguiente es una lista de los metodos mas interesantes e importantes que tien
 ![](http://snag.gy/2iE0m.jpg)
 
 
-Contenedor hace todo el trabajo de las Cookies!:
+**Contenedor hace todo el trabajo de las Cookies!**:neckbeard::neckbeard:
+
 
 * Le tienes que decir al contenedor que quieres crear o usar una sesión.
 * El contenedor se encarga de generar el ID de sesión, y crear un nuevo objeto Cookie.
