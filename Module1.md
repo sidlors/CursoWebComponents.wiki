@@ -173,3 +173,7 @@ la carpeta classes almacena los .class de nuestra aplicacion generando las carpe
 el resto de las carpetas seran almacenadas identicamente como nuestro proyecto en el IDE fue creado, es decir, si tenemos una carpeta "images", "js" estas apareceran identicamente mapeadas en el .war
 
 finalmente observa como web.xml (si es que existe pues **es opcional**) es almacenado dentro de WEB-INF.
+
+
+##Bibliografia del capitulo
+
