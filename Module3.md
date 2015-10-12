@@ -236,3 +236,9 @@ HttpSession interface
 * Cuando se llama a getSession() se obtiene una instancia de una clase que implementa la interfaz HttpSession
 
 ![Htttp-Session interfaz]()
+
+Tres maneras para terminar la sesión:
+
+* Se agoto el tiempo.
+* Invocando invalidate() en el objeto de HttpSession
+* El servidor esta caido.
