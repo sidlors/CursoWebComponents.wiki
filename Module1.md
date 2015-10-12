@@ -177,3 +177,9 @@ finalmente observa como web.xml (si es que existe pues **es opcional**) es almac
 
 ##Bibliografia del capitulo
 
+[Head First Servlets and JSP: Passing the Sun Certified Web Component Developer Exam]()
+* Series: Head First
+* Publisher: O'Reilly Media; Second Edition edition (April 4, 2008)
+
+
+
