@@ -96,22 +96,24 @@ Controlador: actúa como un mediador entre los objetos del modelo y la vista . U
 > 
 "Muchas personas escriben software, y a todos nos llaman desarrolladores de software. Sin embargo, hay
 tipos distintos de software, cada uno de los cuales tiene sus propios desafíos y complejidades. Esto sale cuando hablo con algunos de mis amigos en el campo de las telecomunicaciones. En cierto modo, las aplicaciones empresariales son mucho más fácil que las telecomunicaciones en software no tenemos problemasmuy duros cd multithreading, y no tenemos hardware y software de integración. Pero en otros aspectos es mucho más dificil. Las aplicaciones empresariales a menudo tienen datos y un montón de datps complejos a trabajar, junto con las reglas de negocio que no todas son de razonamiento lógico.
-
+> 
 Aunque algunas de las técnicas y los patrones son relevantes para todo tipo de software, muchos de ellos son relevantes para una sola rama en particular.
-
+> 
 En mi carrera me he concentrado en las aplicaciones empresariales, por lo que mis patrones [aquí]() son todos acerca de eso. (Otros términos para aplicaciones empresariales incluyen "sistemas de información" o, para aquellos con una larga memoria, "procesamiento de datos".) Pero lo que quiero decir con el término ***aplicación empresarial*** 
-
+> 
 No puedo dar una definición precisa, pero yo puede dar una idea de lo que quiero decir.
-
+> 
 Voy a empezar con ejemplos. Las aplicaciones empresariales incluyen nómina, registros de pacientes, seguimiento del envío, análisis de costo, la puntuación de crédito, seguros, cadena de suministro, contabilidad, servicio al cliente, divisas.etc...
-
+> 
 Las aplicaciones empresariales no incluyen la inyección de combustible autotriz, procesadores de texto, los controladores de ascensores, controladores químicos de plantas, centrales telefónicas, sistemas operativos, compiladores, o juegos. 
+> 
+Los datos son en si la parte mas importante de este tipo de software, Incluso si hay un cambio fundamental en la empresa que instala una nueva aplicación para manejar un trabajo, los datos tienen que migrar a la nueva aplicación"
 
-los datos son en si la parte mas importante de este tipo de software, Incluso si hay un cambio fundamental en la empresa que instala una nueva aplicación para manejar un trabajo, los datos tienen que migrar a la nueva aplicación"
+[Martin Fowler Patterns of Enterprise Application Architecture]()
 
-[Martin Fowler]()
+Siguiendo con esta escueta pero interesante precision del autor podremos imaginar que a su vez la plataforma Java EE 6 nos sumerge a teconologias como RMI, JNDI, Objetos reomotos, que una vez aplicados, pueden llegar a ser un poco complejos de implementar, por lo cual el enfoque de los patrones de diseño para J2EE a su vez requieren que entendamos los siguientes conceptos
 
-¿Cómo se  manejan los objetos remotos?
+###¿Cómo se  manejan los objetos remotos?
 
 Las cosas son bastante simple cuando todos los componentes de aplicaciones web (modelo, vista, controlador) están en el mismo servidor, se ejecuta enla misma JVM. Es simplemente un pojo obtener una referencia, llame a unmétodo. Pero Kim y Rachel ahora tienen que averiguar qué hacen cuando sus componentes del modelo son remotas a la aplicación web
 
