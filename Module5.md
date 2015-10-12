@@ -2,6 +2,7 @@
 
 * [Patrones de diseño j2ee]()
 * [MVC]()
+* [Bibliografia]()
 
 En el mundo real, las aplicaciones web pueden llegar a ser complejas. Un sitio web popular puede llegar a cientos de miles de visitas por día. Para hacer frente a este tipo de volumen, la mayoría de los sitios web grandes crean arquitecturas de hardware complejas en las que el software y los datos se distribuyen a través de muchas máquinas.
 es decir ambientes distribuidos
@@ -90,6 +91,11 @@ Controlador: actúa como un mediador entre los objetos del modelo y la vista . U
 
 ![](http://snag.gy/FCXuz.jpg)
 
+##Aplicaciones Empresariales
+
+
+
+
 ¿Cómo se  manejan los objetos remotos?
 
 Las cosas son bastante simple cuando todos los componentes de aplicaciones web (modelo, vista, controlador) están en el mismo servidor, se ejecuta enla misma JVM. Es simplemente un pojo obtener una referencia, llame a unmétodo. Pero Kim y Rachel ahora tienen que averiguar qué hacen cuando sus componentes del modelo son remotas a la aplicación web
@@ -99,7 +105,7 @@ Las cosas son bastante simple cuando todos los componentes de aplicaciones web (
 Java y J2EE proporcionan mecanismos que manejan dos de los la mayoría de las dificultades comunes que surgen cuando los objetos tienen que comunicarse a través de una red de localización de objetos remotos,
 y gastos de toda la red de bajo nivel de comunicación / IO entre los objetos locales y remotos. (En otras palabras, la forma de encontrar objetos remotos y cómo invocar sus métodos.)
 
-JNDI en pocas palabras
+###JNDI en pocas palabras
 
 JNDI significa java name directory interface, y es una API para el acceso por nomenclatura a servicios de un directorio. JNDI brinda una red de una ubicación centralizada para encontrar cosas. Si tienes objetos que desee otra los programas de la red para encontrar y acceso, registrar sus objetos con JNDI. Cuando alguna otra programa quiere usar sus objetos, que programa utiliza JNDI para mirar hacia arriba.
 
