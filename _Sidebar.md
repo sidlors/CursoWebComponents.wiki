@@ -2,7 +2,7 @@ Index
 
 * [Introducción al curso JWCDE 6](Home)
 * [Lo elemental de la web](Module1)
-  + [HTTP](Module1#http--html)
+  + [HTTP](Module1#http)
   + [HTTP methods](Module1#request-methods)
   + [Java para la web](Module1#introducci%C3%B3n-a-tecnolog%C3%ADas-de-aplicaciones-web)
   + [Servlets](Module1#que-es-un-servlet)
