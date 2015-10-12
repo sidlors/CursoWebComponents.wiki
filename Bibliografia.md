@@ -5,4 +5,4 @@
 * [JSTL in Action (Gratis)](http://it-ebooks.info/book/2109/)![](http://it-ebooks.info/images/ebooks/5/jstl_in_action.jpg)
 
 * [JSTL Sun microsystem](https://drive.google.com/file/d/0B1ZDulbxrdz6VktqZm16T1RZV28/view?usp=sharing)![](http://snag.gy/BoBjq.jpg)
-* [Patterns of Enterprise Application Architecture]ftp://ftp.heanet.ie/mirrors/sourceforge/w/we/webtune/Patterns%20of%20Enterprise%20Application%20Architecture.pdf)![](http://martinfowler.com/books/eaa.jpg)
+* [Patterns of Enterprise Application Architecture](ftp://ftp.heanet.ie/mirrors/sourceforge/w/we/webtune/Patterns%20of%20Enterprise%20Application%20Architecture.pdf)![](http://martinfowler.com/books/eaa.jpg)
