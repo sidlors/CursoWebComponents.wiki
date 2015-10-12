@@ -128,4 +128,21 @@ La siguiente es una lista de los metodos mas interesantes e importantes que tien
 
 ![](http://snag.gy/2iE0m.jpg)
 
+
+Contenedor hace todo el trabajo de las Cookies!:
+
+* Le tienes que decir al contenedor que quieres crear o usar una sesión.
+* El contenedor se encarga de generar el ID de sesión, y crear un nuevo objeto Cookie.
+* Completa el ID de sesión en la cookie, y el establece la cookie como parte de la respuesta.
+* Y en las solicitudes posteriores, el contenedor recibe el ID de sesión de la cookie. 
+´´´java
+HttpSession session = request.getSession();
+´´´
+• Le preguntas a la solicitud por una sesión, y el contenedor 
+inicia todo, y no te preocupas por:
+• Generan el identificador de sesión único.
+• Hacer el nuevo objeto Cookie.
+• Asociar el ID de sesión con la cookie.
+• Establece la cookie en la respuesta
+
 ###Uso de Cookies en Java
