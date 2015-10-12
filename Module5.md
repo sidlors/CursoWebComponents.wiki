@@ -154,7 +154,7 @@ Realidad:
 
 ###Bibliografia del capitulo
 
-[Patterns of Enterprise Application Architecture]()
+[Patterns of Enterprise Application Architecture](Bibliografia#patterns-of-enterprise-application-architecturegratis)
 
 por Martin Fowler, David Rice, Matthew Foemmel, Edward Hieatt, Robert Mee,
 
