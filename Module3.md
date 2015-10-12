@@ -235,10 +235,70 @@ HttpSession interface
 
 * Cuando se llama a getSession() se obtiene una instancia de una clase que implementa la interfaz HttpSession
 
-![Htttp-Session interfaz]()
+![Htttp-Session interfaz](www.fail.com)
 
 Tres maneras para terminar la sesión:
 
 * Se agoto el tiempo.
 * Invocando invalidate() en el objeto de HttpSession
 * El servidor esta caido.
+
+
+###Configurar session timeout 
+
+En el DD tiene prácticamente el mismo efecto que llamar setMaxInactiveInterval() para cada sesión que se crea.
+
+```xml
+<web-app ...>
+   <servlet>
+      ...
+   </servlet> 
+   <session-config>
+   <session-timeout>15</session-timeout>
+   </session-config> 
+</web-app>
+```
+
+* El "15" es en cuestión de minutos. Esta dice que si el cliente no hace ninguna solicitud en este período de tiempo la sesión termina.
+
+Configuración tiempo de espera para una sesión específica:
+
+* Si desea cambiar el valor del tiempo de espera de sesión para una instancia determinada (sin afectar la duración de tiempo de espera para otra sesión en la aplicación):
+
+```java
+// El argumento del método es en cuestión de segundos
+session.setMaxInactiveInterval(20*60);
+```
+________________________________________________________________
+###Cookies:
+
+* Aunque las cookies fueron diseñadas originalmente para apoyar el estado de las sesiones, se pueden utilizar las cookies para otras cosas.
+* El servidor envía la cookie al cliente y el cliente devuelve la cookie cuando el cliente realiza una nueva solicitud.
+* El intercambio de cookies es automático.
+* Una cookie no vive más tiempo que la sesión, una vez que el cliente renuncia al navegador, la cookie desaparece.
+
+* Se puede utilizar las cookies para el intercambia valores String nombre/valor entre el servidor y el cliente.
+* Las cookies de sesión desaparecen cuando el navegador del cliente se cierra, pero se le puede decir a una cookie que permanezca en el cliente, incluso después de que el navegador se cerró.
+
+![Cookie interfaz](www.fail.com)
+
+
+```java
+//La creación de una nueva cookie 
+Cookie cookie = new Cookie(“username”, name);
+///Establecer cuánto tiempo va a vivir la cookie en el cliente
+cookie.setMaxAge(30 * 60);
+///El envío de la cookie al cliente
+response.addCookie(cookie);
+///Obtener la cookie (s) a partir de la petición del cliente
+Cookie[] cookies = request.getCookies();
+for (int i = 0; i < cookies.length; i++) {
+          Cookie cookie = cookies[i];
+          if (cookie.getName().equals(“username”)) {
+                String userName = cookie.getValue();
+                out.println(“Hello “ + userName);
+                break;
+          }
+}
+```
+ 
