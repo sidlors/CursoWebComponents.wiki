@@ -260,4 +260,46 @@ Las principales tareas que un filtro puede realizar son las siguientes:
 
 Para ello, proporcionar una versión personalizada de la solicitud. Modificar las cabeceras de respuesta y datos. Para ello, proporcionar una versión personalizada de la respuesta. Interactuar con recursos externos. 
 
-Las aplicaciones de filtros incluyen la autenticación, registro, conversión de la imagen, la compresión de datos, encriptación, corrientes tokenizing, transformaciones XML, y así sucesivamente. Puede configurar un recurso web para ser filtrada por una cadena de cero, uno o más filtros en un orden específico. Se especifica esta cadena cuando se despliega la aplicación web que contiene el componente y se crea una instancia cuando un contenedor Web carga el componente.
+Las tareas de los filtros en una aplicacion pueden ser para implementar la autenticación, loggin, conversión de la imagen, la compresión de datos, encriptación, parserar strem inputs, transformaciones XML, etc.
+
+Puede configurar un recurso web para ser filtrada por una seria de filtros encadenados que van desde cero, uno o más filtros en un orden específico. 
+
+Se especifica esta cadena cuando se despliega la aplicación web que contiene el componente y se crea una instancia cuando un contenedor Web carga el componente.
+
+###Programación Filtros
+
+El API de filters se define por la interface Filter, la interfaces FilterChain, y FilterConfig (javax.servlet.) 
+
+Si puede define un filtro mediante la implementación de la interfaz Filter. y/o usando la anotación ***@WebFilter*** para definir un filtro en una aplicación web. Esta anotación se especifica en una clase y contiene metadatos adicinales para el filtro. 
+
+El filtro anotada debe especificar al menos un patrón de URL. Esto se hace mediante el atributo *urlpatterns* o el valor de la anotación. 
+
+Todos los demás atributos son opcionales, con la configuración predeterminada. Utilice el atributo de valor cuando el único atributo de la anotación es el patrón de URL; utilizar el atributo urlpatterns cuando también se utilizan otros atributos. 
+
+La Clase anotada con la anotaciónWebFilter deben implementar la interfaz javax.servlet.Filter. Para agregar datos de configuración en el filtro, especifique el atributo initParams de la anotación @WebFilter. El atributo initParams contiene una anotación @WebInitParam. 
+El siguiente fragmento de código define un filtro especificando un parámetro de inicialización: 
+
+```java
+import javax.servlet.Filter; 
+impor javax.servlet.annotation.WebFilter; 
+impor javax.servlet.annotation.WebInitParam;
+ 
+@WebFilter (FilterName = "TimeOfDayFilter", 
+urlpatterns = {"/ *"}, initParams = {WebInitParam (name = "estado de ánimo", value = "despierto")}) 
+public class TimeOfDayFilter implemts Filtro {
+.... 
+
+}
+```
+
+
+El método mas importante en la interfaz de filtro es doFilter, que se pasa objetos Request, Response y FilterChain (una cadena de filtros). 
+
+Este método puede realizar las siguientes acciones: 
+
+* Examine los encabezados de solicitud. 
+* Personaliza el objeto de la petición si el filtro desea modificar encabezados de solicitud o datos. 
+* Personaliza el objeto respuesta si el filtro desea modificar las cabeceras de respuesta o datos. 
+* Invocar a la siguiente entidad en la cadena de filtros. 
+
+Si el filtro actual es el último filtro en la cadena que termina con el componente de destino web o recurso estático, la siguiente entidad es el recurso en el extremo de la cadena; de lo contrario, es el siguiente filtro que se configuró en la guerra. El filtro invoca la siguiente entidad llamando al método doFilter en el objeto de la cadena, que pasa en la solicitud y la respuesta fue llamado con o las versiones envueltos pudo haber creado. Alternativamente, el filtro puede elegir bloquear la petición de no hacer la llamada para invocar la siguiente entidad. En este último caso, el filtro es responsable de llenar la respuesta. Examinar las cabeceras de respuesta después de invocar el siguiente filtro de la cadena. Lanza una excepción para indicar un error en el procesamiento. Además de doFilter, debe implementar el init y destruir métodos. El método init es llamado por el recipiente cuando se crea una instancia del filtro. Si desea pasar parámetros de inicialización al filtro, se les recupera desde el objeto FilterConfig pasado a init. Las solicitudes y respuestas de programación personalizada Hay muchas maneras para que un filtro para modificar una solicitud o una respuesta. Por ejemplo, un filtro puede añadir un atributo a la solicitud o puede insertar datos en la respuesta. Un filtro que modifica una respuesta por lo general debe capturar la respuesta antes de que sea devuelto al cliente. Para ello, se pasa una corriente de espera para el servlet que genera la respuesta. La corriente en stand-impide que el servlet desde el cierre de la corriente de respuesta original cuando se completa y permite que el filtro para modificar la respuesta del servlet. Para pasar este sustituto de corriente al servlet, el filtro crea una envoltura de respuesta que reemplaza el método getWriter o getOutputStream devolver este sustituto de corriente. La envoltura se pasa al método doFilter de la cadena de filtro. Métodos derivador predeterminado para llamar a través de la solicitud envuelta u objeto de respuesta. Para anular métodos de petición, que se coloca el pedido en un objeto que se extiende ya sea ServletRequestWrapper o HttpServletRequestWrapper. Para reemplazar los métodos de respuesta, en que se coloca la respuesta en un objeto que se extiende ya sea ServletResponseWrapper o HttpServletResponseWrapper. Especificación de filtro Mappings Un contenedor web utiliza asignaciones de filtro para decidir cómo aplicar filtros a los recursos web. Un mapeo filtro coincide con un filtro a un componente web por su nombre o para los recursos web de patrón de URL. Los filtros se invocan en el orden en que las asignaciones de filtro aparecen en la lista de asignación de filtro de una guerra. Puede especificar una lista de asignación de filtro para una guerra en su descriptor de despliegue, ya sea usando NetBeans IDE o codificación de la lista a mano con XML. Si desea registrar cada petición de una aplicación web, asigna el filtro de contador de visitas para el patrón de URL / *. Puede asignar un filtro a uno o más recursos de la web, y se puede asignar más de un filtro a un recurso web. Esto se ilustra en Figura 15-1, donde F1 filtro se asigna a servlets S1, S2, y S3; F2 filtro se asigna a servlet S2; y F3 filtro se asigna a servlets S1 y S2.
