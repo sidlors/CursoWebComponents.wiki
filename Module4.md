@@ -48,29 +48,93 @@ Programaticamente basta con implementar alguna de las interfaces de la siguiente
 **ServletContextListener** Con esta interface podemos realizar auditoria al inicio y destruccion del contexto
 de la aplicacion
 
+```java
+package sl314.listeners;
+import javax.servlet.ServletContextEvent;
+import javax.servlet.ServletContextListener;
+
+public class SoccerServletContextListener implements ServletContextListener {
+
+    @Override
+    public void contextDestroyed(ServletContextEvent arg0) {
+        System.out.println("ServletContextListener Destruido");
+    }
+
+    //Run this before web application is started
+    @Override
+    public void contextInitialized(ServletContextEvent arg0) {
+        String sessionsInitParameter=arg0.getServletContext().getInitParameter("Sessions");
+        String[] sessions=sessionsInitParameter.split(",");
+        arg0.getServletContext().setAttribute("sessionsArray", sessions);
+        System.out.println("ServletContextListener Arriba");
+    }
+}
+```
+
 **ServletContextAttributeListener** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve del contexto
+
+```java
+package sl314.listeners;
+import javax.servlet.ServletContextAttributeEvent;
+import javax.servlet.ServletContextAttributeListener;
+
+
+public class SoccerServletContextAttributeListener implements ServletContextAttributeListener {
+
+    @Override
+    public void attributeAdded(ServletContextAttributeEvent event) {
+        System.out.println("An attribute was added to the ServletContext object");
+    }
+
+    @Override
+    public void attributeRemoved(ServletContextAttributeEvent event) {
+        System.out.println("An attribute was removed from the ServletContext object");
+    }
+
+    @Override
+    public void attributeReplaced(ServletContextAttributeEvent arg0) {
+        System.out.println("An attribute was replaced in the ServletContext object");
+    }
+}
+```
 
 **HttpSessionListener** Con esta interface podemos realizar auditoria del atributo que se setteo o remueve de una sesion
 
-**HttpSessionActivationListener** Con esta interface podemos controlar lo que se hace antes y despues de activar una session (recuerda el timeout de cada sesion)
+```java
+package sl314.listeners;
+import javax.servlet.http.HttpSessionEvent;
+import javax.servlet.http.HttpSessionListener;
 
+public class SoccerSessionListener implements HttpSessionListener {
 
+    private static int totalActiveSessions;
 
+    public static int getTotalActiveSession() {
+        return totalActiveSessions;
+    }
+
+    @Override
+    public void sessionCreated(HttpSessionEvent arg0) {
+        totalActiveSessions++;
+        System.out.println("sessionCreated - add one session into counter");
+    }
+
+    @Override
+    public void sessionDestroyed(HttpSessionEvent arg0) {
+        totalActiveSessions--;
+        System.out.println("sessionDestroyed - deduct one session from counter");
+    }
+}
+```
+**HttpSessionActivationListener** Con esta interface se utiliza para responder a los eventos cuando una sesion migra desde una máquina virtual a otro. :memo: El HttpSessionActivationListener solo tiene relevancia cuando una sesión es parte de una aplicación web en un entorno distribuido. Cuando se activa una sesión, la notificación de que la sesión solo se ha activado será recibido por el método *SessionDidActivate* y cuando la sesión está a punto de ser destruida se invoca el método *sessionWillPassivate*
+
+```java
+
+```
 
 usamos @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
 
 ```java
-javax.servlet.ServletContextListener
-javax.servlet.ServletContextAttributeListener
-javax.servlet.ServletRequestListener
-javax.servlet.ServletRequestAttributeListener
-javax.servlet..http.HttpSessionListener
-javax.servlet..http.HttpSessionAttributeListener
-For example, the following code snippet defines a listener that implements two of these interfaces:
-
-import javax.servlet.ServletContextAttributeListener;
-import javax.servlet.ServletContextListener;
-import javax.servlet.annotation.WebListener;
 
 @WebListener()
 public class SimpleServletListener implements ServletContextListener,
@@ -169,4 +233,3 @@ public class TestInitParams extends HttpServlet {
     }
 }
 ```
-
