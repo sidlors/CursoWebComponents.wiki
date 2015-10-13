@@ -129,7 +129,18 @@ public class SoccerSessionListener implements HttpSessionListener {
 **HttpSessionActivationListener** Con esta interface se utiliza para responder a los eventos cuando una sesion migra desde una máquina virtual a otro. :memo: esta interface solo tiene relevancia cuando una sesión es parte de una aplicación web en un entorno distribuido. Cuando se activa una sesión, la notificación de que la sesión solo se ha activado será recibido por el método *SessionDidActivate* y cuando la sesión está a punto de ser destruida se invoca el método *sessionWillPassivate*
 
 ```java
+public class SoccerHttpSessionActivationListener implements HttpSessionActivationListener {
+  ...
+  public void sessionWillPassivate(HttpSessionEvent se) {
+    System.out.println("session is about to be passivated");
+    ... //you can cleanup and store something into persistent storage
+  }
 
+  public void sessionDidActivate(HttpSessionEvent se) {
+    System.out.println("session has just been activated");
+    ... //you can init and revtrive something from persistent storage
+  }
+}
 ```
 
 usamos @WebListener  para definir un listener que trae los eventos de varias operaciones en un contexto de aplicacion particular. :eyes: Las clases anotadas con @WebListener deben implementar una de las sigueitnes interfaces:
