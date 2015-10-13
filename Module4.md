@@ -244,3 +244,20 @@ public class TestInitParams extends HttpServlet {
     }
 }
 ```
+
+###*Filters*, Filtrado de solicitudes y respuestas
+
+
+Un filtro es un objeto que puede transformar el header y/o el contenido de un request o response. los filtros difieren de los otros componentes web en que por sí mismas(generalmente) no crean una respuesta. En su lugar, un filtro proporciona una funcionalidad que puede ser "encadenado" a cualquier tipo de recurso web. 
+
+En consecuencia, un filtro no debe tener ninguna dependencia de un recurso web para el que está actuando como un filtro; de esta manera, puede estar compuesto con más de un tipo de recurso web. 
+
+Las principales tareas que un filtro puede realizar son las siguientes: 
+
+* Consultar la solicitud y actuar en consecuencia. 
+* Bloquee el par de peticiones y respuesta de pasar más allá. 
+* Modifique los encabezados de solicitud y datos. 
+
+Para ello, proporcionar una versión personalizada de la solicitud. Modificar las cabeceras de respuesta y datos. Para ello, proporcionar una versión personalizada de la respuesta. Interactuar con recursos externos. 
+
+Las aplicaciones de filtros incluyen la autenticación, registro, conversión de la imagen, la compresión de datos, encriptación, corrientes tokenizing, transformaciones XML, y así sucesivamente. Puede configurar un recurso web para ser filtrada por una cadena de cero, uno o más filtros en un orden específico. Se especifica esta cadena cuando se despliega la aplicación web que contiene el componente y se crea una instancia cuando un contenedor Web carga el componente.
