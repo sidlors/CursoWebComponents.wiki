@@ -8,5 +8,5 @@ Aqui tienes una imagen de las relaciones establecidas
 
 ![](https://photos-1.dropbox.com/t/2/AACbbppXlkhfJRy1QYHJ4dkoXPzEkGHrZjTDzVGeawC49g/12/90316957/jpeg/32x32/1/_/1/2/modeloSoccer.jpg)
 
-3.- Sigue el siguiente video [Practica Final](http://sidlors.x10host.com/tutorial.htm)
+3.- continua con el siguiente video [Practica Final](http://sidlors.x10host.com/tutorial.htm)
 
