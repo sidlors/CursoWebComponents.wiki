@@ -6,7 +6,7 @@
 
 Aqui tienes una imagen de las relaciones establecidas
 
-![](https://photos-6.dropbox.com/t/2/AAANfO6XigZpSLId25YwIHEbDKOOWH7lZ8LZRIVjuFTrnA/12/90316957/jpeg/32x32/1/_/1/2/modeloSoccer.jpg/ELHtmkYYuREgBygH/qWf6qUDM042e6yGy4Yrz70gp-nhhhZMT2P8LvKouat0?size=1024x768&size_mode=2)
+![](http://snag.gy/4lysu.jpg)
 
 3.- continua con el siguiente video [Practica Final](http://sidlors.x10host.com/tutorial.htm)
 
