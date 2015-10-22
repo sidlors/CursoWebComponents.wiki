@@ -61,6 +61,8 @@ Se realizan principalmente revisiones de código por parte de las metodologías 
 |Crucible|Revisiones de código|http://www.atlassian.com/software/crucible/|
 |Sonar|Panel de Control de la calidad del código|http://sonar.codehaus.org/|
 
+###Sonar
+
 Video da clic a la imagen:
 
  [![image alt text](https://pbs.twimg.com/media/CO2iCkcVAAA8yoS.png)](https://youtu.be/rQISsvGelns)
