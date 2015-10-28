@@ -81,7 +81,81 @@ URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Lue
 
 Cualquier rol de seguridad referenciado en la etiqueta *<auth-constraint>* debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el rol *manager*.
 
+
+###Autenticación del caller
+
+Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
+
+
+* BASIC 
+   + No implementa logout
+   + No hay control sobre ventana de inicio de sesion
+   + Requiere HTTPS para proteger la contraseña
+* DIGEST
+    + No implementa logout
+    + No hay control sobre la ventana de inicio de sesion
+    + Protege contraseña en el medio, pero no en el servidor 
+* FOMUMARIO (FORM)
+    + Soporta mecanismos de logout 
+    + Control completo sobre ventana de login
+    + Requiere HTTPS para proteger la contraseña 
+* CLIENTE (CLIENT-CERT)
+    + Requiere que el cliente tenga un certificado de clave pública 
+    + Puede ser muy seguro
+    + Por lo general sólo se utiliza para business-to-business
+
+
+###Basic & Digest
+
+Los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
+utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto claro. 
+
+Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguiente fragmento en el web.xml
+
+```xml
+<login-config>
+    <auth-method>BASIC</auth-method>
+    <realm-name>file-realm</realm-name>
+</login-config>
+```
+
+###Client-Cert (Certificado del cliente)
+
+En el método CLIENTE-CERT, los clientes autentican el servidor preguntando al servidor por su certificado digital y el servidor también pide al cliente que proporcione su certificado digital para autenticar su identidad. En este modo no se requiere nada, excepto que el cliente y el servidor debe tener un certificado expedido por una autoridad de certificación de confianza para el otro lado.
+
+###Método FORM
+
+Finalmente el método FORM permite que al desarrollador tener más control sobre autenticación, deja que les proporcionan sus propias credenciales recoger páginas. Así que, básicamente, crear una página de inicio de sesión y de inicio de sesión-err y dejamos que el servidor de aplicaciones utilizar estas páginas para recoger las credenciales de usuario y verificarlas. Para usar este método se debe incluir el siguiente fragmento de código en el archivo web.xml
+
+
+```xml
+<login-config>
+    <auth-method>FORM</auth-method>
+    <realm-name>file-realm</realm-name>
+    <form-login-config>
+       <form-login-page>auth/login.jsp</form-login-page>
+       <form-error-page>auth/login-error.jsp</form-error-page>
+    </form-login-config>
+</login-config>
+```
+
+El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth/login.jsp" sería:
+
+```jsp
+<form action=”j_security_check” method=”POST”>
+   <input type=”hidden” name=”A” value=”1”>
+   <input type=”hidden” name=”B” value=”2”>
+</form>
+```
+
+La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
+
+
+
 Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía **necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y con ellos sepa qué roles tiene el usuario.**
+
+
+
 
 ###Descriptor de Despliegue Especifico
 
@@ -152,73 +226,6 @@ Este ejemplo especifica que el tipo de dominio almacena en una base de datos la 
 Hasta ahora hemos especificado cómo podemos realizar la autenticación utilizando las características del contenedor proporcionado. Ahora necesitamos llevar a cabo el control de acceso o autorización.
 
 
-###Autenticación del caller
-
-Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
-
-
-* BASIC 
-   + No implementa logout
-   + No hay control sobre ventana de inicio de sesion
-   + Requiere HTTPS para proteger la contraseña
-* DIGEST
-    + No implementa logout
-    + No hay control sobre la ventana de inicio de sesion
-    + Protege contraseña en el medio, pero no en el servidor 
-* FOMUMARIO (FORM)
-    + Soporta mecanismos de logout 
-    + Control completo sobre ventana de login
-    + Requiere HTTPS para proteger la contraseña 
-* CLIENTE (CLIENT-CERT)
-    + Requiere que el cliente tenga un certificado de clave pública 
-    + Puede ser muy seguro
-    + Por lo general sólo se utiliza para business-to-business
-
-
-###Basic & Digest
-
-Los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
-utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto claro. 
-
-Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguiente fragmento en el web.xml
-
-```xml
-<login-config>
-    <auth-method>BASIC</auth-method>
-    <realm-name>file-realm</realm-name>
-</login-config>
-```
-
-###Client-Cert (Certificado del cliente)
-
-En el método CLIENTE-CERT, los clientes autentican el servidor preguntando al servidor por su certificado digital y el servidor también pide al cliente que proporcione su certificado digital para autenticar su identidad. En este modo no se requiere nada, excepto que el cliente y el servidor debe tener un certificado expedido por una autoridad de certificación de confianza para el otro lado.
-
-###Método FORM
-
-Finalmente el método FORM permite que al desarrollador tener más control sobre autenticación, deja que les proporcionan sus propias credenciales recoger páginas. Así que, básicamente, crear una página de inicio de sesión y de inicio de sesión-err y dejamos que el servidor de aplicaciones utilizar estas páginas para recoger las credenciales de usuario y verificarlas. Para usar este método se debe incluir el siguiente fragmento de código en el archivo web.xml
-
-
-```xml
-<login-config>
-    <auth-method>FORM</auth-method>
-    <realm-name>file-realm</realm-name>
-    <form-login-config>
-       <form-login-page>auth/login.jsp</form-login-page>
-       <form-error-page>auth/login-error.jsp</form-error-page>
-    </form-login-config>
-</login-config>
-```
-
-El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth/login.jsp" sería:
-
-```jsp
-<form action=”j_security_check” method=”POST”>
-   <input type=”hidden” name=”A” value=”1”>
-   <input type=”hidden” name=”B” value=”2”>
-</form>
-```
-
-La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
 
 
 
