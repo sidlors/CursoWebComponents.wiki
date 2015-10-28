@@ -30,15 +30,17 @@ Index
 * [Practica 4](Practica4)
 
 ###[Patrones de diseño J2EE](Module5)
-* [Desarrollo con tecnología JavaServer Pages](Module6)
+  + [El patron MVC]()
   + [Practica 5](Practica5)
+###[Desarrollo con tecnología JavaServer Pages](Module6)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
   + [Practica 6](Practica6)
 * [Describing the Web Container Request Cycle](Module8)
   + [Practica 7](Practica7)
 * [More Servlet Features](Module9)
   + [Practica 8](Practica8)
-* [Implementacion de Seguridad](Module10)
+
+###[Implementacion de Seguridad](Module10)
   + [Practica 9](Practica9)
 
 * [Un DD completo!!](Deployment)
