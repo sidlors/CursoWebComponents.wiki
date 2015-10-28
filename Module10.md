@@ -78,16 +78,19 @@ El siguiente fragmento indica al servidor de aplicaciones para que sólo se admi
 </security-role>
 ```
 
-Con estas lineas en el DD hemos definido una restricción de seguridad, definimos un conjunto de recursos  
-URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Luego nos damos el rol de manager para acceder a la recursos. El patrón de URL puede especificar cualquier cosa, desde un Servlet hasta un conjunto de archivos JSP. Podemos incluir tantos roles como  necesitemos en el  elemento *auth-constraint*.
+Con estas lineas en el DD hemos definido un constraint de seguridad, definimos un conjunto de recursos  
+potegidos con la url  '/mgr/* y además se define una restricción sobre los métodos GET, PUT, y POST. Luego dimos el rol de manager para acceder dichos recursos. 
 
-Cualquier rol de seguridad referenciado en la etiqueta *<auth-constraint>* debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el rol *manager*.
+En el URL pattern puede especificar cualquier cosa, desde un Servlet hasta un conjunto de archivos JSP. ademas podemos incluir tantos roles en el  elemento *auth-constraint* como  necesitemos.
+
+Cualquier rol de seguridad referenciado en la etiqueta *<auth-constraint>* debe definirse utilizando una etiqueta *</security-role>*  como lo hicimos para el rol *manager*.
 
 
 ###Autenticación del caller
 
-Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
+Hasta ahora hemos dicho qué rol tiene acceso al a un recurso protegido, pero todavía es necesario que el servidor de aplicaciones sepa cómo autenticar los usuarios y más tarde cómo determinar que rol tiene el usuario asociado.
 
+Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en los módulos web. Estos métodos con su especificación nombres son los siguientes
 
 * BASIC 
    + No implementa logout
@@ -109,8 +112,8 @@ Los contenedores Java EE proporcionan algunos mecanismos de autenticación está
 
 ###Basic & Digest
 
-Los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
-utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto claro. 
+Los  Basic & Digest inician una autenticación básica HTTP  por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
+utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto plano. 
 
 Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguiente fragmento en el web.xml
 
@@ -153,13 +156,9 @@ El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth
 La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
 
 
+###Descriptor de Despliegue Especifico
 
 Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía **necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y con ellos sepa qué roles tiene el usuario.**
-
-
-
-
-###Descriptor de Despliegue Especifico
 
 Ahora es el momento de dejar que el servidor de aplicaciones sepa donde los usuarios y sus credenciales se almacenan para hacer el match que  autenticaría las credenciales recibidas y decidir si el usuario es auténtico o no. Aqui es es donde descriptor de despliegue específico del proveedor entra en juego. 
 
@@ -170,15 +169,16 @@ Cada proveedores utiliza diferentes elementos de configuración para asignar rol
 Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los usuarios y/o grupos en diferentes application servers
 
 
-En GlassFish: (sun-web.xml)
-
-```xml
+| En GlassFish: (sun-web.xml)  |
+|---|
+|```xml
 <security-role-mapping>
 <role-name>manager</role-name>
 <principal-name>JoneDoe</principal-name>
 <group-name>managers</group-name>
 </security-role-mapping>|
-```
+```|
+
 
 En Geronimo: (geronimo-web.xml)
 
