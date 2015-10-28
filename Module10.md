@@ -171,13 +171,16 @@ Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los 
 
 | En GlassFish: (sun-web.xml)  |
 |---|
-|```xml
+|
+```
+xml
 <security-role-mapping>
 <role-name>manager</role-name>
 <principal-name>JoneDoe</principal-name>
 <group-name>managers</group-name>
 </security-role-mapping>|
-```|
+```
+|
 
 
 En Geronimo: (geronimo-web.xml)
