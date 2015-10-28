@@ -83,6 +83,75 @@ Cualquier rol de seguridad referenciado en la etiqueta *<auth-constraint>* debe 
 
 Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía **necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y con ellos sepa qué roles tiene el usuario.**
 
+###Descriptor de Despliegue Especifico
+
+Ahora es el momento de dejar que el servidor de aplicaciones sepa donde los usuarios y sus credenciales se almacenan para hacer el match que  autenticaría las credenciales recibidas y decidir si el usuario es auténtico o no. Aqui es es donde descriptor de despliegue específico del proveedor entra en juego. 
+
+Básicamente tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en el **REALM**. 
+
+Cada proveedores utiliza diferentes elementos de configuración para asignar roles a usuarios individuales y a  grupos de usuarios en el REALM. 
+
+Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los usuarios y/o grupos en diferentes application servers
+
+
+En GlassFish: (sun-web.xml)
+
+```xml
+<security-role-mapping>
+<role-name>manager</role-name>
+<principal-name>JoneDoe</principal-name>
+<group-name>managers</group-name>
+</security-role-mapping>|
+```
+
+En Geronimo: (geronimo-web.xml)
+
+```xml
+<security-realm-name>file-realm</security-realm-name>
+<security>
+ <role-mapping>
+  <role role-name=”manager”>
+    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoUserPrincipal” name=”JohnDoe” /> 
+    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoGroupPrincipal” name=”managers” /> 
+  </role> 
+ </role-mapping> 
+</security> 
+```
+
+El reino necesita ser creado a nivel superior mediante la consola de administración del servidor de aplicaciones o puede ser añadido a la aplicación web como un módulo de despliegue. El uso de la segunda manera, el reino de seguridad se aplicaría en el deploy y será borraria cuando se haga undeploy la aplicación.
+
+JBoss: jboss-web.xml
+
+En el caso de  Jboss es diferente porque JBoss utiliza el concepto de "dominio de seguridad" que se define en un archivo jboss-web.xml  independiente y se encuentra en el directorio **conf** de instancia de servidor. Siguiendo elemento se utiliza para especificar el dominio de seguridad.
+
+
+```xml
+<security-domain>java:/jaas/jboss-sec-domain</security-domain>
+```
+
+
+Para el servidor de aplicaciones JBoss algunos de la declaración que especificamos en *-web.xml son trasladas al login-config.xml que incluye tanto las asignaciones de roles y definición del reino de seguridad. 
+
+Un dominio de seguridad se puede implementar con la aplicación en sí misma o puede ser definido en el archivo de inicio de sesión-conf.xml global. Una definición de dominio de seguridad de la muestra se muestra [aquí]
+
+
+```xml
+<application-policy name=”jboss-sec-domain”> 
+<authentication> 
+<login-module code=”org.jboss.security.auth.spi.DatabaseServerLoginModule” flag=”required”> 
+  <module-option name=”dsJndiName”>java:/user-data-source</module-option> 
+  <module-option name=”principalsQuery”>select passwd from users where userid=?</module-option> 
+  <module-option name=”rolesQuery”>select roleid, ‘Roles’ from roles where userid=?</module-option> 
+</login-module> 
+</authentication> 
+</application-policy>
+```
+
+Este ejemplo especifica que el tipo de dominio almacena en una base de datos la información del usuario que es accedida por un datasource llamado *user-data-source* los otros dos elementos especifican cómo un nombre de usuario se puede buscar en la tabla de usuarios y cómo los roles asociados se pueden extraer de la tabla de roles.
+
+Hasta ahora hemos especificado cómo podemos realizar la autenticación utilizando las características del contenedor proporcionado. Ahora necesitamos llevar a cabo el control de acceso o autorización.
+
+
 ###Autenticación del caller
 
 Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
@@ -151,73 +220,7 @@ El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth
 
 La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
 
-###Descriptor de Despliegue Especifico
 
-Ahora es el momento de dejar que el servidor de aplicaciones sepa donde los usuarios y sus credenciales se almacenan para hacer el match que  autenticaría las credenciales recibidas y decidir si el usuario es auténtico o no. Aqui es es donde descriptor de despliegue específico del proveedor entra en juego. 
-
-Básicamente tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en el **REALM**. 
-
-Cada proveedores utiliza diferentes elementos de configuración para asignar roles a usuarios individuales y a  grupos de usuarios en el REALM. 
-
-Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los usuarios y/o grupos en diferentes application servers
-
-
-En GlassFish: (sun-web.xml)
-
-```xml
-<security-role-mapping>
-<role-name>manager</role-name>
-<principal-name>JoneDoe</principal-name>
-<group-name>managers</group-name>
-</security-role-mapping>|
-```
-
-En Geronimo: (geronimo-web.xml)
-
-```xml
-<security-realm-name>file-realm</security-realm-name>
-<security>
- <role-mapping>
-  <role role-name=”manager”>
-    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoUserPrincipal” name=”JohnDoe” /> 
-    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoGroupPrincipal” name=”managers” /> 
-  </role> 
- </role-mapping> 
-</security> 
-```
-
-El reino necesita ser creado a nivel superior mediante la consola de administración del servidor de aplicaciones o puede ser añadido a la aplicación web como un módulo de despliegue. El uso de la segunda manera, el reino de seguridad se aplicaría en el deploy y será borraria cuando se haga undeploy la aplicación.
-
-JBoss: jboss-web.xml
-
-En el caso de  Jboss es diferente porque JBoss utiliza el concepto de "dominio de seguridad" que se define en un archivo jboss-web.xml  independiente y se encuentra en el directorio **conf** de instancia de servidor. Siguiendo elemento se utiliza para especificar el dominio de seguridad.
-
-
-```xml
-<security-domain>java:/jaas/jboss-sec-domain</security-domain>
-```
-
-
-Para el servidor de aplicaciones JBoss algunos de la declaración que especificamos en *-web.xml son trasladas al login-config.xml que incluye tanto las asignaciones de roles y definición del reino de seguridad. 
-
-Un dominio de seguridad se puede implementar con la aplicación en sí misma o puede ser definido en el archivo de inicio de sesión-conf.xml global. Una definición de dominio de seguridad de la muestra se muestra [aquí]
-
-
-```xml
-<application-policy name=”jboss-sec-domain”> 
-<authentication> 
-<login-module code=”org.jboss.security.auth.spi.DatabaseServerLoginModule” flag=”required”> 
-  <module-option name=”dsJndiName”>java:/user-data-source</module-option> 
-  <module-option name=”principalsQuery”>select passwd from users where userid=?</module-option> 
-  <module-option name=”rolesQuery”>select roleid, ‘Roles’ from roles where userid=?</module-option> 
-</login-module> 
-</authentication> 
-</application-policy>
-```
-
-Este ejemplo especifica que el tipo de dominio almacena en una base de datos la información del usuario que es accedida por un datasource llamado *user-data-source* los otros dos elementos especifican cómo un nombre de usuario se puede buscar en la tabla de usuarios y cómo los roles asociados se pueden extraer de la tabla de roles.
-
-Hasta ahora hemos especificado cómo podemos realizar la autenticación utilizando las características del contenedor proporcionado. Ahora necesitamos llevar a cabo el control de acceso o autorización.
 
 ##Enforcing Encrypted Transport
 
@@ -332,4 +335,3 @@ tiene que ser capaz de crear y eliminar las subastas
   </servlet>
 ```
 El nombre en <role-link> es usado en codigo
-
