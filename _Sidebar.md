@@ -33,7 +33,7 @@ Index
   + [El patron MVC]()
   + [Practica 5](Practica5)
 
-###[Desarrollo con tecnología JSP](Module6)
+###[Desarrollo con JSP](Module6)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
   + [Practica 6](Practica6)
 * [Describing the Web Container Request Cycle](Module8)
