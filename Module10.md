@@ -8,7 +8,7 @@
 * Requerir SSL comunicación cifrada para ciertas URLs o servlets
 
 Si nuestra aplicación utiliza datos que son privados de la empresa o de nuestros usuarios, ¿Cómo podriamos estar seguros de que los usuarios malintencionados no pueden acceder de manera inapropiada o modificar esos datos?
-
+__________________________________________________
 ###Consideraciones de seguridad
 
 * Garantizar la No injeccion de código y datos
