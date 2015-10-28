@@ -246,8 +246,63 @@ Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el el
 </user-data-constraint>
 ```
 
-* En el DD
+Cuando especificamos CONFIDENCIAL o INTEGRAL  en el nivel de transporte , el servidor de aplicaciones utilizará su listener HTTPS (HTTP SSL activado) para comunicarse con el cliente. Diferente servidores de aplicación utilizan una variedad de formas de definir y configurar su HTTPS listener. Cada listener tendrá un puerto dedicado, en glassfish 8080 para HTTP y 8181 para HTTPS.
 
+###Otros elementos de seguridad de aplicaciones Web descriptores de despliegue
+
+
+Otros elementos que podemos utilizar en el web.xml para fines de seguridad se enumeran en la siguiente lista
+
+**security-role: ** Cada función debe ser referenciado en una etiqueta de seguridad en funciones antes de que pueda ser utilizado en el elemento de autenticación en restricciones de seguridad en restricciones.
+
+
+```xml
+<security-role>
+  <description>All Managers </description>
+  <role-name>Manager</role-name>
+</security-role>
+```
+
+**session-config: ** sirve para especificar durante cuánto tiempo debe permanecer una sesión válida. 
+
+```xml
+<session-config>
+  <session-timeout>120</session-timeout>
+</ session-config>
+```
+**run-as: ** Para utilizar una función interna específica para cualquier saliente llamada del servlet.
+
+```xml
+<run-as>
+   <role-name>internal_role</ role-name>
+</ run-as>
+<!--Este elemento reside dentro de la etiqueta Servlet-->
+```
+
+**security-role-ref: ** Podemos colocar un alias a un rol con un título más significativo y luego vincular el alias al reino de seguridad utilizando este elemento.
+
+```xml
+<security-role-ref>
+   <role-name>mid_level_managers</role-name>
+   <role-link>manager</role-link>
+</security-role-ref>
+
+###El uso de anotaciones para reforzar la seguridad en los módulos Web
+
+Podemos utilizar anotaciones para reforzar la seguridad en un módulo Web. por ejemplo, podemos especificar qué roles pueden acceder a un servlet añadiendo algunas anotaciones en el servlet o podemos marcar un método en un Servlet indicando que no se puede acceder a él. Lista de todos Java EE 6 anotaciones y sus descripciones están disponibles a continuacion.
+
+|Anotacion| Uso |
+|---|---|
+|@DeclareRoles|Antes de hacer referencia a algún rol este debe ser definido. @DeclareRoles actúa como el elemento security-rol del web.xml, ya que  definine roles utilizados en la aplicación|
+|@RunAs|Especifica el rol run-as para el componente dado|
+|@ServletSecurity|@ServletSecurity pueder opcionalmente tener un @HttpMethodConstraint y @HttpConstraint como parámetros. @HttpMethodConstraint es un array donde se especifican los métodos HTTP con restricción específica, mientras que @HttpConstraint especifica la protección para todos los métodos HTTP restantes que son no especificados en el HttpMethodConstraint.|
+|@PermitAll|Permitir que los usuarios con cualquier rol puedan acceder al método dado, usado en EJBs o Servlets|
+|@DenyAll|Si se colocan a nivel de método, nadie puede acceder a ese método. En el caso de ser anotado a nivel de clase entonces todos los métodos de un EJB anotada que sean accesibles para todos roles menos que un método se anota con una anotación de @RolesAllowed|
+|@RolesAllowed|En caso de anotación nivel de método, permite que los roles incluidos para invocar el método. En caso de anotación nivel de clase, todos los métodos del EJB anotados son accesibles a los roles incluidos a menos que el método que se anota con un conjunto diferente roles utilizando en la anotacion anotación RolesAllowed|
+
+
+Table 2:Complete list of Security related 
+```
 ```xml
 < security-constraint>
    <display-name>Constraint1</display-name>
