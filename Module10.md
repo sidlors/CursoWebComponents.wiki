@@ -46,6 +46,7 @@ En el m처dulo Web podemos aplicar la autenticaci처n, autorizaci처n y encriptaci�
 
 ![](http://snag.gy/uWdd8.jpg)
 
+JAAS  autentica usuarios y empaqueta las credenciales como Principal
 
 ### Autenticaci처n y autorizaci처n en el m처dulo Web
 
