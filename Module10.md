@@ -3,7 +3,7 @@
 ###Objetivos 
 
 * Describir las fallas comunes en materia de seguridad 
-* obligar al usuario a que inicie sesión antes de acceder a páginas específicas en la aplicación web 
+* Obligar al usuario a que inicie sesión antes de acceder a páginas específicas en la aplicación web 
 * Describir el modelo de seguridad de Java EE 
 * Requerir SSL comunicación cifrada para ciertas URLs o servlets
 
