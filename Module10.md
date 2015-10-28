@@ -177,7 +177,7 @@ xml
 <role-name>manager</role-name>
 <principal-name>JoneDoe</principal-name>
 <group-name>managers</group-name>
-</security-role-mapping>|
+</security-role-mapping>
 ```
 
 Geronimo: (geronimo-web.xml)
