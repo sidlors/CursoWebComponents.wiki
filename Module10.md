@@ -1,6 +1,13 @@
 #Seguridad en JAVA EE
 
-Si nuestra aplicación utiliza datos que son privados de su empresa o sus usuarios, ¿Cómo puedes estar seguro de que los usuarios malintencionados no pueden acceder de manera inapropiada o modificar esos datos?
+###Objetivos 
+
+* Describir las fallas comunes en materia de seguridad 
+* obligar al usuario a que inicie sesión antes de acceder a páginas específicas en la aplicación web 
+* Describir el modelo de seguridad de Java EE 
+* Requerir SSL comunicación cifrada para ciertas URLs o servlets
+
+Si nuestra aplicación utiliza datos que son privados de la empresa o de nuestros usuarios, ¿Cómo podriamos estar seguros de que los usuarios malintencionados no pueden acceder de manera inapropiada o modificar esos datos?
 
 ###Consideraciones de seguridad
 
@@ -20,7 +27,7 @@ La seguridad de Java EE da soporte a conjunto de funcionalidades de tipo segurid
 
 Estas capacidades incluyen la **autenticación**, **autorización**, **integridad de datos** y **seguridad del transporte**. 
 
-Todo el mundo debemos de conocer los siguientes términos:
+Debemos conocer los siguientes términos:
 
 **usuario** es una identidad individual, que se define en el almacenamiento identidad. El almacenamiento que puede ser un RDBMS, archivo plano o un servidor LDAP. Contiene atributos de usuario como nombre de usuario y contraseña. 
 
@@ -96,7 +103,10 @@ Los contenedores Java EE proporcionan algunos mecanismos de autenticación está
     + puede ser muy seguro
     + lo general sólo se utiliza para business-to-business
 
-los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
+
+###Basic & Digest
+
+Los  primeros metodos inicia una autenticación básica HTTP y por lo general el cliente Web (Navegador) muestra el diálogo estándar para recoger el nombre de usuario y la contraseña. La única diferencia es que cuando
 utilizando DIGEST, el cliente envía un resumen(ofuscacion) de la contraseña en lugar de enviar en texto claro. 
 
 Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguiente fragmento en el web.xml
@@ -107,7 +117,12 @@ Para utilizar cualquiera de estos métodos sólo tenemos que incluir la siguient
     <realm-name>file-realm</realm-name>
 </login-config>
 ```
+
+###Client-Cert (Certificado del cliente)
+
 En el método CLIENTE-CERT, los clientes autentican el servidor preguntando al servidor por su certificado digital y el servidor también pide al cliente que proporcione su certificado digital para autenticar su identidad. En este modo no se requiere nada, excepto que el cliente y el servidor debe tener un certificado expedido por una autoridad de certificación de confianza para el otro lado.
+
+###Método FORM
 
 Finalmente el método FORM permite que al desarrollador tener más control sobre autenticación, deja que les proporcionan sus propias credenciales recoger páginas. Así que, básicamente, crear una página de inicio de sesión y de inicio de sesión-err y dejamos que el servidor de aplicaciones utilizar estas páginas para recoger las credenciales de usuario y verificarlas. Para usar este método se debe incluir el siguiente fragmento de código en el archivo web.xml
 
