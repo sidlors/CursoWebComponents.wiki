@@ -253,7 +253,7 @@ Cuando especificamos CONFIDENCIAL o INTEGRAL  en el nivel de transporte , el ser
 
 Otros elementos que podemos utilizar en el web.xml para fines de seguridad se enumeran en la siguiente lista
 
-**security-role: ** Cada función debe ser referenciado en una etiqueta de seguridad en funciones antes de que pueda ser utilizado en el elemento de autenticación en restricciones de seguridad en restricciones.
+**security-role:** Cada función debe ser referenciado en una etiqueta de seguridad en funciones antes de que pueda ser utilizado en el elemento de autenticación en restricciones de seguridad en restricciones.
 
 
 ```xml
@@ -263,14 +263,14 @@ Otros elementos que podemos utilizar en el web.xml para fines de seguridad se en
 </security-role>
 ```
 
-**session-config: ** sirve para especificar durante cuánto tiempo debe permanecer una sesión válida. 
+**session-config:** sirve para especificar durante cuánto tiempo debe permanecer una sesión válida. 
 
 ```xml
 <session-config>
   <session-timeout>120</session-timeout>
 </ session-config>
 ```
-**run-as: ** Para utilizar una función interna específica para cualquier saliente llamada del servlet.
+**run-as:** Para utilizar una función interna específica para cualquier saliente llamada del servlet.
 
 ```xml
 <run-as>
@@ -279,13 +279,14 @@ Otros elementos que podemos utilizar en el web.xml para fines de seguridad se en
 <!--Este elemento reside dentro de la etiqueta Servlet-->
 ```
 
-**security-role-ref: ** Podemos colocar un alias a un rol con un título más significativo y luego vincular el alias al reino de seguridad utilizando este elemento.
+**security-role-ref:** Podemos colocar un alias a un rol con un título más significativo y luego vincular el alias al reino de seguridad utilizando este elemento.
 
 ```xml
 <security-role-ref>
    <role-name>mid_level_managers</role-name>
    <role-link>manager</role-link>
 </security-role-ref>
+```
 
 ###El uso de anotaciones para reforzar la seguridad en los módulos Web
 
