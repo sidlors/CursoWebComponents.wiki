@@ -267,14 +267,14 @@ Otros elementos que podemos utilizar en el web.xml para fines de seguridad se en
 ```xml
 <session-config>
   <session-timeout>120</session-timeout>
-</ session-config>
+</session-config>
 ```
 **run-as:** Para utilizar una función interna específica para cualquier saliente llamada del servlet.
 
 ```xml
 <run-as>
    <role-name>internal_role</ role-name>
-</ run-as>
+</run-as>
 <!--Este elemento reside dentro de la etiqueta Servlet-->
 ```
 
@@ -323,7 +323,7 @@ Podemos acceder a algunos de el contexto de seguridad de contenedores mediante p
 Table 2:Complete list of Security related 
 ```
 ```xml
-< security-constraint>
+<security-constraint>
    <display-name>Constraint1</display-name>
    <web-resource-collection>
       <web-resource-name>Private</web-resource-name>
@@ -362,7 +362,7 @@ En una anotacion:
 Necesitamos crear/aliminar subastas
 
 ```xml
-< /description>
+</description>
 <role-name>auction-admin< /role-name>
 </security-role>
  <security-constraint>
