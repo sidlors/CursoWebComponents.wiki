@@ -171,8 +171,7 @@ Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los 
 
 GlassFish: (sun-web.xml)
 
-```
-xml
+```xml
 <security-role-mapping>
 <role-name>manager</role-name>
 <principal-name>JoneDoe</principal-name>
