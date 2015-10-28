@@ -1,6 +1,6 @@
 Index
 
-###[Introducción al curso JWCDE 6](Home)
+###[Presentanción JWCDE 6](Home)
 * [Lo elemental de la web](Module1)
   + [HTTP](Module1#http)
   + [HTTP methods](Module1#request-methods)
@@ -21,7 +21,7 @@ Index
    + [Rescritura de URL's]()
 * [Practica 3](Practica3)
 
-###[Configurando tu aplicación web](Module4)
+###[Configurando Webapp](Module4)
   + [Deployment Descriptor (DD)]()
   + [Manejo de errores usando el DD]()
   + [Etiquetas en los Servlet]()
@@ -33,7 +33,7 @@ Index
   + [El patron MVC]()
   + [Practica 5](Practica5)
 
-###[Desarrollo con tecnología JavaServer Pages](Module6)
+###[Desarrollo con tecnología JSP](Module6)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
   + [Practica 6](Practica6)
 * [Describing the Web Container Request Cycle](Module8)
