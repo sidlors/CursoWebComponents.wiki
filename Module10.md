@@ -33,22 +33,20 @@ Debemos conocer los siguientes términos:
 
 **Grupo** es un conjunto de usuarios clasificados con un conjunto de características comunes que por lo general conducen a un conjunto de permisos comunes y niveles de acceso. 
 
-Reino de Seguridad (**Realm**) es el canal de acceso para el servidor al almacenamiento que contiene la autenticación del usuario y agrupacion de la información de este. 
+**Realm** (Reino de Seguridad) es el canal de acceso para el servidor al almacenamiento que contiene la autenticación del usuario y agrupacion de la información de este. 
 
-Un **rol** es un concepto Java EE para definir niveles de acceso. Un desarrollador de aplicaciones Java EE especifica qué funciones pueden acceder a qué conjunto de las funcionalidades de la aplicación. Estos roles son entonces asignados a usuarios y grupos. **los archivos de configuración de roles son específicos en cada proveedor**
+**Rol** es un concepto Java EE para definir niveles de acceso. Un desarrollador de aplicaciones Java EE especifica qué funciones pueden acceder a qué conjunto de las funcionalidades de la aplicación. Estos roles son entonces asignados a usuarios y grupos. **los archivos de configuración de roles son específicos en cada application server**
 
-Un **principal** es una identidad con credenciales conocidos que se pueden autenticar usando un protocolo de autenticación. 
+**Principal** es una identidad con credenciales conocidos que se pueden autenticar usando un protocolo de autenticación. JAAS  autentica usuarios y empaqueta las credenciales como Principal, dicho de otra manera resultado de manear la fuente de usuarios a Java
 
 Una **credencial** contiene o información de referencias utilizado para autenticar a un director de servicios de productos de Java EE. Contraseña es una credencial simple que se usa para la autenticación. Diferentes servidores de aplicaciones utilizan diferentes métodos para asignar usuarios, grupos y roles entre sí.
 
-
-En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones y con el descriptor de despliegue.
-
 ![](http://snag.gy/uWdd8.jpg)
 
-JAAS  autentica usuarios y empaqueta las credenciales como Principal
 
 ### Autenticación y autorización en el módulo Web
+
+En el módulo Web podemos aplicar la autenticación, autorización y encriptación de nivel de transporte utilizando las anotaciones y con el descriptor de despliegue.
 
 :eyes: Ejemplo: 
 
@@ -75,34 +73,35 @@ El siguiente fragmento indica al servidor de aplicaciones para que sólo se admi
      <role-name>manager</role-name> 
 </security-role>
 ```
+
 Con estas lineas en el DD hemos definido una restricción de seguridad, definimos un conjunto de recursos  
-URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Luego nos permitimos el papel gestor para acceder a la recursos limitados. El patrón de URL puede especificar cualquier cosa, desde una
-Servlet a un conjunto de archivos JSP. Podemos incluir tantos papeles como que necesitamos en el auth-constraintelement.
+URL /mgr/* y se define una restricción sobre los métodos GET, PUT, y POST. Luego nos damos el rol de manager para acceder a la recursos. El patrón de URL puede especificar cualquier cosa, desde un Servlet hasta un conjunto de archivos JSP. Podemos incluir tantos roles como  necesitemos en el  elemento *auth-constraint*.
 
-Cualquier rol de seguridad referenciadp en la etiqueta *<auth-constraint>* debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el rol *manager*.
+Cualquier rol de seguridad referenciado en la etiqueta *<auth-constraint>* debe definirse utilizando un elemento de seguridad en roles como lo hicimos para el rol *manager*.
 
-Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y más tarde cómo determinar qué roles tiene el usuario.
-
-Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
+Hasta ahora hemos dicho como configurar roles que tengan acceso al recurso protegido, pero todavía **necesitamos que el servidor de aplicaciones sepa cómo autenticar los usuarios y con ellos sepa qué roles tiene el usuario.**
 
 ###Autenticación del caller
 
+Los contenedores Java EE proporcionan algunos mecanismos de autenticación estándar para usar en aplicaciones web. 
+
+
 * BASIC 
-   + No cerrar implementa logout
-   + No hay control en ventana de inicio de sesion
+   + No implementa logout
+   + No hay control sobre ventana de inicio de sesion
    + Requiere HTTPS para proteger la contraseña
 * DIGEST
-    + No implementa cierres de sesión 
-    + No hay control en ventana de inicio de sesion
+    + No implementa logout
+    + No hay control sobre la ventana de inicio de sesion
     + Protege contraseña en el medio, pero no en el servidor 
 * FOMUMARIO (FORM)
-    + Soporta logout 
+    + Soporta mecanismos de logout 
     + Control completo sobre ventana de login
     + Requiere HTTPS para proteger la contraseña 
 * CLIENTE (CLIENT-CERT)
-    + certificado Requiere cliente tenga un certificado de clave pública 
-    + puede ser muy seguro
-    + lo general sólo se utiliza para business-to-business
+    + Requiere que el cliente tenga un certificado de clave pública 
+    + Puede ser muy seguro
+    + Por lo general sólo se utiliza para business-to-business
 
 
 ###Basic & Digest
@@ -154,7 +153,8 @@ Ahora es el momento de dejar que el servidor de aplicaciones sabe donde los usua
 tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en reino de seguridad. Diferentes proveedores utilizan diferentes elementos de configuración para asignar roles a usuarios individuales y grupos de usuarios en la seguridad reino. La siguiente tabla muestra cómo una función se puede asignar a los usuarios y grupos en diferentes servidores de aplicaciones
 
 
-GlassFish: (sun-web.xml)
+En GlassFish: (sun-web.xml)
+
 ```xml
 <security-role-mapping>
 <role-name>manager</role-name>
@@ -162,7 +162,7 @@ GlassFish: (sun-web.xml)
 <group-name>managers</group-name>
 </security-role-mapping>|
 ```
-Geronimo: (geronimo-web.xml)
+En Geronimo: (geronimo-web.xml)
 
 ```xml
 <security-realm-name>file-realm</security-realm-name>
@@ -177,6 +177,7 @@ providers.GeronimoGroupPrincipal” name=”managers” />
 </role-mapping> 
 </security> 
 ```
+
 The realm need to be created as a top level realm in the application server management console or it can be added to the web application as a deployment module. Using the second way, the security realm will be deployed along with the application and will be underployed when we undeploy the application.
 
 JBoss: jboss-web.xml
@@ -187,8 +188,7 @@ The JBoss case is different because JBoss uses the concept of Security Domain wh
 <security-domain>java:/jaas/jboss-sec-domain</security-domain>
 ```
 
-For JBoss application server some of the declaration we specified in *-web.xmlis moved to login-config.xmlwhich includes both role mappings and security realm definition. A security domain can be deployed with the enterprise application itself or it can be defined in the global login-conf.xml file. A sample security domain definition is 
-shown [here]()
+For JBoss application server some of the declaration we specified in *-web.xmlis moved to login-config.xml which includes both role mappings and security realm definition. A security domain can be deployed with the enterprise application itself or it can be defined in the global login-conf.xml file. A sample security domain definition is shown [here]()
 
 
 ![Authenticating the Caller](http://snag.gy/uEgDy.jpg)
@@ -261,14 +261,15 @@ El nombre en <role-link> es usado en codigo
 
 ##Enforcing Encrypted Transport
 
-Transport security ensures that no one can tamper with the data being sent to a client or data we receive from a client. Java EE specification lets us enforce the transport security in two levels.
+La seguridad del transporte asegura que nadie puede manipular los datos que se envían a un cliente o los datos que recibimos de un cliente. Especificación Java EE nos permite cumplir la seguridad del transporte en dos niveles.
 
-* CONFIDENTIAL:By using SSL, this level guarantees that our data is encrypted so that it cannot be deciphered by third parties and the data remains confidential.
-* INTEGRAL:By using SSL, this level guarantees that the data will not be modified in transit by third parties.
-* NONE:This level does not apply SSL, and lets the data transport happen as usual.
 
-We can enforce transport security in web.xml using the user-dataconstraint element which we should place inside the security-constraint tag containing the resource which need transport protection. For example we can add the following snippet inside the security-constraint of Listing 1 to enforce use of SSL when user is accessing manager 
-resources
+* CONFIDENCIAL: Mediante el uso de SSL, este nivel garantiza que nuestros datos se cifran de modo que no puede ser descifrado por terceros y los datos permanecen confidenciales. 
+* INTEGRAL: Mediante el uso de SSL, este nivel garantiza que los datos no serán modificados en tránsito por terceros. 
+* NONE: Este nivel no se aplica SSL, y permite que el transporte de datos suceda como de costumbre.
+
+
+Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el elemento ***user-dataconstraint* ** que debemos colocar dentro de la etiqueta ***security-constrain*** que contiene el recurso que necesitan transportar con protección. Por ejemplo, podemos añadir el siguiente fragmento dentro del DD para hacer cumplir el uso de SSL cuando el usuario accede a administrar los recursos
 
 ```xml
 <user-data-constraint>
@@ -276,7 +277,7 @@ resources
 </user-data-constraint>
 ```
 
-* In the deployment descriptor
+* En el DD
 
 ```xml
 < security-constraint>
@@ -296,8 +297,10 @@ resources
       </user-data-constraint>
       </security-constraint>
 ```
+
 En una anotacion:
 
 ```JAVA
 @ServletSecurity(@HttpConstraint(transportGuarantee= TransportGuarantee.CONFIDENTIAL))
 ```
+
