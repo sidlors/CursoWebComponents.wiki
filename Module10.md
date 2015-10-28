@@ -238,7 +238,7 @@ La seguridad del transporte asegura que nadie puede manipular los datos que se e
 * NONE: Este nivel no se aplica SSL, y permite que el transporte de datos suceda como de costumbre.
 
 
-Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el elemento ***user-dataconstraint* ** que debemos colocar dentro de la etiqueta ***security-constrain*** que contiene el recurso que necesitan transportar con protección. Por ejemplo, podemos añadir el siguiente fragmento dentro del DD para hacer cumplir el uso de SSL cuando el usuario accede a administrar los recursos
+Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el elemento ***user-dataconstraint*** que debemos colocar dentro de la etiqueta ***security-constrain*** que contiene el recurso que necesitan transportar con protección. Por ejemplo, podemos añadir el siguiente fragmento dentro del DD para hacer cumplir el uso de SSL cuando el usuario accede a administrar los recursos
 
 ```xml
 <user-data-constraint>
