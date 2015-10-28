@@ -301,6 +301,25 @@ Podemos utilizar anotaciones para reforzar la seguridad en un módulo Web. por e
 |@DenyAll|Si se colocan a nivel de método, nadie puede acceder a ese método. En el caso de ser anotado a nivel de clase entonces todos los métodos de un EJB anotada que sean accesibles para todos roles menos que un método se anota con una anotación de @RolesAllowed|
 |@RolesAllowed|En caso de anotación nivel de método, permite que los roles incluidos para invocar el método. En caso de anotación nivel de clase, todos los métodos del EJB anotados son accesibles a los roles incluidos a menos que el método que se anota con un conjunto diferente roles utilizando en la anotacion anotación RolesAllowed|
 
+Cada una de estas anotaciones pueden ser colocadas en diferentes objetivos: métodos, clases o ambos, y en diferentes componentes Java EE, como Servlets y EJB. 
+
+A contininuacion se muestran qué tipo de objetivos soportan cada una de estas anotaciones
+
+|Anotacion|Target | Componente|
+|---|---|---|
+|@DeclareRoles|Class|EJB, Servlet|
+|@RunAs|Class|EJB, Servlet|
+|@ServletSecurity|Class,Method|Servlet|
+|@PermitAll|Class|EJB|
+|@DenyAll|Method|EJB|
+|@RolesAllowed|Class,Method|EJB|
+
+> Anotación aplicado en un método sobreescriben la anotacione(si es que existe) escrita a nivel de clase
+
+###Seguridad Programático en el módulo Web
+
+Podemos acceder a algunos de el contexto de seguridad de contenedores mediante programación de nuestro código fuente de Java. La Tabla 5 muestra los siete métodos de HTTPServletRequest clase que podemos utilizar para extraer relacionada con la seguridad atributos de la solicitud y decidir de forma manual sobre cómo procesar la petición.
+
 
 Table 2:Complete list of Security related 
 ```
