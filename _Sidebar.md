@@ -9,6 +9,7 @@ Index
   + [JSP](Module1#que-es-un-servlet)
   + [Una aplicación Java Web(.war)](Module1#una-aplicacion-web-deployadawar)
 * [Practica 1](Practica1)
+
 ###[Desarrollo con Servlets](Module2)
   + [Ciclo de Vida del Servlet]()
 * [Practica 2](Practica2)
@@ -19,6 +20,7 @@ Index
    + [Cookies](Module3#uso-de-cookies-en-java)
    + [Rescritura de URL's]()
 * [Practica 3](Practica3)
+
 ###[Configurando tu aplicación web](Module4)
   + [Deployment Descriptor (DD)]()
   + [Manejo de errores usando el DD]()
@@ -26,7 +28,8 @@ Index
   + [Contexto y Servlet Parameters]()
   + [Listeners ServletContextListener](Module4#definamos-las-clases-listeners)
 * [Practica 4](Practica4)
-* [Patrones de diseño J2EE](Module5)
+
+###[Patrones de diseño J2EE](Module5)
 * [Desarrollo con tecnología JavaServer Pages](Module6)
   + [Practica 5](Practica5)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
