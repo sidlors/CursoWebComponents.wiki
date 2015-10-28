@@ -169,9 +169,8 @@ Cada proveedores utiliza diferentes elementos de configuración para asignar rol
 Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los usuarios y/o grupos en diferentes application servers
 
 
-| En GlassFish: (sun-web.xml)  |
-|---|
-|
+GlassFish: (sun-web.xml)
+
 ```
 xml
 <security-role-mapping>
@@ -180,10 +179,8 @@ xml
 <group-name>managers</group-name>
 </security-role-mapping>|
 ```
-|
 
-
-En Geronimo: (geronimo-web.xml)
+Geronimo: (geronimo-web.xml)
 
 ```xml
 <security-realm-name>file-realm</security-realm-name>
@@ -229,9 +226,6 @@ Un dominio de seguridad se puede implementar con la aplicación en sí misma o p
 Este ejemplo especifica que el tipo de dominio almacena en una base de datos la información del usuario que es accedida por un datasource llamado *user-data-source* los otros dos elementos especifican cómo un nombre de usuario se puede buscar en la tabla de usuarios y cómo los roles asociados se pueden extraer de la tabla de roles.
 
 Hasta ahora hemos especificado cómo podemos realizar la autenticación utilizando las características del contenedor proporcionado. Ahora necesitamos llevar a cabo el control de acceso o autorización.
-
-
-
 
 
 ##Enforcing Encrypted Transport
