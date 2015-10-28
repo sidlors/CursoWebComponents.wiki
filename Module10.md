@@ -23,6 +23,8 @@ Si nuestra aplicación utiliza datos que son privados de la empresa o de nuestro
 * Usa JAAS para la interoperabilidad de tecnoligias java
 * El modelo de seguridad es de punto a punto haciendo uso de credenciales donde sea necesario
 
+_________________________________________________________
+
 ###Conceptos de Seguridad
 
 La seguridad de Java EE da soporte a conjunto de funcionalidades de tipo seguridad a una aplicacion JEE.
