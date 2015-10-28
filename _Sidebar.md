@@ -1,6 +1,6 @@
 Index
 
-* [Introducción al curso JWCDE 6](Home)
+###[Introducción al curso JWCDE 6](Home)
 * [Lo elemental de la web](Module1)
   + [HTTP](Module1#http)
   + [HTTP methods](Module1#request-methods)
@@ -9,7 +9,7 @@ Index
   + [JSP](Module1#que-es-un-servlet)
   + [Una aplicación Java Web(.war)](Module1#una-aplicacion-web-deployadawar)
 * [Practica 1](Practica1)
-* [Desarrollo con Servlets](Module2)
+###[Desarrollo con Servlets](Module2)
   + [Ciclo de Vida del Servlet]()
 * [Practica 2](Practica2)
 * [Manejar los datos de un formulario a un servlet](Module3)
@@ -19,7 +19,7 @@ Index
    + [Cookies](Module3#uso-de-cookies-en-java)
    + [Rescritura de URL's]()
 * [Practica 3](Practica3)
-* [Configurando tu aplicación web](Module4)
+###[Configurando tu aplicación web](Module4)
   + [Deployment Descriptor (DD)]()
   + [Manejo de errores usando el DD]()
   + [Etiquetas en los Servlet]()
