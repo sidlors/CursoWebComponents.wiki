@@ -151,13 +151,15 @@ El contenido mas simple para dicho formulario mapeado en nuestro ejemplo a "auth
 
 La página de login-error.jsp puede contener cualquier tipo de información que considere necesaria para que los usuarios entiendan que siempre equivocada credenciales y pueden probablemente recuperar la contraseña y así sucesivamente.
 
-Ahora es el momento de dejar que el servidor de aplicaciones sepa donde los usuarios y sus credenciales se almacenan para hacer el match que  autenticaría las credenciales recibidas y decidir si el usuario es auténtico o no. 
+###Descriptor de Despliegue Especifico
 
-Este es donde descriptor de despliegue específico del proveedor entra en juego. Básicamente tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en el **REALM**. 
+Ahora es el momento de dejar que el servidor de aplicaciones sepa donde los usuarios y sus credenciales se almacenan para hacer el match que  autenticaría las credenciales recibidas y decidir si el usuario es auténtico o no. Aqui es es donde descriptor de despliegue específico del proveedor entra en juego. 
 
-Diferentes proveedores utilizan diferentes elementos de configuración para asignar roles a usuarios individuales y grupos de usuarios en el REALM. 
+Básicamente tenemos que asignar los papeles que utilizamos en la implementación estándar descriptor de usuarios y grupos (en algunos casos de usuarios y roles definidos) en el **REALM**. 
 
-La siguiente tabla muestra cómo una función se puede asignar a los usuarios y grupos en diferentes servidores de aplicaciones
+Cada proveedores utiliza diferentes elementos de configuración para asignar roles a usuarios individuales y a  grupos de usuarios en el REALM. 
+
+Los siguientes fragmentos de codigo muestra cómo un rol se puede asignar a los usuarios y/o grupos en diferentes application servers
 
 
 En GlassFish: (sun-web.xml)
@@ -174,29 +176,93 @@ En Geronimo: (geronimo-web.xml)
 
 ```xml
 <security-realm-name>file-realm</security-realm-name>
-<security> 
-<role-mapping> 
-<role role-name=”manager”> 
-<principal class=”org.apache.geronimo.security.realm.
-providers.GeronimoUserPrincipal” name=”JohnDoe” /> 
-<principal class=”org.apache.geronimo.security.realm.
-providers.GeronimoGroupPrincipal” name=”managers” /> 
-</role> 
-</role-mapping> 
+<security>
+ <role-mapping>
+  <role role-name=”manager”>
+    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoUserPrincipal” name=”JohnDoe” /> 
+    <principal class=”org.apache.geronimo.security.realm.providers.GeronimoGroupPrincipal” name=”managers” /> 
+  </role> 
+ </role-mapping> 
 </security> 
 ```
 
-The realm need to be created as a top level realm in the application server management console or it can be added to the web application as a deployment module. Using the second way, the security realm will be deployed along with the application and will be underployed when we undeploy the application.
+El reino necesita ser creado a nivel superior mediante la consola de administración del servidor de aplicaciones o puede ser añadido a la aplicación web como un módulo de despliegue. El uso de la segunda manera, el reino de seguridad se aplicaría en el deploy y será borraria cuando se haga undeploy la aplicación.
 
 JBoss: jboss-web.xml
 
-The JBoss case is different because JBoss uses the concept of Security Domain which is definedin a separate descriptor file named jboss-web.xml and is located in the conf directory of server instance. Following element is used to specify the security domain.
+En el caso de  Jboss es diferente porque JBoss utiliza el concepto de "dominio de seguridad" que se define en un archivo jboss-web.xml  independiente y se encuentra en el directorio **conf** de instancia de servidor. Siguiendo elemento se utiliza para especificar el dominio de seguridad.
+
 
 ```xml
 <security-domain>java:/jaas/jboss-sec-domain</security-domain>
 ```
 
-For JBoss application server some of the declaration we specified in *-web.xmlis moved to login-config.xml which includes both role mappings and security realm definition. A security domain can be deployed with the enterprise application itself or it can be defined in the global login-conf.xml file. A sample security domain definition is shown [here]()
+
+Para el servidor de aplicaciones JBoss algunos de la declaración que especificamos en *-web.xml son trasladas al login-config.xml que incluye tanto las asignaciones de roles y definición del reino de seguridad. 
+
+Un dominio de seguridad se puede implementar con la aplicación en sí misma o puede ser definido en el archivo de inicio de sesión-conf.xml global. Una definición de dominio de seguridad de la muestra se muestra [aquí]
+
+
+```xml
+<application-policy name=”jboss-sec-domain”> 
+<authentication> 
+<login-module code=”org.jboss.security.auth.spi.DatabaseServerLoginModule” flag=”required”> 
+  <module-option name=”dsJndiName”>java:/user-data-source</module-option> 
+  <module-option name=”principalsQuery”>select passwd from users where userid=?</module-option> 
+  <module-option name=”rolesQuery”>select roleid, ‘Roles’ from roles where userid=?</module-option> 
+</login-module> 
+</authentication> 
+</application-policy>
+```
+
+Este ejemplo especifica que el tipo de dominio almacena en una base de datos la información del usuario que es accedida por un datasource llamado *user-data-source* los otros dos elementos especifican cómo un nombre de usuario se puede buscar en la tabla de usuarios y cómo los roles asociados se pueden extraer de la tabla de roles.
+
+Hasta ahora hemos especificado cómo podemos realizar la autenticación utilizando las características del contenedor proporcionado. Ahora necesitamos llevar a cabo el control de acceso o autorización.
+
+##Enforcing Encrypted Transport
+
+La seguridad del transporte asegura que nadie puede manipular los datos que se envían a un cliente o los datos que recibimos de un cliente. Especificación Java EE nos permite cumplir la seguridad del transporte en dos niveles.
+
+
+* CONFIDENCIAL: Mediante el uso de SSL, este nivel garantiza que nuestros datos se cifran de modo que no puede ser descifrado por terceros y los datos permanecen confidenciales. 
+* INTEGRAL: Mediante el uso de SSL, este nivel garantiza que los datos no serán modificados en tránsito por terceros. 
+* NONE: Este nivel no se aplica SSL, y permite que el transporte de datos suceda como de costumbre.
+
+
+Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el elemento ***user-dataconstraint* ** que debemos colocar dentro de la etiqueta ***security-constrain*** que contiene el recurso que necesitan transportar con protección. Por ejemplo, podemos añadir el siguiente fragmento dentro del DD para hacer cumplir el uso de SSL cuando el usuario accede a administrar los recursos
+
+```xml
+<user-data-constraint>
+<transport-guarantee>CONFIDENTIAL</transport-guarantee>
+</user-data-constraint>
+```
+
+* En el DD
+
+```xml
+< security-constraint>
+   <display-name>Constraint1</display-name>
+   <web-resource-collection>
+      <web-resource-name>Private</web-resource-name>
+      <description/>
+      <url-pattern>/PrivateServlet</url-pattern>
+   </web-resource-collection>
+   <auth-constraint>
+      <description/>
+      <role-name>Trusted</role-name>
+   </auth-constraint>
+   <user-data-constraint>
+      <description/>
+      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+      </user-data-constraint>
+      </security-constraint>
+```
+
+En una anotacion:
+
+```JAVA
+@ServletSecurity(@HttpConstraint(transportGuarantee= TransportGuarantee.CONFIDENTIAL))
+```
 
 
 ![Authenticating the Caller](http://snag.gy/uEgDy.jpg)
@@ -266,49 +332,4 @@ tiene que ser capaz de crear y eliminar las subastas
   </servlet>
 ```
 El nombre en <role-link> es usado en codigo
-
-##Enforcing Encrypted Transport
-
-La seguridad del transporte asegura que nadie puede manipular los datos que se envían a un cliente o los datos que recibimos de un cliente. Especificación Java EE nos permite cumplir la seguridad del transporte en dos niveles.
-
-
-* CONFIDENCIAL: Mediante el uso de SSL, este nivel garantiza que nuestros datos se cifran de modo que no puede ser descifrado por terceros y los datos permanecen confidenciales. 
-* INTEGRAL: Mediante el uso de SSL, este nivel garantiza que los datos no serán modificados en tránsito por terceros. 
-* NONE: Este nivel no se aplica SSL, y permite que el transporte de datos suceda como de costumbre.
-
-
-Podemos reforzar la seguridad del transporte en el DD (web.xml) utilizando el elemento ***user-dataconstraint* ** que debemos colocar dentro de la etiqueta ***security-constrain*** que contiene el recurso que necesitan transportar con protección. Por ejemplo, podemos añadir el siguiente fragmento dentro del DD para hacer cumplir el uso de SSL cuando el usuario accede a administrar los recursos
-
-```xml
-<user-data-constraint>
-<transport-guarantee>CONFIDENTIAL</transport-guarantee>
-</user-data-constraint>
-```
-
-* En el DD
-
-```xml
-< security-constraint>
-   <display-name>Constraint1</display-name>
-   <web-resource-collection>
-      <web-resource-name>Private</web-resource-name>
-      <description/>
-      <url-pattern>/PrivateServlet</url-pattern>
-   </web-resource-collection>
-   <auth-constraint>
-      <description/>
-      <role-name>Trusted</role-name>
-   </auth-constraint>
-   <user-data-constraint>
-      <description/>
-      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
-      </user-data-constraint>
-      </security-constraint>
-```
-
-En una anotacion:
-
-```JAVA
-@ServletSecurity(@HttpConstraint(transportGuarantee= TransportGuarantee.CONFIDENTIAL))
-```
 
