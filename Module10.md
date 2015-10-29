@@ -317,72 +317,60 @@ A contininuacion se muestran qué tipo de objetivos soportan cada una de estas a
 
 ###Seguridad Programático en el módulo Web
 
-Podemos acceder a algunos de el contexto de seguridad de contenedores mediante programación de nuestro código fuente de Java. La Tabla 5 muestra los siete métodos de HTTPServletRequest clase que podemos utilizar para extraer relacionada con la seguridad atributos de la solicitud y decidir de forma manual sobre cómo procesar la petición.
+Podemos acceder al contexto de seguridad de contenedores mediante programación desde el código fuente de Java. Acontinuacion se muestran los siete métodos de la clase HTTPServletRequest que podemos utilizar para extraer relacionada con la seguridad atributos de la solicitud y decidir de forma manual sobre cómo procesar la
+petición. 
 
 
-Table 2:Complete list of Security related 
-```
-```xml
-<security-constraint>
-   <display-name>Constraint1</display-name>
-   <web-resource-collection>
-      <web-resource-name>Private</web-resource-name>
-      <description/>
-      <url-pattern>/PrivateServlet</url-pattern>
-   </web-resource-collection>
-   <auth-constraint>
-      <description/>
-      <role-name>Trusted</role-name>
-   </auth-constraint>
-   <user-data-constraint>
-      <description/>
-      <transport-guarantee>CONFIDENTIAL</transport-guarantee>
-      </user-data-constraint>
-      </security-constraint>
-```
+***String getRemoteUser()***
+Si el usuario se autentica devuelve el nombre de usuario de otro modo devuelve null.
 
-En una anotacion:
+***boolean isUserInRole(String role)***
+Devuelve si el usuario actual tiene los roles especificados o no
 
-```JAVA
-@ServletSecurity(@HttpConstraint(transportGuarantee= TransportGuarantee.CONFIDENTIAL))
-```
+***Principal getUserPrincipal()***
+Devuelve un objeto java.security.Principal que contiene el nombre del usuario autenticado actual
 
+***String getAuthType()***
+Devuelve la cadena con el  método de autenticación utilizada para proteger esta aplicación
 
-![Authenticating the Caller](http://snag.gy/uEgDy.jpg)
+***void login(String username, String password)***
 
-###Declarative Authorization
+Este método se autentica el nombre de usuario  y contraseña proporcionada contra el reino de seguridad que la aplicación que es configurado para utilizar. Podemos decir que este método no hace nada de lo que la  autenticación de formas básicas hace, pero le da al desarrollador control total sobre la forma en que va a suceder
 
-* Colleccion de credenciales de usuarios en unadatabase
-* dependiente de la plataforma
-* roles declarados
-* <security-role> and <role-name> son elementos en el deployment descriptor (web.xml )
-<security-role>
-<description>
+***void logout()***
 
-Necesitamos crear/aliminar subastas
+Establecer nulo como el valor devuelto cuando getUserPrincipal, getRemoteUser y getAuthType se llama en la petición.
 
-```xml
-</description>
-<role-name>auction-admin< /role-name>
-</security-role>
- <security-constraint>
-      <display-name>Constraint1</display-name>
-      <web-resource-collection>
-         <web-resource-name>Private</web-resource-name>
-         <description/>
-         <url-pattern>/PrivateServlet</url-pattern>
-      </web-resource-collection>
-      <auth-constraint>
-         <description/>
-          <role-name>Trusted</role-name>
-      </auth-constraint>
- </security-constraint>
-```
-En una anotacion
+***String getScheme()***
+
+Devuelve la parte del esquema de la URL, por ejemplo HTTP o HTTPS
+
+El siguiente fragmento muestra cómo comprobamos la función de usuario y decidir donde se le redirigirá.
 
 ```java
-@ServletSecurity( @HttpConstraint( rolesAllowed = "Trusted"))
+protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+throws ServletException, IOException {
+      if (request.isUserInRole(“manager”)) 
+          response.sendRedirect(“/mgr/index.jsp”);
+      else 
+          response.sendRedirect(“/guests/index.jsp”);
+}
 ```
+
+Este fragmento de código muestra el uso del método de acceso a programación iniciar sesión un usuario utilizando la seguridad de los contenedores.
+
+```java
+String userName = request.getParameter(“user”); 
+String password = request.getParameter(“password”); 
+try { 
+     request.login(userName, password); 
+}catch(ServletException ex) { 
+    //Handling Exception 
+    return; 
+}
+```
+
+En el código de ejemplo, que puede ocurrir dentro de la doGet o doPost de un Servlet estamos extrayendo el nombre de usuario y la contraseña de la petición y luego se utiliza el método de inicio de sesión para pedir el contenedor para autenticar el nombre de usuario y la contraseña dada contra el reino configurado.
 
 El uso Programatico de Autorizacion, trae con concecuencia:
 
