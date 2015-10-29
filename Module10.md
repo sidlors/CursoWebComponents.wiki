@@ -381,25 +381,3 @@ El uso Programatico de Autorizacion, trae con concecuencia:
   + boolean isUserInRole(String role)
   + Principal getUserPrincipal()
 
-##Mapeo de referencia de roles
-
-* Roles declaradas en tiempo de despliegue no existen en el momento de la codificación, por lo que el programador utiliza una referencia
-* Las referencias de roles se asignan en el descriptor de despliegue
-
-```xml
-<web-app>
-<servlet>
-   <servlet-name>AuctionManager</servlet-name>
-   <servlet-class>web.AuctionManagerServlet</servlet-class>
-   <security-role-ref>
-<description>
-```
-tiene que ser capaz de crear y eliminar las subastas
-```xml
-   </description>
-   <role-name>auction-admin</role-name>
-   <role-link>Administrator</role-link>
-   </security-role-ref>
-  </servlet>
-```
-El nombre en <role-link> es usado en codigo
