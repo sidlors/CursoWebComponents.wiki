@@ -42,7 +42,10 @@ Index
   + [Practica 8](Practica8)
 
 ###[Seguridad en JEE](Module10)
-  + [Conceptos de Seguridad](Module10#conceptos-de-seguridad)
+* [Conceptos de Seguridad](Module10#conceptos-de-seguridad)
+* [Autenticacion y Autorizacion](Module10#autenticaci%C3%B3n-y-autorizaci%C3%B3n-en-el-m%C3%B3dulo-web)
+* [Capa de Transporte](Module10#enforcing-encrypted-transport)
+* [Elementos programables de Seguridad](Module10#otros-elementos-de-seguridad-de-aplicaciones-web-descriptores-de-despliegue)
   + [Practica 9](Practica9)
 
 * [Un DD completo!!](Deployment)
