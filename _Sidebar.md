@@ -33,7 +33,7 @@ Index
   + [El patron MVC](Module5#el-modelo-mvc)
   + [Practica 5](Practica5)
 
-###[Desarrollo con JSP]
+###Desarrollo con JSP
 * [Desarrollo de paginas JSP usando Custom Tags](Module6)
 * [Stardat Actions y JSTL](Module8)
   + [Practica 7](Practica7)
