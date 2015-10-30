@@ -19,7 +19,7 @@ En este nuestro primer ejemplo es una aplicación soccer Trataremos de crear una
 
 **soccer.tld**
 
-```tld
+```xml
 <taglib>	
 	<tlib-version>1.0</tlib-version>
 	<jsp-version>2.0</jsp-version>
