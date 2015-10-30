@@ -33,13 +33,14 @@ Index
   + [El patron MVC](Module5#el-modelo-mvc)
   + [Practica 5](Practica5)
 
-###[Desarrollo con JSP](Module6)
+###[Desarrollo con JSP]
+* [Desarrollo de paginas JSP usando Custom Tags](Module6)
+* [Stardat Actions y JSTL](Module8)
+  + [Practica 7](Practica7)
 * [Desarrollo de paginas JSP usando Custom Tags](Module7)
   + [Practica 6](Practica6)
-* [Describing the Web Container Request Cycle](Module8)
-  + [Practica 7](Practica7)
-* [More Servlet Features](Module9)
-  + [Practica 8](Practica8)
+
+
 
 ###[Seguridad en JEE](Module10)
 * [Conceptos de Seguridad](Module10#conceptos-de-seguridad)
