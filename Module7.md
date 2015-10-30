@@ -1,6 +1,6 @@
 ###Etiquetas personalizadas (Custom Tags)
 
-Las *standar action* de JSP  como *<jsp: useBean>* y *<jsp: getProperty>* acciones y las bibliotecas JSTL (Tag Library JSP Standard) son elementos HTML como para las operaciones comúnmente necesarios en una página JSP como ejecutar algunas funciones, acceder a los datos, el formato texto e incluir otras páginas JSP. 
+Las *standar action* de JSP  como *<jsp: useBean>* y *<jsp: getProperty>* acciones y las bibliotecas JSTL (Tag Library JSP Standard) son elementos ***tipo HTML*** para las operaciones comúnmente necesarios en una página JSP como ejecutar algunas funciones, acceder a los datos, el formato texto e incluir otras páginas JSP. 
 
 Sin embargo, para una aplicación compleja, estas acciones genéricas pueden no ser suficientes. Tal vez lo que queremos es desarrollar acciones específicas de la aplicación. 
 
