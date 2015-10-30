@@ -25,8 +25,8 @@ En este nuestro primer ejemplo es una aplicación soccer Trataremos de crear una
 	<jsp-version>2.0</jsp-version>
 	<short-name>Example TLD</short-name>
 	<tag>
-		<name>HelloWorld</name>
-		<tag-class>com.javacodegeeks.examples.jspcustomtagexample.tag.HelloWorldTag</tag-class>
+		<name>exitoTransaccion</name>
+		<tag-class>com.javacodegeeks.examples.jspcustomtagexample.tag.ExitoTransaccionTag</tag-class>
 		<body-content>empty</body-content>
 	</tag>
 </taglib>
@@ -37,7 +37,7 @@ Las Tags se configuran en un **descriptor de la biblioteca** que deben tener la 
 
 El archivo TLD contiene la definición de una única biblioteca de etiquetas y una o más definiciones de la etiqueta. Definición de etiqueta simple, encerrado dentro de un cuerpo de <tag> y debe contener el nombre de la etiqueta y de la clase de *handler*. 
 
-La clase de *handler:*
+La clase de *handler* **ExitoTransaccionTag.java:**
 
 ```java
 package sl314.tag;
@@ -48,15 +48,39 @@ import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.JspWriter;
 import javax.servlet.jsp.tagext.SimpleTagSupport;
 
-public class HelloWorldTag extends SimpleTagSupport {
+public class ExitoTransaccionTag extends SimpleTagSupport {
 
 	@Override
 	public void doTag() throws JspException, IOException {
 		final JspWriter out = getJspContext().getOut();
-		out.println( "Hello JSP Custom Tag!" );
+		out.println( "Tu operacion fue registrada con exito!" );
 	}
 }
 ```
 
 
 La especificación JSP 2.0 introdujo clase SimpleTagSupport. La clase SimpleTagSupport implementa la interfaz Tag Simple y añade métodos de conveniencia adicionales, incluyendo métodos get para las propiedades en Tag simple. Para escribir una etiqueta personalizada, puede simplemente extender la clase SimpleTagSupport y reemplazar el método doTag (). SimpleTagSupport proporcionar un método getJspContext () a través del cual podemos tomar objeto JspWriter y escribir datos a la respuesta.
+
+
+En la página JSP, declaramos la biblioteca de etiquetas poniendo Directiva "taglib" con un prefijo personalizado al principio del archivo JSP. La propiedad URI hace referencia a la ubicación de la biblioteca.
+
+El cliente de la tag que creamos sera **success.jsp:**
+
+```jsp
+<%@ taglib prefix="jgc" uri="WEB-INF/custom.tld"%>
+
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<title>Jsp Custom Tag Example</title>
+</head>
+<body>
+	<jgc:exitoTransaccion/>
+</body>
+</html>
+```
+
+
