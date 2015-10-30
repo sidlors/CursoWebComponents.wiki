@@ -31,3 +31,32 @@ En este nuestro primer ejemplo es una aplicación soccer Trataremos de crear una
 	</tag>
 </taglib>
 ```
+
+
+Las Tags se configuran en un **descriptor de la biblioteca** que deben tener la extensión .tld  y deben ser colocado en el directorio WEB-INF/ del archivo WAR o en algun subdirectorio del directorio INF-META
+
+El archivo TLD contiene la definición de una única biblioteca de etiquetas y una o más definiciones de la etiqueta. Definición de etiqueta simple, encerrado dentro de un cuerpo de <tag> y debe contener el nombre de la etiqueta y de la clase de *handler*. 
+
+La clase de *handler:*
+
+```java
+package sl314.tag;
+
+import java.io.IOException;
+
+import javax.servlet.jsp.JspException;
+import javax.servlet.jsp.JspWriter;
+import javax.servlet.jsp.tagext.SimpleTagSupport;
+
+public class HelloWorldTag extends SimpleTagSupport {
+
+	@Override
+	public void doTag() throws JspException, IOException {
+		final JspWriter out = getJspContext().getOut();
+		out.println( "Hello JSP Custom Tag!" );
+	}
+}
+```
+
+
+La especificación JSP 2.0 introdujo clase SimpleTagSupport. La clase SimpleTagSupport implementa la interfaz Tag Simple y añade métodos de conveniencia adicionales, incluyendo métodos get para las propiedades en Tag simple. Para escribir una etiqueta personalizada, puede simplemente extender la clase SimpleTagSupport y reemplazar el método doTag (). SimpleTagSupport proporcionar un método getJspContext () a través del cual podemos tomar objeto JspWriter y escribir datos a la respuesta.
