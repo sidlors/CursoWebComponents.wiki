@@ -1,7 +1,9 @@
 Index
 
 ###Presentanción JWCDE 6
-* [Lo elemental de la web](Module1)
+*[Objetivos del curso](wiki#qu%C3%A9-aprender%C3%A1s)
+
+###La Web
   + [HTTP](Module1#http)
   + [HTTP methods](Module1#request-methods)
   + [Java para la web](Module1#introducci%C3%B3n-a-tecnolog%C3%ADas-de-aplicaciones-web)
