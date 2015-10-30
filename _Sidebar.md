@@ -1,7 +1,7 @@
 Index
 
 ###Presentanción JWCDE 6
-* [Objetivos del curso](wiki#audiencia)
+* [Objetivos del curso](audiencia)
 
 ###La Web
   + [HTTP](Module1#http)
