@@ -8,6 +8,7 @@
 * [Explicacion de los Diferentes Scopes en una aplicacion Web]()
 * [Manejo de Errors usando el DD]()
 
+👍 
 ###Proposito del Deployment Descriptor (DD)
 
 El descriptor de despliegue (web.xml) de las aplicacionse Java web utilizan este archivo descriptor de despliegue **para determinar la URL se asignan a los servlets**, **que URLs requieren autenticación**, y muchas otras configuraciones para una aplicacion. Este archivo se denomina web.xml, y reside en el .WAR de la aplicación en el directorio /WEB-INF. web.xml es parte del estándar de servlets para aplicaciones web.
